@@ -25,37 +25,148 @@ PT server umožňuje toto:
 
 TODO
 
+## Odpovědi serveru
+
+TODO
+
+### Chybové odpovědi
+
+TODO
+
 ## Endpointy serveru
 
 ### GET /bloky
  * Endpoint vrací bloky.
  * Parametry:
-  - `stanice=\id` -- vrací jen bloky v dané stanici
-  - `typ=\typ` -- vrací jen bloky daného typu
-  - `stav=True/False` -- jestli vrátit s bloky i jejich stav
+  - `stanice=id` – vrací jen bloky v dané stanici,
+  - `typ=typ` – vrací jen bloky daného typu,
+  - `stav=True/False` – jestli vrátit s bloky i jejich stav.
 
 ```
 {
-    "bloky": [
-        ...
-    ]
+	"bloky": [
+		{...}, {...}, ...
+	]
 }
 ```
 
 ### GET /bloky/id
+ * Endpoint vrací blok `id`.
+ * Parametry:
+  - `stav=True/False` – jestli vrátit s bloky i jejich stav.
+
+```
+{
+	"blok": {
+		...
+	}
+}
+```
 
 ### GET /blokStav/id
+ * Endpoint vrací stav bloku `id`.
+ * Parametry: žádné.
+
+```
+{
+	"blokStav": {
+		...
+	}
+}
+```
 
 ### PUT /blokStav/id
+ * Endpoint umožňuje změnit stav bloku `id`.
+ * Odpovědí je nový stav bloku.
+ * Stav bloku měníme posláním nového kýženého stavu v těle požadavku.
+
+```
+{
+	"blokStav": {
+		"poloha": "-"
+	}
+}
+```
+
+TODO: dodělat popis konkrétních požadavků
 
 ### GET /stanice
+ * Endpoint vrací seznam stanic.
+ * Parametry: žádné.
+
+```
+{
+	"stanice": [
+		{...}, {...}, ...
+	]
+}
+```
 
 ### GET /stanice/id
+ * Endpoint vrací stanici s id `id`.
+ * Parametry: žádné.
+
+```
+{
+	"stanic": {
+		...
+	}
+}
+```
 
 ### GET /loko
+ * Endpoint vrací seznam lokomotiv.
+ * Parametry:
+  - `aktivni=True/False` – jestli vrátit jen aktivní lokomotivy.
+    Pokud není argument přítomný, vrátí všechny loko, pokud je přítomný, vrátí
+    jen aktivní/neaktivní.
+
+```
+{
+	"loko": [
+		{...}, {...}, ...
+	]
+}
+```
 
 ### GET /loko/addr
+ * Endpoint vrací lokomotivu s adresou `addr`.
+ * Parametry: žádné.
 
-### GET /lokoStav/id
+```
+{
+	"lok": {
+		...
+	}
+}
+```
 
-### PUT /lokoStav/id
+### GET /lokoStav/addr
+ * Endpoint vrací stav lokomotivy s adresou `addr`.
+ * Parametry: žádné.
+
+```
+{
+	"lokStav": {
+		...
+	}
+}
+```
+
+### PUT /lokoStav/addr
+ * Endpoint umožňuje změnit stav lokmotivy s adresou `addr`.
+ * Odpovědí je nový stav lokomotivy.
+ * Stav lokomotivy měníme posláním nového kýženého stavu v těle požadavku.
+ * Kýžený stav se od aktuálního stavu může lišit ve více parametrech, server
+   se v takovém případě pokusí udělat nejlepší možnou akci.
+
+```
+{
+	"lokStav": {
+		"rychlost": 15
+	}
+}
+```
+
+TODO: konkrétní změny stavů
+
