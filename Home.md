@@ -1,1 +1,10 @@
-Welcome to the hJOPserver wiki!
+# hJOPserver wiki
+
+Na této wiki je k dispozici dokumentace k hJOPserveru. Dokumentace zatím není
+zdaleka úplná, pro podrobnější informace o hJOPserveru studujte zdrojové kódy.
+
+## Dostupná API serveru
+
+* Panel server
+* [PT server](API-ptServer.md)
+
