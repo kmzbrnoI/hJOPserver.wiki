@@ -34,11 +34,11 @@ TODO
   - `typ=\typ` -- vrací jen bloky daného typu
   - `stav=True/False` -- jestli vrátit s bloky i jejich stav
 
-	{
-		"bloky": [
-			...
-		]
-	}
+    {
+        "bloky": [
+            ...
+        ]
+    }
 
 ### GET /bloky/id
 
