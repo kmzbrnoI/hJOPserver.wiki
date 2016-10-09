@@ -1,0 +1,77 @@
+# PT server :: Objekt `blok`
+
+Každý objekt `blok` obsahuje tato data:
+```
+nazev: string,
+id: integer,
+typ: ("vyhybka", "usek", "ir", "scom", "prejezd", "trat", "uvazka", "zamek", "rozpojovac", "tratUsek", "vystup"),
+mtb: [
+    {
+        board: integer,
+        port: integer
+    },
+    ...
+]
+```
+
+Význam MTB portů je u každého bloku jiný, viz níže.
+
+## Blok výhybka
+
+Vlok výhybka přidává tato data:
+```
+spojka: integer,
+zamek: integer,
+usek: integer,
+zamekPoloha: ("+", "-")
+```
+
+MTB vstupy značí v uvedném pořadí toto:
+ 1. detekce koncové polohy +
+ 2. detekce koncové polohy -
+ 3. nastavení polohy +
+ 4. nastavení polohy -
+
+Stav bloku výhybka obsahuje tato data:
+```
+poloha: ("vypnuto", "zadna", "+", "-", "obe"),
+stitek: string,
+vyluka: string
+```
+
+## Blok úsek
+
+Blok úsek přidává tato data:
+```
+delka: integer,
+smyckaUsek: boolean,
+zesilovac: string
+```
+
+MTB vstupy značí MTB vstupy jednotlivých sekcí úseku.
+
+Stav bloku úsek obsahuje tato data:
+```
+stav: ("vypnuto", "zadny", "uvolneno", "obsazeno")
+sekce: [
+    ("vypnuto", "zadny", "uvolneno", "obsazeno"),
+    ("vypnuto", "zadny", "uvolneno", "obsazeno"),
+    ...
+]
+napajeni: bool,
+zkrat: bool,
+dcc: bool,
+stitek: string,
+vyluka: string,
+```
+
+## Blok IR čidlo
+
+Blok IR nepřidává žádná data.
+
+MTB vstup je právě jeden a značí onen jeden MTB vstup pro IR čidlo.
+
+Stav bloku IR obsahuje tato data:
+```
+stav: ("vypnuto", "zadny", "uvolneno", "obsazeno")
+```
