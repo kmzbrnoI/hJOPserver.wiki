@@ -26,7 +26,7 @@ najetoVpred: {
     metru: integer,
     bloku: integer
 }
-najetoVzal: {
+najetoVzad: {
     metru: integer,
     bloku: integer
 ```
