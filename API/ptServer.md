@@ -21,17 +21,21 @@ PT server umožňuje toto:
  * přestavít výhybku,
  * řídit hnací vozidlo na základě adresy.
 
+## Technická specifikace
+
+ * Se serverem se komunikuje výhradně v kódování UTF-8.
+ * Server na každý požadavek vrací 200 OK.
+ * Chyby při zpracování požadavků jsou zaneseny do odpovědi jako `errors` objekt.
+   Viz [specifikace](http://jsonapi.org/format/#error-objects)
+
 ## JSON data
 
-TODO
+Náseldující stránky obsahují specifikace objektů posílaných v požadavcích a
+odpovědích.
 
-## Odpovědi serveru
-
-TODO
-
-### Chybové odpovědi
-
-TODO
+ * [Blok](ptServer-blok)
+ * [Stanice](ptServer-stanice)
+ * [Hnací vozidlo](ptServer-lok)
 
 ## Endpointy serveru
 
