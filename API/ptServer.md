@@ -25,6 +25,7 @@ PT server umožňuje toto:
 
  * Se serverem se komunikuje výhradně v kódování UTF-8.
  * Server na každý požadavek vrací 200 OK.
+ * Defaultní port serveru je 5823.
  * Chyby při zpracování požadavků jsou zaneseny do odpovědi jako `errors` objekt.
    Viz [specifikace](http://jsonapi.org/format/#error-objects)
 
