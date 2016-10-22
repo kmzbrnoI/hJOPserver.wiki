@@ -170,7 +170,7 @@ TODO: dodělat popis konkrétních požadavků
 ```
 
 ### PUT /lokStav/addr
- * Endpoint umožňuje změnit stav lokmotivy s adresou `addr`.
+ * Endpoint umožňuje změnit stav lokomotivy s adresou `addr`.
  * Odpovědí je nový stav lokomotivy.
  * Stav lokomotivy měníme posláním nového kýženého stavu v těle požadavku.
  * Kýžený stav se od aktuálního stavu může lišit ve více parametrech, server
@@ -179,9 +179,16 @@ TODO: dodělat popis konkrétních požadavků
 ```
 {
 	"lokStav": {
-		"rychlost": 15
+		"rychlostStupne": 15
 	}
 }
 ```
 
-TODO: konkrétní změny stavů
+Akceptované atributy:
+ * `rychlostStupne`
+ * `rychlostKmph`
+ * `smer`
+ * `stavFunkci`
+
+Atributy lze kombinovat. Pokud je zadáno `rychlostStupne` i `rychlostKmph`,
+vybere se `rychlostStupne`. `rychlostKmph` je v takovém případě ignorováno.
