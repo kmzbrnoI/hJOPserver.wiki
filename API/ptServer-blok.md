@@ -75,3 +75,6 @@ Stav bloku IR obsahuje tato data:
 ```
 stav: ("vypnuto", "zadny", "uvolneno", "obsazeno")
 ```
+
+Pozor: Bloky typu IR neví, v jaké jsou stanici, tudíž na ně nefunguje filtr
+stanic v GET požadavku (bloky IR se vůbec neobjeví ve výsledku).
