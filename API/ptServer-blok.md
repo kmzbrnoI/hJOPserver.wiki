@@ -48,12 +48,18 @@ vyluka: string
 
 ## Blok úsek
 
-Blok úsek přidává tato data:
+Blok úsek vždy přidává tato data:
 ```
 delka: integer,
-smyckaUsek: boolean,
 zesilovac: string
 ```
+
+Blok úsek může přidávat tato data:
+```
+smyckaUsek: boolean
+```
+
+ * Smyčkový úsek je vyplněn práve tehdy, je-li `true`.
 
 MTB vstupy značí MTB vstupy jednotlivých sekcí úseku.
 
@@ -67,7 +73,7 @@ sekce: [
 ]
 napajeni: bool,
 zkrat: bool,
-dcc: bool,
+dcc: bool
 ```
 
 Stav bloku úsek může obsahovat tato data:
