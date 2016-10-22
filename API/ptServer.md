@@ -28,6 +28,9 @@ PT server umožňuje toto:
  * Defaultní port serveru je 5823.
  * Chyby při zpracování požadavků jsou zaneseny do odpovědi jako `errors` objekt.
    Viz [specifikace](http://jsonapi.org/format/#error-objects)
+ * Při požadavcích, které obsahují tělo (PUT, POST, ...), je nutné nastavit
+   hlavičku `Content-type` na hodnotu `application/json`. Požadavek s jiným
+   `Content-type` nebude zpracován.
 
 ## JSON data
 
