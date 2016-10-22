@@ -133,6 +133,7 @@ TODO: dodělat popis konkrétních požadavků
   - `aktivni=[Boolean]` – jestli vrátit jen aktivní lokomotivy.
     Pokud není argument přítomný, vrátí všechny loko, pokud je přítomný, vrátí
     jen aktivní/neaktivní.
+  - `stav=[Boolean]` – jestli vrátit s lokomotivami i jejich stavy.
 
 ```
 {
@@ -144,7 +145,9 @@ TODO: dodělat popis konkrétních požadavků
 
 ### GET /loks/addr
  * Endpoint vrací lokomotivu s adresou `addr`.
- * Parametry: žádné.
+ * Parametry:
+  - `stav=[Boolean]` – jestli vrátit s lokomotivou i její stav.
+
 
 ```
 {
