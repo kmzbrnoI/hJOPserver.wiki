@@ -41,3 +41,7 @@ najetoVzad: {
     metru: integer,
     bloku: integer
 ```
+
+ * `stavFunkci` je string tvaru `011001010`, který má vždy délku 29 znaků
+   (F0-F28), přičemž `0` značí vypnutou funkci a `1` značí zapnutou funkci.
+   Seznam vždy začíná F0 a končí F28.
