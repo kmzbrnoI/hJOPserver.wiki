@@ -31,12 +31,20 @@ PT server umožňuje toto:
 
 ## JSON data
 
-Náseldující stránky obsahují specifikace objektů posílaných v požadavcích a
+Následující stránky obsahují specifikace objektů posílaných v požadavcích a
 odpovědích.
 
  * [Blok](ptServer-blok)
  * [Stanice](ptServer-stanice)
  * [Hnací vozidlo](ptServer-lok)
+
+## Obecné poznámky
+
+Kdykoliv je v GET parametru předáván argument typu `Boolean`, může
+parametr nabývat hodnot:
+ * `true`/`false` v jakékoliv velikosti písmen
+  (napr. `tRue` je také validní), nebo
+ * `0`/`1`.
 
 ## Endpointy serveru
 
@@ -45,7 +53,7 @@ odpovědích.
  * Parametry:
   - `stanice=id` – vrací jen bloky v dané stanici,
   - `typ=typ` – vrací jen bloky daného typu,
-  - `stav=True/False` – jestli vrátit s bloky i jejich stav.
+  - `stav=[Boolean]` – jestli vrátit s bloky i jejich stav.
 
 ```
 {
@@ -58,7 +66,7 @@ odpovědích.
 ### GET /bloky/id
  * Endpoint vrací blok `id`.
  * Parametry:
-  - `stav=True/False` – jestli vrátit s bloky i jejich stav.
+  - `stav=[Boolean]` – jestli vrátit s bloky i jejich stav.
 
 ```
 {
@@ -122,7 +130,7 @@ TODO: dodělat popis konkrétních požadavků
 ### GET /loko
  * Endpoint vrací seznam lokomotiv.
  * Parametry:
-  - `aktivni=True/False` – jestli vrátit jen aktivní lokomotivy.
+  - `aktivni=[Boolean]` – jestli vrátit jen aktivní lokomotivy.
     Pokud není argument přítomný, vrátí všechny loko, pokud je přítomný, vrátí
     jen aktivní/neaktivní.
 
@@ -174,4 +182,3 @@ TODO: dodělat popis konkrétních požadavků
 ```
 
 TODO: konkrétní změny stavů
-
