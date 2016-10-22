@@ -18,7 +18,7 @@ Význam MTB portů je u každého bloku jiný, viz níže.
 
 ## Blok výhybka
 
-Vlok výhybka přidává tato data:
+Blok výhybka přidává tato data:
 ```
 spojka: integer,
 zamek: integer,
@@ -32,12 +32,19 @@ MTB vstupy značí v uvedném pořadí toto:
  3. nastavení polohy +
  4. nastavení polohy -
 
-Stav bloku výhybka obsahuje tato data:
+Stav bloku výhybka vždy obsahuje tato data:
 ```
 poloha: ("vypnuto", "zadna", "+", "-", "obe"),
+```
+
+Stav bloku výhybka může obsahovat tato data:
+```
 stitek: string,
 vyluka: string
 ```
+
+ * Štítek je uveden, pokud je neprázdný.
+ * Výluka je uvedena, pokud je neprázdná.
 
 ## Blok úsek
 
@@ -50,7 +57,7 @@ zesilovac: string
 
 MTB vstupy značí MTB vstupy jednotlivých sekcí úseku.
 
-Stav bloku úsek obsahuje tato data:
+Stav bloku úsek vždy obsahuje tato data:
 ```
 stav: ("vypnuto", "zadny", "uvolneno", "obsazeno")
 sekce: [
@@ -61,9 +68,17 @@ sekce: [
 napajeni: bool,
 zkrat: bool,
 dcc: bool,
+```
+
+Stav bloku úsek může obsahovat tato data:
+```
 stitek: string,
 vyluka: string,
 ```
+
+ * Štítek je uveden, pokud je neprázdný.
+ * Výluka je uvedena, pokud je neprázdná.
+
 
 ## Blok IR čidlo
 
