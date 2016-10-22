@@ -101,7 +101,8 @@ parametr nabývat hodnot:
 }
 ```
 
-TODO: dodělat popis konkrétních požadavků
+Akceptované atributy pro blok výhybka:
+ * `poloha` = ("+", "-")
 
 ### GET /stanice
  * Endpoint vrací seznam stanic.
