@@ -127,7 +127,7 @@ TODO: dodělat popis konkrétních požadavků
 }
 ```
 
-### GET /loko
+### GET /loks
  * Endpoint vrací seznam lokomotiv.
  * Parametry:
   - `aktivni=[Boolean]` – jestli vrátit jen aktivní lokomotivy.
@@ -136,13 +136,13 @@ TODO: dodělat popis konkrétních požadavků
 
 ```
 {
-	"loko": [
+	"loks": [
 		{...}, {...}, ...
 	]
 }
 ```
 
-### GET /loko/addr
+### GET /loks/addr
  * Endpoint vrací lokomotivu s adresou `addr`.
  * Parametry: žádné.
 
@@ -154,7 +154,7 @@ TODO: dodělat popis konkrétních požadavků
 }
 ```
 
-### GET /lokoStav/addr
+### GET /lokStav/addr
  * Endpoint vrací stav lokomotivy s adresou `addr`.
  * Parametry: žádné.
 
@@ -166,7 +166,7 @@ TODO: dodělat popis konkrétních požadavků
 }
 ```
 
-### PUT /lokoStav/addr
+### PUT /lokStav/addr
  * Endpoint umožňuje změnit stav lokmotivy s adresou `addr`.
  * Odpovědí je nový stav lokomotivy.
  * Stav lokomotivy měníme posláním nového kýženého stavu v těle požadavku.
