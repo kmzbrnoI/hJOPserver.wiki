@@ -50,6 +50,18 @@ parametr nabývat hodnot:
   (napr. `tRue` je také validní), nebo
  * `0`/`1`.
 
+## Konfigurace serveru
+
+PTserver má záznam v konfiguračním souboru `data/Konfigurace.ini`:
+
+```
+[PTServer]
+port=5823
+compact=0
+```
+
+U serveru je možné změnit jeho port a jestli mají být odpovědi serveru kompaktní.
+
 ## Endpointy serveru
 
 ### GET /bloky
