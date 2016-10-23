@@ -31,6 +31,7 @@ PT server umožňuje toto:
  * Při požadavcích, které obsahují tělo (PUT, POST, ...), je nutné nastavit
    hlavičku `Content-type` na hodnotu `application/json`. Požadavek s jiným
    `Content-type` nebude zpracován.
+ * Požadavky nesmí obsahovat UTF-8 BOM. Odpovědi serveru neobsahují UTF-8 BOM.
 
 ## JSON data
 
