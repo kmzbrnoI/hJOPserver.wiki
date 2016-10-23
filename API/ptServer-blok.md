@@ -5,13 +5,6 @@ Každý objekt `blok` obsahuje tato data:
 nazev: string,
 id: integer,
 typ: ("vyhybka", "usek", "ir", "scom", "prejezd", "trat", "uvazka", "zamek", "rozpojovac", "tratUsek", "vystup"),
-mtb: [
-    {
-        board: integer,
-        port: integer
-    },
-    ...
-]
 ```
 
 Význam MTB portů je u každého bloku jiný, viz níže.
@@ -23,7 +16,13 @@ Blok výhybka přidává tato data:
 spojka: integer,
 zamek: integer,
 usek: integer,
-zamekPoloha: ("+", "-")
+zamekPoloha: ("+", "-"),
+mtb: {
+    "vstup+": {board: integer, port:integer},
+    "vstup-": {...},
+    "vystup+": {...},
+    "vystup-": {...}
+}
 ```
 
 MTB vstupy značí v uvedném pořadí toto:
@@ -51,7 +50,14 @@ vyluka: string
 Blok úsek vždy přidává tato data:
 ```
 delka: integer,
-zesilovac: string
+zesilovac: string,
+mtb: [
+    {
+        board: integer,
+        port: integer
+    },
+    ...
+]
 ```
 
 Blok úsek může přidávat tato data:
@@ -88,7 +94,13 @@ vyluka: string,
 
 ## Blok IR čidlo
 
-Blok IR nepřidává žádná data.
+Blok IR vždy přidává tato data:
+```
+mtb: {
+    board: integer,
+    port: integer
+}
+```
 
 MTB vstup je právě jeden a značí onen jeden MTB vstup pro IR čidlo.
 
