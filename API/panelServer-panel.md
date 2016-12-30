@@ -1,9 +1,14 @@
-# PS panel
+# Zprávy pro reliéf [panel serveru](panelServer)
+
+## Autentizace OŘ
+### Klient → server
+
+### Server → klient
 
 * [Autentizace OŘ]()
-* [Editace štítku, výluky]()
-* [Potvrzovací sekvence]()
-* [Menu]()
+* [Editace štítku, výluky](panelServer-stitvyl)
+* [Potvrzovací sekvence](panelServer-ps)
+* [Menu](panelServer-menu)
 * [Chybové zprávy]()
 * [Upozornění při stavění jízdní cesty]()
 * [Měření času]()
