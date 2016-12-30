@@ -9,6 +9,7 @@
 * [Editace štítku, výluky](panelServer-stitvyl)
 * [Potvrzovací sekvence](panelServer-ps)
 * [Menu](panelServer-menu)
+* [Modelový čas](panelServer-mc)
 * [Chybové zprávy]()
 * [Upozornění při stavění jízdní cesty]()
 * [Měření času]()
