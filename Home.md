@@ -5,6 +5,6 @@ zdaleka úplná, pro podrobnější informace o hJOPserveru studujte zdrojové k
 
 ## Dostupná API serveru
 
-* Panel server
+* [Panel server](panelServer)
 * [PT server](ptServer)
 
