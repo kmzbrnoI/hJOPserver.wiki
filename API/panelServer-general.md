@@ -17,6 +17,33 @@
 
 ## DCC
 
-### Server → klient
-### Klient → server
+Každý klient může zastavit DCC na celém kolejišti. Znovu spustit DCC může jen
+ten klient, který jej zastavil. Stav DCC pro klienta může být
 
+ 1. `GO`: centrála generuje DCC do koleji
+ 1. `STOP`: centrála negeneruje DCC do koleji, klient může poslat `GO` a tím
+    znovuzapnout DCC.
+ 1. `DISABLED`: centrála negeneruje DCC, klient ho nemůže zapnout.
+
+Stav DCC je poslán každému klientu po úspěšném handshake.
+
+### Klient → server
+#### <code>-;DCC;GO</code>
+ * Spustit DCC na kolejišti.
+ * Prerekvizity: poslední stav DCC nesmí být `DISABLED`.
+ * Server odpoví aktuálním stavem DCC.
+
+#### <code>-;DCC;STOP</code>
+ * Zastavit DCC na kolejišti.
+ * Prerekvizity: poslední stav DCC musí být `GO`.
+ * Server odpoví aktuálním stavem DCC.
+
+### Server → klient
+#### <code>-;DCC;GO</code>
+ * DCC v kolejišti bylo spuštěno.
+
+#### <code>-;DCC;STOP</code>
+ * DCC v kolejišti bylo zastaveno, klient má nárok na znovu spuštění.
+
+#### <code>-;DCC;DISABLED</code>
+ * DCC v kolejišti bylo zastaveno, klient nemá nárok na znovu spuštění.
