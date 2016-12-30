@@ -147,44 +147,23 @@ značky:
 Následující stránky obsahují specifikace objektů posílaných v požadavcích a
 odpovědích.
 
- * [Blok](ptServer-blok)
- * [Stanice](ptServer-stanice)
- * [Hnací vozidlo](ptServer-lok)
+## Workflow protokolu
 
-## Obecné poznámky
+ 1. Klient se připojí k serveru pomocí protokolu TCP.
+ 2. Klient pošle [handshake](TODO).
+ 3. Klient vyčká na [odpověď na handshake](TODO).
+ 4. Po úspěšném přijetí odpovědi klientem je navázána komunikace.
+ 5. Klient pak typicky autentizuje uživatele.
+ 6. Probíhá komunikace.
+ 7. Klient se odpojí, nebo je odpojen serverem.
 
-Kdykoliv je v GET parametru předáván argument typu `Boolean`, může
-parametr nabývat hodnot:
- * `true`/`false` v jakékoliv velikosti písmen
-  (napr. `tRue` je také validní), nebo
- * `0`/`1`.
+## Konkrétní zprávy
 
-## Konfigurace serveru
+Konkrétních zpráv je mnoho, proto  jsou rozdělené do více stránek podle typu
+klienta:
 
-PTserver má záznam v konfiguračním souboru `data/Konfigurace.ini`:
-
-```
-[PTServer]
-port=5823
-compact=0
-```
-
-U serveru je možné změnit jeho port a jestli mají být odpovědi serveru kompaktní.
-
-## Endpointy serveru
-
-### GET /bloky
- * Endpoint vrací bloky.
- * Parametry:
-  - `stanice=id` – vrací jen bloky v dané stanici,
-  - `typ=typ` – vrací jen bloky daného typu,
-  - `stav=[Boolean]` – jestli vrátit s bloky i jejich stav.
-
-```
-{
-	"bloky": [
-		{...}, {...}, ...
-	]
-}
-```
+ * [Obecné zprávy pro všechny](panelServer-general)
+ * [Zprávy pro reliéf](panelServer-panel)
+ * [Zprávy pro regulátor](panelServer-reg)
+ * [Zprávy pro MTB daemon](panelServer-mtbd)
 
