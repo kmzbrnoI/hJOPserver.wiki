@@ -1,6 +1,6 @@
 # Zprávy pro reliéf [panel serveru](panelServer)
 
-# Klient → server
+## Klient → server
 
   -;ESCAPE;                                                                     stisknuti tlacitka ESC
   or;NUZ;stav                                                                   1 = zapnout NUZ, 0 = vypnout NUZ
@@ -15,7 +15,7 @@
 
   -;MAUS;[0/1]                                                                  k panelu je/neni pripojen uLI-daemon pripraveny prijimat adresy
 
-# Server → klient
+## Server → klient
 
   -;INFOMSG;msg                                                                 zobrazeni notifikace pro dispecera
   -;BOTTOMERR;err;stanice;technologie                                           zobrazeni technologicke chyby
@@ -46,13 +46,14 @@
   or;MAUS;[addr1|addr2|...]                                                     pozadavek na prevzeti lokomotiv addr1..addrn do rucniho rizeni multiMaus (uLI-daemon)
 
 
-# Příkazy
+## Příkazy
 
 * [Autentizace OŘ]()
 * [Editace štítku, výluky](panelServer-stitvyl)
 * [Potvrzovací sekvence](panelServer-ps)
 * [Menu](panelServer-menu)
 * [Modelový čas](panelServer-mc)
+* [Předávání lokomotiv do ručního řízení](panelserver-lokruc)
 * [Chybové zprávy]()
 * [Upozornění při stavění jízdní cesty]()
 * [Měření času]()
