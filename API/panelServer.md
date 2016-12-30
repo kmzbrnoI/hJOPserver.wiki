@@ -167,3 +167,7 @@ klienta:
  * [Zprávy pro regulátor](panelServer-reg)
  * [Zprávy pro MTB daemon](panelServer-mtbd)
 
+## Obecné definice
+
+ * [Specifikace hnacího vozidla](panelServer-hvspec)
+
