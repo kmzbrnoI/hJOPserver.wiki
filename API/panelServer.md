@@ -119,11 +119,30 @@ jiné oddělovače. Příklad:
 
 ## Sémantika zprávy
 
-TODO
+ * Zpráva může obsahovat klíčová slova a čisté stringy: například konkrétní text
+   štítku, výluky, poznámka k soupravě, ...
+ * **Na velikosti písmen klíčových slov nezáleží!**
+   `SET-PROPERTY` = `set-property` = `SeT-prOPeRtY`
+ * Jako kořenový odděloval je vždy použit středník.
+ * Nultý řetězec každé zprávy je buď:
+   1. unikátní id oblasti řízení (například `klb`) značící, že zpráva patří
+      určité oblasti řízení, nebo
+   2. `-` (spojovník) značící, že zpráva patří klientu/serveru obecně, nikoliv
+      oblasti řízení (např. příkaz k nastavení modelového času).
 
 ## Popis specifikace
 
+Níže následuje popis konkrétních zpráv, v tomto popisu budeme používat speciální
+značky:
 
+ 1. `[]` (hranaté závorky) značí, že na tomto poli může následovat jedna z hodnot
+    uvedených v závorce; hodnoty jsou oddělené čárkou. Například: `[OK,ERR]` značí,
+    že text může být buď `OK` nebo `ERR`.
+ 2. <code><u>zprava</u></code> (libovolný podtržený text) značí, že podtržený text není klíčové
+    slovo, ale konkrétní text významu podtrženého slova. Například _poznamka k bloku_
+    specifikuje, že na tomto místě má být libovolný text značící poznámku k bloku.
+ 3. <code>*odkaz*</code> (text italic) specifikuje, že na tomto místě je delší zpráva, která
+    je definovaná v odkazu. Například <code>-;*specifikace hnaciho vozidla*</code>.
 
 Následující stránky obsahují specifikace objektů posílaných v požadavcích a
 odpovědích.
@@ -169,133 +188,3 @@ U serveru je možné změnit jeho port a jestli mají být odpovědi serveru kom
 }
 ```
 
-### GET /bloky/id
- * Endpoint vrací blok `id`.
- * Parametry:
-  - `stav=[Boolean]` – jestli vrátit s bloky i jejich stav.
-
-```
-{
-	"blok": {
-		...
-	}
-}
-```
-
-### GET /blokStav/id
- * Endpoint vrací stav bloku `id`.
- * Parametry: žádné.
-
-```
-{
-	"blokStav": {
-		...
-	}
-}
-```
-
-### PUT /blokStav/id
- * Endpoint umožňuje změnit stav bloku `id`.
- * Odpovědí je nový stav bloku.
- * Stav bloku měníme posláním nového kýženého stavu v těle požadavku.
-
-```
-{
-	"blokStav": {
-		"poloha": "-"
-	}
-}
-```
-
-Akceptované atributy pro blok výhybka:
- * `poloha` = ("+", "-")
-
-### GET /stanice
- * Endpoint vrací seznam stanic.
- * Parametry: žádné.
-
-```
-{
-	"stanice": [
-		{...}, {...}, ...
-	]
-}
-```
-
-### GET /stanice/id
- * Endpoint vrací stanici s id `id`.
- * Parametry: žádné.
-
-```
-{
-	"stanic": {
-		...
-	}
-}
-```
-
-### GET /loks
- * Endpoint vrací seznam lokomotiv.
- * Parametry:
-  - `aktivni=[Boolean]` – jestli vrátit jen aktivní lokomotivy.
-    Pokud není argument přítomný, vrátí všechny loko, pokud je přítomný, vrátí
-    jen aktivní/neaktivní.
-  - `stav=[Boolean]` – jestli vrátit s lokomotivami i jejich stavy.
-
-```
-{
-	"loks": [
-		{...}, {...}, ...
-	]
-}
-```
-
-### GET /loks/addr
- * Endpoint vrací lokomotivu s adresou `addr`.
- * Parametry:
-  - `stav=[Boolean]` – jestli vrátit s lokomotivou i její stav.
-
-
-```
-{
-	"lok": {
-		...
-	}
-}
-```
-
-### GET /lokStav/addr
- * Endpoint vrací stav lokomotivy s adresou `addr`.
- * Parametry: žádné.
-
-```
-{
-	"lokStav": {
-		...
-	}
-}
-```
-
-### PUT /lokStav/addr
- * Endpoint umožňuje změnit stav lokomotivy s adresou `addr`.
- * Odpovědí je nový stav lokomotivy.
- * Stav lokomotivy měníme posláním nového kýženého stavu v těle požadavku.
- * Kýžený stav se od aktuálního stavu může lišit ve více parametrech, server
-   se v takovém případě pokusí udělat nejlepší možnou akci.
-
-```
-{
-	"lokStav": {
-		"rychlostStupne": 15
-	}
-}
-```
-
-Akceptované atributy:
- * `rychlostStupne`
- * `rychlostKmph`
- * `smer`
- * `stavFunkci`
-
-Atributy lze kombinovat. Pokud je zadáno `rychlostStupne` i `rychlostKmph`,
-vybere se `rychlostStupne`. `rychlostKmph` je v takovém případě ignorováno.
