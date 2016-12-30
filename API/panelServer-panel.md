@@ -63,4 +63,4 @@
 * [Tokeny pro řízení lokomotiv]()
 * [Zásobník povelů]()
 * [Seznam RUČ]()
-
+* [Editace hnacích vozidel](panelServer-hv)
