@@ -150,8 +150,8 @@ odpovědích.
 ## Workflow protokolu
 
  1. Klient se připojí k serveru pomocí protokolu TCP.
- 2. Klient pošle [handshake](TODO).
- 3. Klient vyčká na [odpověď na handshake](TODO).
+ 2. Klient pošle [handshake](panelServer-general#handshake).
+ 3. Klient vyčká na [odpověď na handshake](panelServer-general#handshake).
  4. Po úspěšném přijetí odpovědi klientem je navázána komunikace.
  5. Klient pak typicky autentizuje uživatele.
  6. Probíhá komunikace.
