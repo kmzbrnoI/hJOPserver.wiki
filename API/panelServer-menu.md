@@ -1,14 +1,36 @@
-# Menu panel serveru
+# Menu [panel serveru](panelServer)
 
-# Server to klient
+Server může kdykoliv panelu poslat požadavek na zobrazení menu, panel by toto
+menu měl zobrazit a umožnit uživateli kliknout na libovolnou položku.
 
--;MENU;prikaz1,prikaz2,... pozadavek na zobrazeni MENU
+Pokud uživatel zavře menu, panel posílá příkaz `ESCAPE`.
 
-or;MENU;items
-		pokud je polozka '-', vypisuje se oddelovac
-		pokud je prvni znak polozky #, pole je disabled
-		pokud je prvni znak polozky $, pole je vycentrovane a povazovane na nadpis
+## Specifikace položek menu
 
-# Klient to server
--;MENUCLICK;text uzivatel kliknul na polozku v menu s textem text
+Celé menu je jeden string obsahující texty jednotlivých řádků menu oddělené
+znakem `,` (čárka).
+
+Je-li položka `-` (spojovník), značí to oddělovač.
+
+Položka menu může začínat speciálními znaky:
+
+ 1. `#` značí pole, které je neaktivní,
+ 2. `$` značí pole, které je nadpis,
+ 3. `!` značí pole, které je zvýrazněné.
+
+**Příklad menu:**
+
+```
+$Klb UV1,-,STIT,VYL
+```
+
+## Server → klient
+### <code>-;MENU;<u>specifikace menu</u></code>
+ * Požadavek na zobrazení menu uživateli.
+ * TODO: opravdu je na začátku spojovník (tedy žádná OŘ?)
+
+## Klient → server
+### <code>-;MENUCLICK;<u>text</u></code>
+ * Uživatel klikl na položku s textem `text` v menu. Položka je uváděna bez
+   speciálních uvozujících znaků.
 
