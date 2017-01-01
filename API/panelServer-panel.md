@@ -58,6 +58,7 @@
  * `typ_blk` = číslo podle typu bloku na serveru, následují data specifická pro
     konkrétní typ bloku:
     1. **úsek**; následuje:
+
        <code>konec_jc;ramecek_color;/souprava;barva_soupravy;sipkaLsipkaS/</code>
        Pokud je barva rámečku `-`, rámeček se nezobrazuje.
 

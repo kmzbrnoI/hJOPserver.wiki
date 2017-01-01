@@ -171,4 +171,6 @@ klienta:
 ## Obecné definice
 
  * [Specifikace hnacího vozidla](panelServer-hvspec)
+ * [Specifikace soupravy](panelServer-sprspec)
+ * [Specifikace barvy](panelServer-color)
 
