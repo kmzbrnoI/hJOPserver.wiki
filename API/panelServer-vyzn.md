@@ -1,11 +1,15 @@
-# Vyznamy funkci @ panel server
+# Významy funkcí @ [Panel server](panelServer)
 
-## Server -> klient
+## Server → klient
 
--;F-VYZN-LIST;vyznam1;vyznam2;...                                             odeslani seznamu vyznamu funkci
+### <code>-;F-VYZN-LIST;<u>vyznam1</u>;<u>vyznam2</u>;...</code>
+ * Odeslání seznamu významů funkcí.
 
-## Klient -> server
+## Klient → server
 
-  -;F-VYZN-ADD;vyznam1;vyznam2;...                                              pridani novych vyznamu funkci
-  -;F-VYZN-GET;                                                                 pozadavek na ziskani vyznamu funkci (odpoved F-VYZN-LIST)
+### <code>-;F-VYZN-ADD;<u>vyznam1</u>;<u>vyznam2</u>;...</code>
+ * Požadavek na přidání významu funkce.
+
+### <code>-;F-VYZN-GET</code>
+ * Požadavek na získání významů funkcí.
 

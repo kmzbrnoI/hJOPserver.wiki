@@ -57,6 +57,7 @@
 * [Osvětlení](panelServer-osv)
 * [Přehrávání zvuků](panelServer-snd)
 * [Editace souprav](panelServer-spr)
+* [Význam funkci](panelServer-vyzn)
 * [Chybové zprávy]()
 * [Upozornění při stavění jízdní cesty](panelServer-upo)
 * [Měření času](panelServer-merc)
