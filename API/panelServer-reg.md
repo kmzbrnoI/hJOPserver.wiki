@@ -2,7 +2,7 @@
 
 ## Klient → server
 
-### <code>-;LOK;G;AUTH;<u>username</u>;<u>passwd</u></code>
+### <code>-;LOK;G;AUTH;<u>username</u>;<u>password</u></code>
  * Požadavek na autorizaci uživatele regulátoru.
 
 ### <code>-;LOK;G:PLEASE;<u>or_id</u>;<u>comment</u></code>
@@ -19,16 +19,16 @@
 ### <code>-;LOK;<u>addr</u>;RELEASE</code>
  * Uvolnění lokomotivy z řízení regulátoru.
 
-### <code>-;LOK;<u>addr</u>;SP;<u>sp_km/h</u>
+### <code>-;LOK;<u>addr</u>;SP;<u>sp_km/h</u></code>
  * Nastavení rychlosti lokomotivy.
 
 ### <code>-;LOK;<u>addr</u>;SPD;<u>sp_km/h</u>;<u>dir</u></code>
  * Nastavení rychlosti směru lokomotivy.
 
-### <code>-;LOK;<u>addr</u>;D;<u>dir</u>
+### <code>-;LOK;<u>addr</u>;D;<u>dir</u></code>
  * Nastavení směru lokomotivy.
 
-### <code>-;LOK;<u>addr</u>;F;<u>F_left-F_right</u>;<u>states</u>
+### <code>-;LOK;<u>addr</u>;F;<u>F_left-F_right</u>;<u>states</u></code>
  * Nastavení funkcí lokomotivy.
  * např.; `or;LOK;F;0-4;00010` nastaví F3 a ostatní F vypne
 
@@ -51,14 +51,14 @@
 ### <code>-;LOK;G;AUTH;[ok,not,total];<u>info</u></code>
  * Návratová hlášení o autorizaci.
 
-### <code>-;LOK;addr;AUTH;[ok,not,stolen,release];<u>info</u>;<u>hv_data</u>
+### <code>-;LOK;<u>addr</u>;AUTH;[ok,not,stolen,release];<u>info</u>;<u>hv_data</u></code>
  * Odpověď na požadavek o autorizaci řízeni hnacího vozidla (odesíláno take
    jako informace o zrušení ovládání hnacího vozidla).
  * `info` je string.
  * `hv_data` jsou připojována k příkazu v případě, ze došlo úspěšně k autorizaci;
     jedná se o specifikaci hnacího vozidla obsahující všechny informace.
 
-### <code>-;LOK;<u>addr</u>;F;<u>F_left-F_right</u>;<u>states</u>
+### <code>-;LOK;<u>addr</u>;F;<u>F_left-F_right</u>;<u>states</u></code>
  * Informace o stavu funkcí lokomotivy.
  * Např.; `or;LOK;0-4;00010` informuje, ze jsou zapnuté F3 a F0, F1, F2 a F4
    jsou vypnuté.
@@ -66,7 +66,7 @@
 ### <code>-;LOK;<u>addr</u>;SPD;<u>sp_km/h</u>;<u>sp_stupne</u>;<u>dir</u></code>
  * Informace o změně rychlosti (či směry) hnacího vozidla.
 
-### <code>-;LOK;addr;RESP;[ok,err];<u>info</u>;<u>speed_kmph</u></code>
+### <code>-;LOK;<u>addr</u>;RESP;[ok,err];<u>info</u>;<u>speed_kmph</u></code>
  * Odpověď na příkaz.
  * `speed_kmph` je nepovinný argument.
  * Info zpravidla obsahuje rozepsání chyby, pokud je odpověď `ok`, info je prázdné.
