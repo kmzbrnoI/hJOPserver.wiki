@@ -1,23 +1,50 @@
-# Zasobnik panel server
+# Zásobník [Panel serveru](panelServer)
 
-## Klient -> server
+## Klient → server
 
-  or;ZAS;VZ                                                                     volba do zasobniku
-  or;ZAS;PV                                                                     prima volba
-  or;ZAS;EZ;[0,1]                                                               zapnuti/vypnuti editace zasobniku
-  or;ZAS;RM;id                                                                  smazani jizdni cesty [id] ze zasobniku
-  or;ZAS;UPO                                                                    uzivatel klikl na UPO v zasobniku
+### <code><u>oř</u>;ZAS;VZ</code>
+ * Dispečer přepnul na volbu do zásobníku.
 
-## Server -> klient
+### <code><u>oř</u>;ZAS;PV</code>
+ * Dispečer přepnul na přímou volbu.
 
-  or;ZAS;VZ                                                                     volba do zasobniku
-  or;ZAS;PV                                                                     prima volba
-  or;ZAS;LIST;first-enabled[0,1];(id1|name1)(id2|name2) ...                     seznam jizdnich cest v zasobniku
-  or;ZAS;FIRST;first-enabled[0,1]                                               jestli je mozno prvni prvek mazat
-  or;ZAS;INDEX;index                                                            oznameni indexu zasobniku
-  or;ZAS;RM;id                                                                  smazani cesty [id] ze zasobniku
-  or;ZAS;ADD;id|name                                                            pridani cesty [id, name] do zasobniku
-  or;ZAS;RM;id                                                                  oznameni o smazani cesty ze zasobniku
-  or;ZAS;HINT;hint                                                              zmena informacni zpravy vedle zasobniku
-  or;ZAS;UPO;[0,1]                                                              1 pokud je UPO klikaci, 0 pokud ne
+### <code><u>oř</u>;ZAS;EZ;[01]</code>
+ * Dispečer přepíná editaci zásobníku.
+
+### <code><u>oř</u>;ZAS;RM;<u>id</u></code>
+ * Dispečer maže příkaz s id `id` ze zásobníku.
+
+### <code><u>oř</u>;ZAS;UPO</code>
+ * Dispečer klikl na UPO u zásobníku povelů.
+
+## Server → klient
+
+### <code><u>oř</u>;ZAS;VZ</code>
+ * Stanice mění volbu na volbu do zásobníku.
+
+### <code><u>oř</u>;ZAS;PV</code>
+ * Stanice mění volbu na přímou volbu.
+
+### <code><u>oř</u>;ZAS;LIST;<u>first-enabled[0,1]</u>;(<u>id1</u>|<u>name1</u>)(<u>id2</u>|<u>name2</u>)...</code>
+ * Server posílá seznam jízdních cest v zásobníku.
+
+### <code><u>oř</u>;ZAS;FIRST;<u>first-enabled[0,1]</u></code>
+ * Server informuje klienta o tom, jestli je možno první jízdní cestu v zásobníku
+   odstranit.
+
+### <code><u>oř</u>;ZAS;INDEX;<u>index</u></code>
+ * Server informuje oblast řízení o id jejího zásobníku.
+ * Typicky je posíláno po autorizaci OŘ.
+
+### <code><u>oř</u>;ZAS;RM;<u>id</u></code>
+ * Povel s id `id` byl smazán ze zásobníku.
+
+### <code><u>oř</u>;ZAS;ADD;<u>id</u>|<u>name</u></code>
+ * Povel s id `id` a textem `name` byl přidán do zásobníku.
+
+### <code><u>oř</u>;ZAS;HINT;<u>hint</u></code>
+ * Změna důvodu neprovedení povelu u zásobníku.
+
+### <code><u>oř</u>;ZAS;UPO;[0,1]</code>
+ * Je možné na UPO kliknout.
 
