@@ -66,6 +66,6 @@
 * [NUZ dopravní kanceláře]()
 * [Informační zpráva do panelu]()
 * [Tokeny pro řízení lokomotiv]()
-* [Zásobník povelů]()
+* [Zásobník povelů](panelServer-zas)
 * [Seznam RUČ]()
 * [Editace hnacích vozidel](panelServer-hv)
