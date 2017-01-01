@@ -1,32 +1,76 @@
-# Regulator
+# Regulátor
 
-## Klient -> server
+## Klient → server
 
-  -;LOK;G;AUTH;username;passwd                                                  pozadavek na autorizaci uzivatele regulatoru
-  -;LOK;G:PLEASE;or_id;comment                                                  pozadavek na rizeni loko z dane oblasti rizeni
-  -;LOK;G:CANCEL;                                                               zruseni pozadavku o loko
-  -:LOK;addr;PLEASE;token                                                       zadost o rizeni konkretni lokomotivy; token neni potreba pripojovat v pripade, kdy loko uz mame autorizovane a bylo nam ukradeno napriklad mysi
-  -;LOK;addr;RELEASE                                                            uvolneni lokomotivy z rizeni regulatoru
-  -;LOK;addr;SP;sp_km/h                                                         nastaveni rychlosti lokomotivy
-  -;LOK;addr;SPD;sp_km/h;dir ()                                                 nastaveni rychlosti a smeru lokomotivy
-  -;LOK;addr;D;dir ()                                                           nastaveni smeru lokomotivy
-  -;LOK;addr;F;F_left-F_right;states                                            nastaveni funkci lokomotivy
-                                                                                  napr.; or;LOK;F;0-4;00010 nastavi F3 a ostatni F vypne
-  -;LOK;addr;STOP;                                                              nouzove zastaveni
-  -;LOK;addr;TOTAL;[0,1]                                                        nastaveni totalniho rizeni hnaciho vozidla
-  -;LOK;addr:ASK                                                                tazani se na existenci HV s adresou \addr; pokud existuje, chci o nem vedet data
+### <code>-;LOK;G;AUTH;<u>username</u>;<u>passwd</u></code>
+ * Požadavek na autorizaci uživatele regulátoru.
+
+### <code>-;LOK;G:PLEASE;<u>or_id</u>;<u>comment</u></code>
+ * Požadavek na řízení lokomotivy z dané oblasti řízení.
+
+### <code>-;LOK;G:CANCEL</code>
+ * Zrušení požadavku o lokomotivu.
+
+### <code>-:LOK;<u>addr</u>;PLEASE;<u>token</u></code>
+ * Žádost o řízeni konkrétní lokomotivy.
+ * Token není potřeba připojovat v případe, kdy lokomotivu už máme autorizovanou
+   a bylo nám ukradeno například myší.
+
+### <code>-;LOK;<u>addr</u>;RELEASE</code>
+ * Uvolnění lokomotivy z řízení regulátoru.
+
+### <code>-;LOK;<u>addr</u>;SP;<u>sp_km/h</u>
+ * Nastavení rychlosti lokomotivy.
+
+### <code>-;LOK;<u>addr</u>;SPD;<u>sp_km/h</u>;<u>dir</u></code>
+ * Nastavení rychlosti směru lokomotivy.
+
+### <code>-;LOK;<u>addr</u>;D;<u>dir</u>
+ * Nastavení směru lokomotivy.
+
+### <code>-;LOK;<u>addr</u>;F;<u>F_left-F_right</u>;<u>states</u>
+ * Nastavení funkcí lokomotivy.
+ * např.; `or;LOK;F;0-4;00010` nastaví F3 a ostatní F vypne
+
+### <code>-;LOK;<u>addr</u>;STOP</code>
+ * Nouzové zastavení lokomotivy.
+
+### <code>-;LOK;<u>addr</u>;TOTAL;[0,1]</code>
+ * Nastavení totálního řízení hnacího vozidla.
+
+### <code>-;LOK;<u>addr</u>:ASK</code>
+ * Tázání se na existenci HV s adresou `addr`.
 
 
-## Server -> klient
+## Server → klient
 
-  -;LOK;G:PLEASE-RESP;[ok, err];info                                            odpoved na zadost o lokomotivu z reliefu; v info je pripadna chybova zprava
-  -;LOK;G;AUTH;[ok,not,total];info                                              navratove hlaseni o autorizaci
-  -;LOK;addr;AUTH;[ok,not,stolen,release];info;hv_data                          odpoved na pozadavek o autorizaci rizeni hnaciho vozidla (odesilano take jako informace o zruseni ovladani hnacicho vozidla)
-                                                                                  info je string
-                                                                                  hv_data jsou pripojovana k prikazu v pripade, ze doslo uspesne k autorizaci; jedna se o PanelString hnaciho vozdila obsahujici vsechny informace
-  -;LOK;addr;F;F_left-F_right;states                                            informace o stavu funkci lokomotivy
-                                                                                  napr.; or;LOK;0-4;00010 informuje, ze je zaple F3 a F0, F1, F2 a F4 jsou vyple
-  -;LOK;addr;SPD;sp_km/h;sp_stupne;dir                                          informace o zmene rychlosti (ci smeru) lokomotivy
-  -;LOK;addr;RESP;[ok, err];info;speed_kmph                                     odpoved na prikaz;  speed_kmph je nepovinny argument; info zpravidla obsahuje rozepsani chyby, pokud je odpoved "ok", info je prazdne
-  -;LOK;addr;TOTAL;[0,1]                                                        zmena rucniho rizeni lokomotivy
+### <code>-;LOK;G:PLEASE-RESP;[ok,err];<u>info</u></code>
+ * Odpověď na žádost o lokomotivu z reliéfu.
+ * V info je případná chybová zpráva.
+
+### <code>-;LOK;G;AUTH;[ok,not,total];<u>info</u></code>
+ * Návratová hlášení o autorizaci.
+
+### <code>-;LOK;addr;AUTH;[ok,not,stolen,release];<u>info</u>;<u>hv_data</u>
+ * Odpověď na požadavek o autorizaci řízeni hnacího vozidla (odesíláno take
+   jako informace o zrušení ovládání hnacího vozidla).
+ * `info` je string.
+ * `hv_data` jsou připojována k příkazu v případě, ze došlo úspěšně k autorizaci;
+    jedná se o specifikaci hnacího vozidla obsahující všechny informace.
+
+### <code>-;LOK;<u>addr</u>;F;<u>F_left-F_right</u>;<u>states</u>
+ * Informace o stavu funkcí lokomotivy.
+ * Např.; `or;LOK;0-4;00010` informuje, ze jsou zapnuté F3 a F0, F1, F2 a F4
+   jsou vypnuté.
+
+### <code>-;LOK;<u>addr</u>;SPD;<u>sp_km/h</u>;<u>sp_stupne</u>;<u>dir</u></code>
+ * Informace o změně rychlosti (či směry) hnacího vozidla.
+
+### <code>-;LOK;addr;RESP;[ok,err];<u>info</u>;<u>speed_kmph</u></code>
+ * Odpověď na příkaz.
+ * `speed_kmph` je nepovinný argument.
+ * Info zpravidla obsahuje rozepsání chyby, pokud je odpověď `ok`, info je prázdné.
+
+### <code>-;LOK;<u>addr</u>;TOTAL;[0,1]</code>
+ * Změna ručního řízení lokomotivy.
 
