@@ -1,11 +1,13 @@
-# Or list @ panel server
+# Seznam oblasti řízení odesílaný skrze [panel server](panelServer)
 
-## Server -> klient
+## Server → klient
 
--;OR-LIST;(or1id,or1name)(or2id, ...                                          seznam vsech oblasti rizeni
+### <code>-;OR-LIST;(<u>or1id</u>,<u>or1name</u>)(...,...)...</code>
+ * Odpověď na požadavek o odeslání seznamu všech oblastí řízení.
+ * Server odesílá seznam všech oblastí řízení na kolejišti.
 
+## Klient → server
 
-## Klient -> server
-
--;OR-LIST;(or1id,or1name)(or2id, ...                                          seznam vsech oblasti rizeni
+### <code>-;OR-LIST</code>
+ * Požadavek na odeslání seznamu všech OŘ klientu.
 
