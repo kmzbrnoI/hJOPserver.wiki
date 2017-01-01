@@ -1,11 +1,17 @@
-# Messages @ panel server
+# Odesílání zpráv mezi dispečery skrze [panel server](panelServer)
 
-## Server -> klient
+## Server → klient
 
-  or;MSG:sender;msg                                                             zprava pro or od sender
-  or;MSG-ERR;sender;err                                                         chyba pri odesilani zpravy
+### <code><u>oř</u>;MSG:<u>id odesílatele</u>;<u>zpráva</u>
+ * Pro oblast řízení `oř` přišla zpráva `zpráva` od OŘ `id odesílatele`.
 
-## Klient -> server
+### <code><u>oř</u>;MSG-ERR;<u>id příjemce</u>;<u>chyba</u></code>
+ * Chybová odpověď na požadavek k odeslání zprávy.
 
-or;MSG:recepient;msg                                                          zprava pro recepient od or
+
+## Klient → server
+
+### <code><u>oř</u>;MSG:<u>id příjemce</u>;<u>zpráva</u></code>
+ * Odeslat zprávu oblasti řízení `id příjemce` od OŘ `oř`.
+ * Zprávu `zpráva` je vhodné escapovat vložením textu do složených závorek `{}`.
 
