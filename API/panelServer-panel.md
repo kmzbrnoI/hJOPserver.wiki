@@ -58,7 +58,7 @@
 * [Přehrávání zvuků](panelServer-snd)
 * [Editace souprav](panelServer-spr)
 * [Chybové zprávy]()
-* [Upozornění při stavění jízdní cesty]()
+* [Upozornění při stavění jízdní cesty](panelServer-upo)
 * [Měření času](panelServer-merc)
 * [Seznam souprav]()
 * [Stav bloků]()

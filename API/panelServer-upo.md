@@ -1,15 +1,38 @@
-# UPO panel serveru
+# Upozornění při stavění jízdních cest [panel serveru](panelServer)
 
-## Klient to server
+## Formát jednoho upozornění
 
--;UPO;OK        vsechna upozorneni schvalena
--;UPO;ESC       upozorneni neschvalena
+<code>(<u>radek1</u>)(<u>radek2</u>)(<u>radek3</u>)</code>
 
-## Server to klient
+Formát `radekx`:
+<code>[LRM]|fg|bg|text</code>
 
--;UPO-CLOSE;                  zavrit upozorneni
--;UPO;[item1][item2]          otevrit upozorneni
--;UPO-CRIT;[item1][item2]     kriticke upozorneni - nelze porkacovat dale
-       format [item_x]:
-          (radek1)(radek2)(radek3)                                                LRM je zarovnani, fg je barva popredi radku, bg je barva pozadi radku a text je text na radku
-        radek_x: [L,R,M]|fg|bg|text                                               barvy na dalsich radcich nemusi byt vyplnene, pak prebiraji tu barvu, jako radek predchozi
+ * `LRM` je zarovnání,
+ * `fg` je barva popředí řádku,
+ * `bg` je barva pozadí řádku
+ * a `text` je text na řádku.
+
+Barvy na dalších řádcích nemusí byt vyplněné, pak přebírají tu barvu, jako
+řádek předchozí.
+
+## Klient → server
+
+### <code>-;UPO;OK</code>
+ * Dispečer schválil všechna upozornění.
+
+### <code>-;UPO;ESC</code>
+ * Dispečer neschválil některé z upozornění.
+
+## Server → klient
+
+### <code>-;UPO-CLOSE</code>
+ * Server vyzývá panel k zavření upozornění.
+ * Odesíláno například při timeoutu upozornění.
+
+### <code>-;UPO;[<u>upo1</u>][<u>upo2</u>]...</code>
+ * Zobrazit upozornění `upo1`..`upon`.
+
+### <code>-;UPO-CRIT;[upo1][upo2]...</code>
+ * Zobrazit kritická upozornění `upo1`..`upon`.
+ * Kritické upozornění nelze překonat jen odkliknutím.
+
