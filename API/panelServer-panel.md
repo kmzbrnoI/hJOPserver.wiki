@@ -55,6 +55,7 @@
 * [Posílání zpráv mezi panely](panelServer-msg)
 * [Předávání lokomotiv do ručního řízení](panelserver-lokruc)
 * [Osvětlení](panelServer-osv)
+* [Přehrávání zvuků](panelServer-snd)
 * [Chybové zprávy]()
 * [Upozornění při stavění jízdní cesty]()
 * [Měření času](panelServer-merc)

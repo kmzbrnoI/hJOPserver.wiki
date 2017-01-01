@@ -143,6 +143,7 @@ značky:
     specifikuje, že na tomto místě má být libovolný text značící poznámku k bloku.
  3. <code>*odkaz*</code> (text italic) specifikuje, že na tomto místě je delší zpráva, která
     je definovaná v odkazu. Například <code>-;*specifikace hnaciho vozidla*</code>.
+ 4. <code>/parametr/</code> v lomítkách je nepovinný parametr.
 
 Následující stránky obsahují specifikace objektů posílaných v požadavcích a
 odpovědích.
