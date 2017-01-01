@@ -1,17 +1,37 @@
-# Soupravy @ panelServer
+# Soupravy @ [panelServer](panelServer)
 
-## Server -> klient
+## Server → klient
 
-  or;SPR-NEW;
-  or;SPR-EDIT;vlastosti soupravy dle definice zpravy v TSouprava
-    (format: nazev;pocet_vozu;poznamka;smer_Lsmer_S;hnaci vozidla)              zobrazeni editacniho okna soupravu
-  or;SPR-EDIT-ERR;err                                                           chyba pri ukladani supravy po editaci
-  or;SPR-EDIT-ACK;                                                              editace soupravy probehla uspesne
--;SPR-LIST;(spr1)(spr2)(...)                                                  odeslani seznamu souprav ve vsech oblastech rizeni daneho panelu
+### <code><u>oř</u>;SPR-NEW</code>
+ * Požadavek na zobrazení formuláře pro vytvoření nové soupravy.
 
-## Klient -> server
+### <code><u>oř</u>;SPR-EDIT;<i>specifikace soupravy</i></code>
+ * Požadavek na zobrazení editačního formuláře soupravy.
+ * Formát soupravy:
+   <code>cislo_soupravy;pocet_vozu;poznamka;smerLsmerS;{[{hv1}][{hv2}][]...}</code>
 
-  -;SPR-LIST;                                                                   pozadavek na zsikani seznamu souprav v mych oblastech rizeni
-  -;SPR-REMOVE;spr_name                                                         pozadavek na smazani soupravy s cislem spr_name
-    or;SPR-CHANGE;vlastosti soupravy dle definice zpravy v TSouprava
-      (format: nazev;pocet_vozu;poznamka;smer_Lsmer_S;hnaci vozidla)            zmena soupravy
+   - `smerLsmerS` je jeden z řetězců: `L`, `S`, `LS` značící povolený směr soupravy.
+
+### <code><u>oř</u>;SPR-EDIT-ERR;<u>chyba</u></code>
+ * Chybová odpověď na požadavek o uložení vlastností soupravy.
+
+### <code>oř</code>;SPR-EDIT-ACK</code>
+ * Editace soupravy proběhla úspěšně.
+
+### <code>-;SPR-LIST;(<i>spr1</i>)(<i>spr2</i>)(...)</code>
+ * Seznam souprav v oblastech řízení, které má panel autorizován alespoň pro
+   čtení.
+ * TODO: doplnit formát soupravy.
+
+
+## Klient → server
+
+### <code>-;SPR-LIST</code>
+ * Požadavek na odeslání seznamu souprav v OŘ, které má panel autorizován alespoň
+   pro čtení.
+
+### <code>-;SPR-REMOVE;<u>cislo_soupravy<u></code>
+ * Požadavek na odstranění soupravy z kolejiště.
+
+### <code><u>oř</u>;SPR-CHANGE;<u>souprava</u></code>
+ * Změna vlastností soupravy.
