@@ -1,6 +1,23 @@
 # Zprávy pro reliéf [panel serveru](panelServer)
 
-## Klient → server
+## Skupiny příkazů
+
+* [Editace štítku, výluky](panelServer-stitvyl)
+* [Potvrzovací sekvence](panelServer-ps)
+* [Menu](panelServer-menu)
+* [Modelový čas](panelServer-mc)
+* [Posílání zpráv mezi panely](panelServer-msg)
+* [Předávání lokomotiv do ručního řízení](panelserver-lokruc)
+* [Osvětlení](panelServer-osv)
+* [Přehrávání zvuků](panelServer-snd)
+* [Editace souprav](panelServer-spr)
+* [Význam funkci](panelServer-vyzn)
+* [Upozornění při stavění jízdní cesty](panelServer-upo)
+* [Měření času](panelServer-merc)
+* [Zásobník povelů](panelServer-zas)
+* [Editace hnacích vozidel](panelServer-hv)
+
+## Nezařazené příkazy klient → server
 
 ### <code>-;ESCAPE</code>
  * Dispečer stiskl klávesu ESCAPE.
@@ -42,7 +59,8 @@
  * Panel ohlašuje, že má/nemá k dispozici navázané spojení s uLI-daemon
    připraveným přijímat lokomotivy.
 
-## Server → klient
+
+## Nezařazené příkazy server → klient
 
 ### <code>-;INFOMSG;<u>msg</u></code>
  * Server posílá dispečerovi krátkou notifikaci.
@@ -63,55 +81,69 @@
        Pokud je barva rámečku `-`, rámeček se nezobrazuje.
 
     2. **výhybka**; následuje:
-       poloha (cislo odpovidajici poloze na serveru - [disabled = -5, none = -1, plus = 0, minus = 1, both = 2])
+
+       <code>poloha</code>
+       Poloha je číslo odpovídající poloze výhybky na serveru:
+
+        1. -5 = disabled
+        2. -1 = none
+        3. 0 = plus
+        4. 1 = minus
+        5. 2 = both
+
     3. **návěstidlo**; následuje:
-       ab (false = 0, true = 1)
+
+       <code>ab</code>
+       `ab` je číslo `0` nebo `1`.
+
     4. **přejezd**; následuje:
-       stav (otevreno = 0, vystraha = 1, uzavreno = 2, anulace = 3)
+
+       <code>stav</code>
+
+        1. 0 = přejezd otevřen,
+        2. 1 = přejezd ve výstraze,
+        3. 2 = přejezd uzavřen,
+        4. 3 = přejezd v anulaci.
+
     5. **úvazka**; následuje:
-       smer (-5 = disabled, 0 = bez smeru, 1 = zakladni, 2 = opacny); soupravy - cisla souprav oddelene carkou (pokid cislo zacina znakem $, ma byt barevne odliseno barvou - predpovidana souprava)
-         prvni souprava je vzdy ta, ktere do trati prisla prvni
-    6. **zámek**; následuje:
-        zadne dalsi argumenty
 
-### <code>oř;NUZ;stav</code>
-                                                                   stav in [0, 1, 2] - jestli probiha NUZ na DK - fakticky rika, jeslti ma DK blikat
-                                                                                  0 = zadne bloky v NUZ, neblikat
-                                                                                  1 = bloky v NUZ, blikat, nabidnout NUZ>
-                                                                                  2 = probiha NUZ, neblika, nabidnout NUZ<
-### <code>;OR-LIST;(or1id,or1name)(or2id, ...</code>
-                                          zaslani seznamu vsech oblasti rizeni
+       <code>smer;soupravy</code>
 
-### <code>-;LOK;addr:FOUND;lok-string</code>
-                                                   odpoved na existenci hnaciho vozidla s adresou addr
+       `smer`:
+
+         1. -5 = disabled
+         2. 0 = žádný směr
+         3. 1 = základní směr
+         4. 2 = opačný než základní směr
+
+       `soupravy`: čísla souprav oddělená čárkou. Pokud číslo soupavy začíná
+       znakem `$`, má být číslo barevně odlišeno od ostatních (význam:
+       předpovídaná souprava). První souprava je vždy ta, která do trati přišla
+       první.
+
+    6. **zámek**; nenásledují žádné další argumenty
+
+### <code><u>oř</u>;NUZ;<u>stav</u></code>
+ * `stav`:
+   1. 0 = žádné bloky v NUZ, DK nemá blikat,
+   2. 1 = bloky v NUZ, blikat s DK, nabídnout možnost potvrdit NUZ,
+   3. probíhá NUZ, nabídnout `NUZ<`.
+
+### <code>-;LOK;addr:FOUND;<i>základní specifikace hv</i></code>
+ * Odpověď na dotaz o existenci HV na kolejišti.
 
 ### <code>-;LOK;addr;NOT-FOUND</code>
-### <code>oř;DK-CLICK;[0, 1]</code>
-                                                            nastavuje, kam posilat info o kliku na DK, 0 = klientoi, 1 = na server
 
-### <code>oř;RUC;addr;text</code>
-                                                              informace o rucnim rizeni hnaciho vozdila addr; text se zobrazi jako string v panelu
+### <code><u>oř</u>;DK-CLICK;[0,1]</code>
+ * Nastavuje kam post informace o kliku na symbol dopravní kanceláře.
+ * 0 = klientovi, 1 = serveru
 
-### <code>oř;RUC-RM;addr</code>
-                                                                smazani informace o rucnim rizeni hnaciho vozidla
+### <code><u>oř</u>;RUC;<u>addr</u>;<u>text</u></code>
+ * Informace o ručním řízení HV `addr`.
 
-### <code>oř;MAUS;[addr1|addr2|...]</code>
-                                                     pozadavek na prevzeti lokomotiv addr1..addrn do rucniho rizeni multiMaus (uLI-daemon)
+### <code><u>oř</u>;RUC-RM;<u>addr</u></code>
 
+### <code><u>oř</u>;MAUS;[<u>addr1</u>|<u>addr2</u>|...]</code>
+ * Požadavek na převzetí lokomotiv `addr1`..`addrn` do ručního řízení pomocí
+   multiMaus (uLI-daemon).
 
-## Příkazy
-
-* [Editace štítku, výluky](panelServer-stitvyl)
-* [Potvrzovací sekvence](panelServer-ps)
-* [Menu](panelServer-menu)
-* [Modelový čas](panelServer-mc)
-* [Posílání zpráv mezi panely](panelServer-msg)
-* [Předávání lokomotiv do ručního řízení](panelserver-lokruc)
-* [Osvětlení](panelServer-osv)
-* [Přehrávání zvuků](panelServer-snd)
-* [Editace souprav](panelServer-spr)
-* [Význam funkci](panelServer-vyzn)
-* [Upozornění při stavění jízdní cesty](panelServer-upo)
-* [Měření času](panelServer-merc)
-* [Zásobník povelů](panelServer-zas)
-* [Editace hnacích vozidel](panelServer-hv)
