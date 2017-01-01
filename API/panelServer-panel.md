@@ -21,8 +21,7 @@
   -;BOTTOMERR;err;stanice;technologie                                           zobrazeni technologicke chyby
   or;AUTH;rights;comment;username                                               odpoved na pozadavek o autorizaci
 
-  or;CAS;START;id;delka_sekundy;                                                pridani mereni casu, id je vzdy unikatni unsigned int, ktery obvykle zacina od 0
-  or;CAS;STOP;id;                                                               smazani mereni casu
+
   or;CHANGE;typ_blk;tech_blk_id;barva_popredi;barva_pozadi;blikani;dalsi argumenty u konkretnich typu bloku:
     typ_blk = cislo podle typu bloku na serveru
       usek : konec_jc;ramecek_color;[souprava;barva_soupravy;sipkaLsipkaS] -  posledni 3 argumenty jsou nepovinne, pokud je ramecek_color string '-', ramecek se nezobrazuje
@@ -56,7 +55,7 @@
 * [Předávání lokomotiv do ručního řízení](panelserver-lokruc)
 * [Chybové zprávy]()
 * [Upozornění při stavění jízdní cesty]()
-* [Měření času]()
+* [Měření času](panelServer-merc)
 * [Seznam souprav]()
 * [Stav bloků]()
 * [NUZ dopravní kanceláře]()
