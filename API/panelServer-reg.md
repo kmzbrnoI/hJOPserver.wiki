@@ -7,6 +7,9 @@
 
 ### <code>-;LOK;G:PLEASE;<u>or_id</u>;<u>comment</u></code>
  * Požadavek na řízení lokomotivy z dané oblasti řízení.
+ * Na tento požadavek vždy a ihned po zaslání požadavku přijde odpověď
+   `PLEASE-RESP`. Ta potvrzuje přijetí žádosti serverem, nebo odmítá
+    s příslušnou chybovou zprávou.
 
 ### <code>-;LOK;G:CANCEL</code>
  * Zrušení požadavku o lokomotivu.
@@ -47,6 +50,20 @@
 ### <code>-;LOK;G:PLEASE-RESP;[ok,err];<u>info</u></code>
  * Odpověď na žádost o lokomotivu z reliéfu.
  * V info je případná chybová zpráva.
+ * Tato zpráva přijde vždy ihned jako odpověď na zprávu `LOK;G;PLEASE`.
+ * Může se však stát, že server nejdřív žádost potvrdí a pak dispečer žádost
+   odmítne, pak jdou spojením tato data:
+```
+> -;LOK;G;PLEASE;or_id;chci lokomotivu 1234 # klient zada
+< -;LOK;G;PLEASE-RESP;ok # server potrvdil zadost
+< -;LOK;G;PLEASE-RESP;err;Dispečer odmítl žádost # dispecer odmitl zadost, zadost se rusi
+```
+
+ * Nebo může nastat tato situace:
+```
+> -;LOK;G;PLEASE;or_id;chci lokomotivu 1234 # klient zada
+< -;LOK;G;PLEASE-RESP;err;Žádost již probíhá # server zamitl zadost, zadost se rusi
+```
 
 ### <code>-;LOK;G;AUTH;[ok,not,total];<u>info</u></code>
  * Návratová hlášení o autorizaci.
