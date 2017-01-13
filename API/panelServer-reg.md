@@ -1,5 +1,41 @@
 # Regulátor
 
+## Workflow
+
+Řízení hnacích vozidel strojvedoucími probíhá ve dvou módech:
+
+### Žádost dispečerovi
+
+Toto workflow je určeno pro standardní řízení s rolemi dispečer a strojvedoucí.
+
+ 1. Strojvedoucí se přihlásí klientskou aplikací k serveru.
+ 2. Strojvedoucí se autorizuje loginem,
+ 3. Strojvedoucí zažádá konkrétní oblast řízení o lokomotivu.
+ 4. Dispečer přidělí dispečerovi lokomotivu na základě jeho žádosti.
+ 5. Strojvedoucí řídí lokomotivu, má za ni zodpovědnost a plnou kontrolu. Může
+    řídit lokomotivu buď v totálním ručním řízení, nebo řídit jen funkce a jízda
+    zůstává v kontrole počítače.
+ 6. Po ukončení řízení se strojvedoucí odpojí od serveru a ukončí klientskou
+    aplikaci. Při korektním stavění jízdních cest soupravě je řízená souprava
+    automaticky navrácena do kontroly počítače.
+
+### Přímé přidělení lokomotivy
+
+Toto workflow je určené pro případy, kdy dispečer a strojvedoucí jsou jedna a
+tatáž osoba. Typicky se využívá při manipulaci ve stanicích, kde je málo obsluhy.
+
+ 1. Strojvedoucí se přihlásí klientskou aplikací k serveru.
+ 2. Strojvedoucí se autorizuje loginem,
+ 3. Dispečer vygeneruje tzv. *autorizační token* pro konkrétní hnací vozidla.
+ 4. Tento autorizační token předá regulátoru.
+ 5. Regulátor zažádá o řízení lokomotiv, přičemž se prokáže tokeny.
+ 6. Server na základě prokázání se tokeny přidělí regulátoru hnací vozidla, další
+    potvrzení dispečerem není nutné.
+ 7. Strojvedoucí řídí lokomotivu, má za ni zodpovědnost a plnou kontrolu.
+ 8. Po ukončení řízení se strojvedoucí odpojí od serveru a ukončí klientskou
+    aplikaci. Při korektním stavění jízdních cest soupravě je řízená souprava
+    automaticky navrácena do kontroly počítače.
+
 ## Klient → server
 
 ### <code>-;LOK;G;AUTH;<u>username</u>;<u>password</u></code>
@@ -26,7 +62,7 @@
  * Nastavení rychlosti lokomotivy.
 
 ### <code>-;LOK;<u>addr</u>;SPD;<u>sp_km/h</u>;<u>dir</u></code>
- * Nastavení rychlosti směru lokomotivy.
+ * Nastavení rychlosti a směru lokomotivy.
 
 ### <code>-;LOK;<u>addr</u>;D;<u>dir</u></code>
  * Nastavení směru lokomotivy.
@@ -66,7 +102,7 @@
 ```
 
 ### <code>-;LOK;G;AUTH;[ok,not,total];<u>info</u></code>
- * Návratová hlášení o autorizaci.
+ * Odpověď na požadavek o autorizaci.
 
 ### <code>-;LOK;<u>addr</u>;AUTH;[ok,not,stolen,release];<u>info</u>;<u>hv_data</u></code>
  * Odpověď na požadavek o autorizaci řízeni hnacího vozidla (odesíláno take
