@@ -40,6 +40,7 @@ tatáž osoba. Typicky se využívá při manipulaci ve stanicích, kde je málo
 
 ### <code>-;LOK;G;AUTH;<u>username</u>;<u>password</u></code>
  * Požadavek na autorizaci uživatele regulátoru.
+ * Server vždy odpoví zprávou `-;LOK;G;AUTH`.
 
 ### <code>-;LOK;G:PLEASE;<u>or_id</u>;<u>comment</u></code>
  * Požadavek na řízení lokomotivy z dané oblasti řízení.
@@ -49,33 +50,46 @@ tatáž osoba. Typicky se využívá při manipulaci ve stanicích, kde je málo
 
 ### <code>-;LOK;G:CANCEL</code>
  * Zrušení požadavku o lokomotivu.
+ * Server vždy odpoví zprávou `PLEASE-RESP`.
 
 ### <code>-:LOK;<u>addr</u>;PLEASE;<u>token</u></code>
  * Žádost o řízeni konkrétní lokomotivy.
  * Token není potřeba připojovat v případe, kdy lokomotivu už máme autorizovanou
    a bylo nám ukradeno například myší.
+ * Server vždy odpoví zprávou `LOK;G;AUTH`.
 
 ### <code>-;LOK;<u>addr</u>;RELEASE</code>
  * Uvolnění lokomotivy z řízení regulátoru.
+ * Server vždy odpoví zprávou `AUTH;release`.
 
 ### <code>-;LOK;<u>addr</u>;SP;<u>sp_km/h</u></code>
  * Nastavení rychlosti lokomotivy.
+ * Server vždy odpoví zprávou `RESP`.
 
 ### <code>-;LOK;<u>addr</u>;SPD;<u>sp_km/h</u>;<u>dir</u></code>
  * Nastavení rychlosti a směru lokomotivy.
+ * Server vždy odpoví zprávou `RESP`.
 
 ### <code>-;LOK;<u>addr</u>;D;<u>dir</u></code>
  * Nastavení směru lokomotivy.
+ * Server vždy odpoví zprávou `RESP`.
 
 ### <code>-;LOK;<u>addr</u>;F;<u>F_left-F_right</u>;<u>states</u></code>
  * Nastavení funkcí lokomotivy.
  * např.; `or;LOK;F;0-4;00010` nastaví F3 a ostatní F vypne
+ * Server vždy odpoví zprávou `RESP`.
 
 ### <code>-;LOK;<u>addr</u>;STOP</code>
  * Nouzové zastavení lokomotivy.
+ * Server vždy odpoví zprávou `RESP`.
+ * Server odpoví aktuálním stavem lokomotivy.
 
 ### <code>-;LOK;<u>addr</u>;TOTAL;[0,1]</code>
  * Nastavení totálního řízení hnacího vozidla.
+ * Server na tento příkaz vždy odpoví `TOTAL` a jedině tuto informaci lze
+   považovat za směrodatnou v otázce toho, jestli je loko v totálním ručním
+   řízení nebo není. Server může zamítnout přechod do totálního ručního
+   řízení!
 
 ### <code>-;LOK;<u>addr</u>:ASK</code>
  * Tázání se na existenci HV s adresou `addr`.
@@ -83,7 +97,7 @@ tatáž osoba. Typicky se využívá při manipulaci ve stanicích, kde je málo
 
 ## Server → klient
 
-### <code>-;LOK;G:PLEASE-RESP;[ok,err];<u>info</u></code>
+### <code>-;LOK;G:PLEASE-RESP;[ok,err];/<u>info</u>/</code>
  * Odpověď na žádost o lokomotivu z reliéfu.
  * V info je případná chybová zpráva.
  * Tato zpráva přijde vždy ihned jako odpověď na zprávu `LOK;G;PLEASE`.
@@ -101,7 +115,7 @@ tatáž osoba. Typicky se využívá při manipulaci ve stanicích, kde je málo
 < -;LOK;G;PLEASE-RESP;err;Žádost již probíhá # server zamitl zadost, zadost se rusi
 ```
 
-### <code>-;LOK;G;AUTH;[ok,not,total];<u>info</u></code>
+### <code>-;LOK;G;AUTH;[ok,not];<u>info</u></code>
  * Odpověď na požadavek o autorizaci.
 
 ### <code>-;LOK;<u>addr</u>;AUTH;[ok,not,stolen,release];<u>info</u>;<u>hv_data</u></code>
