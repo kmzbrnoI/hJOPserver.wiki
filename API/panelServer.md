@@ -167,6 +167,7 @@ klienta:
  * [Zprávy pro reliéf](panelServer-panel)
  * [Zprávy pro regulátor](panelServer-reg)
  * [Zprávy pro MTB daemon](panelServer-mtbd)
+ * [Zprávy pro staniční hlášení](panelServer-sh)
 
 ## Obecné definice
 
