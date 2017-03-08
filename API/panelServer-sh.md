@@ -24,3 +24,11 @@ TODO
 ### <code><u>oř</u>;SH;ODJEDE;</code>
 ### <code><u>oř</u>;SH;PROJEDE;</code>
 
+## Klient → server
+
+### <code><u>oř</u>;SH;REGISTER;</code>
+ * Registruje staniční hlášení pro oblast řízení *oř*.
+
+### <code><u>oř</u>;SH;UNREGISTER;</code>
+ * Zruší registraci staničního hlášení pro oblast řízení *oř*.
+
