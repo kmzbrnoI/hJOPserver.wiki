@@ -44,13 +44,13 @@ Například:
 
 ## Server → klient
 
-### <code><u>oř</u>;SH;PRIJEDE;{souprava}</code>
+### <code><u>oř</u>;SH;PRIJEDE;{<i>souprava</i>}</code>
  * Požadavek na přehrání hlášení o příjezdu soupravy.
 
-### <code><u>oř</u>;SH;ODJEDE;{souprava}</code>
+### <code><u>oř</u>;SH;ODJEDE;{<i>souprava</i>}</code>
  * Požadavek na přehrání hlášení o odjezdu soupravy.
 
-### <code><u>oř</u>;SH;PROJEDE;{souprava}</code>
+### <code><u>oř</u>;SH;PROJEDE;{<i>souprava</i>}</code>
  * Požadavek na přehrání hlášení o průjezdu soupravy.
 
 ### <code><u>oř</u>;SH;SPEC;???</code>
