@@ -7,16 +7,25 @@ je typický vestavěný do stanice, a hJOPserveru.
 
 ## Obecné informace
 
- * TODO: jak modul staničního hlášení skenuje hJOPservery?
-
 Modul staničního hlášení se připojuje k Panel serveru hJOPserveru a poslouchá
 na příchozivší požadavky na přehrání hlášení.
 
-Všechny příkazy staničního hlášení jsou prefixovány řetězcem <code><u>oř</u>;SH;</code>.
+Všechny příkazy staničního hlášení jsou prefixovány řetězcem
+<code><u>oř</u>;SH;</code>.
 
 ## Workflow
 
-TODO
+ 1. Modul staničního hlášení se připojí k WiFi síti, kterou má uvedenou
+    v konfiguraci.
+ 2. Modul staničního hlášení vyhledá hJOPservery v lokální síti pomocí
+    broadcastu do lokální sítě.
+ 3. Pokud nalezne běžící hJOPserver, ke kterému se má podle konfigurace
+    připojovat, připojí se k němu a zaregistruje staniční hlášení. Jinak
+    poslouchá na UDP discovery portech a čeká na aktivaci serveru (a odesílá
+    UDP požadavek každých 20 s).
+ 4. Po připojení k hJOPserveru poslouchá na příkazy ze serveru, kontroluje
+    existenci spojení.
+
 
 ## Server → klient
 
@@ -24,11 +33,40 @@ TODO
 ### <code><u>oř</u>;SH;ODJEDE;</code>
 ### <code><u>oř</u>;SH;PROJEDE;</code>
 
+### <code><u>oř</u>;SH;SYNC;</code>
+ * Požadavek na aktualizaci lokální databáze zvuků.
+
+### <code><u>oř</u>;SH;CHANGE-SET;<u>sada</u></code>
+ * Změnit aktuální sadu zvuků na <u>sada</u>.
+
+### <code><u>oř</u>;SH;SETS-LIST</code>
+ * Požadavek na získání seznamu dostupných sad zvuků.
+
+
 ## Klient → server
 
-### <code><u>oř</u>;SH;REGISTER;</code>
+### <code><u>oř</u>;SH;REGISTER;<u>sada</u>;<u>verze</u></code>
  * Registruje staniční hlášení pro oblast řízení *oř*.
+ * Modul používá sadu <u>sada</u> na verzi <u>verze</u>.
+
+### <code><u>oř</u>;SH;REGISTER-ERR;<u>chybová zpráva</u></code>
+ * Staniční hlášení není možné inicializovat z důvodu <u>chybová zpráva</u>.
 
 ### <code><u>oř</u>;SH;UNREGISTER;</code>
  * Zruší registraci staničního hlášení pro oblast řízení *oř*.
 
+### <code><u>oř</u>;SH;SYNC;STARTED;</code>
+ * Informuje server o započaté synchronizaci zvuků.
+
+### <code><u>oř</u>;SH;SYNC;DONE;<u>sada</u>;<u>verze</u></code>
+ * Synchronizace zvuků byla dokončena, repozitář zvuků je na verzi <u>verze</u>.
+
+### <code><u>oř</u>;SH;SYNC;ERR;<u>verze</u>;<u>chybová zpráva</u></code>
+ * Synchronizace zvuků skončila s chybou <u>chybová zpráva</u>, repozitář
+   zvuků je na verzi <u>verze</u>.
+
+### <code><u>oř</u>;SH;CHANGE-SET;[OK,ERR];/<u>chybová zpráva</u>/</code>
+ * Odpověď na žádost na změnu sady hlášení.
+
+### <code><u>oř</u>;SH;SETS-LIST;{set1,set2,set3}</code>
+ * Odpověď na požadavek na získání seznamu dostupných sad zvuků.
