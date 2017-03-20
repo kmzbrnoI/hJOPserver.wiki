@@ -27,11 +27,35 @@ Všechny příkazy staničního hlášení jsou prefixovány řetězcem
     existenci spojení.
 
 
+## Definice soupravy
+
+Staniční hlášení definuje soupravu následujícím řetězcem:
+
+```
+číslo;typ;kolej;výchozí stanice;cílová stanice
+```
+
+Například:
+
+```
+608522;Os;1;Zd;Oc
+```
+
+
 ## Server → klient
 
-### <code><u>oř</u>;SH;PRIJEDE;</code>
-### <code><u>oř</u>;SH;ODJEDE;</code>
-### <code><u>oř</u>;SH;PROJEDE;</code>
+### <code><u>oř</u>;SH;PRIJEDE;{souprava}</code>
+ * Požadavek na přehrání hlášení o příjezdu soupravy.
+
+### <code><u>oř</u>;SH;ODJEDE;{souprava}</code>
+ * Požadavek na přehrání hlášení o odjezdu soupravy.
+
+### <code><u>oř</u>;SH;PROJEDE;{souprava}</code>
+ * Požadavek na přehrání hlášení o průjezdu soupravy.
+
+### <code><u>oř</u>;SH;SPEC;???</code>
+ * Požadavek na přehrání speciálního hlášení.
+ * TODO konkrétní hlášení
 
 ### <code><u>oř</u>;SH;SYNC;</code>
  * Požadavek na aktualizaci lokální databáze zvuků.
