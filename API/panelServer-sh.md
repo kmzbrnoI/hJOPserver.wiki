@@ -57,7 +57,7 @@ Například:
  * Požadavek na přehrání speciálního hlášení.
  * TODO konkrétní hlášení
 
-### <code><u>oř</u>;SH;SYNC;</code>
+### <code><u>oř</u>;SH;SYNC</code>
  * Požadavek na aktualizaci lokální databáze zvuků.
 
 ### <code><u>oř</u>;SH;CHANGE-SET;<u>sada</u></code>
