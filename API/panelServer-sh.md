@@ -13,6 +13,9 @@ na příchozivší požadavky na přehrání hlášení.
 Všechny příkazy staničního hlášení jsou prefixovány řetězcem
 <code><u>oř</u>;SH;</code>.
 
+Modul staničního hlášení umožňuje používat libovolné množství sad zvuků, mezi
+kterými lze přepínat příkazy ze serveru.
+
 ## Workflow
 
  1. Modul staničního hlášení se připojí k WiFi síti, kterou má uvedenou
