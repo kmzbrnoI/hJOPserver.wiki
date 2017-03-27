@@ -14,8 +14,7 @@ spouštění systémů. Panel server pro většinu příkazů vyžaduje autentiz
 
  * Se serverem se komunikuje výhradně v kódování UTF-8.
  * Defaultní port serveru je 5896.
- * Komunikace probíhá ve zprávách. Zpráva je jeden řádek ukončený dvojicí
-   znaků CR LF.
+ * Komunikace probíhá ve zprávách. Zpráva je jeden řádek ukončený znakem LF.
  * Každá strana může posílat zprávy kdykoliv uzná za vhodné, žádná strana
    by neměla předpokládat, že na zprávu, která me ve specifikaci uvedeno, že
    na ni následuje odpověď, přijde odpověď hned jako další zpráva.
