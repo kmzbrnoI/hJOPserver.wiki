@@ -56,9 +56,9 @@ Například:
 ### <code><u>oř</u>;SH;PROJEDE;{<i>souprava</i>}</code>
  * Požadavek na přehrání hlášení o průjezdu soupravy.
 
-### <code><u>oř</u>;SH;SPEC;???</code>
+### <code><u>oř</u>;SH;SPEC;[POSUN,NESAHAT,INTRO,SPEC1,SPEC2,SPEC3]</code>
  * Požadavek na přehrání speciálního hlášení.
- * TODO konkrétní hlášení
+ * Přehrává jeden celistvý soubor najednou, neprobíhá žádná syntéza.
 
 ### <code><u>oř</u>;SH;SYNC</code>
  * Požadavek na aktualizaci lokální databáze zvuků.
