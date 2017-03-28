@@ -7,15 +7,11 @@
 
 ### <code><u>oř</u>;SPR-EDIT;<i>specifikace soupravy</i></code>
  * Požadavek na zobrazení editačního formuláře soupravy.
- * Formát soupravy:
-   <code>cislo_soupravy;pocet_vozu;poznamka;smerLsmerS;{[{hv1}][{hv2}][]...}</code>
-
-   - `smerLsmerS` je jeden z řetězců: `L`, `S`, `LS` značící povolený směr soupravy.
 
 ### <code><u>oř</u>;SPR-EDIT-ERR;<u>chyba</u></code>
  * Chybová odpověď na požadavek o uložení vlastností soupravy.
 
-### <code>oř</code>;SPR-EDIT-ACK</code>
+### <code><u>oř</u>;SPR-EDIT-ACK</code>
  * Editace soupravy proběhla úspěšně.
 
 ### <code>-;SPR-LIST;(<i>spr1</i>)(<i>spr2</i>)(...)</code>
