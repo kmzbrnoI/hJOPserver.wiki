@@ -16,6 +16,7 @@
 * [Měření času](panelServer-merc)
 * [Zásobník povelů](panelServer-zas)
 * [Editace hnacích vozidel](panelServer-hv)
+* [Spouštění staničního hlášení](panelServer-shp)
 
 ## Nezařazené příkazy klient → server
 
