@@ -1,7 +1,5 @@
 # Staniční hlášení
 
-**Pozor: toto je pouze návrh protokolu, tento protokol zatím není implementován!**
-
 Tato stránka popisuje komunikační protokol modulu staničního hlášení, který
 je typický vestavěný do stanice, a hJOPserveru.
 
