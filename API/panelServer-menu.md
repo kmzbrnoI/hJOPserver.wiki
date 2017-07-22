@@ -30,7 +30,8 @@ $Klb UV1,-,STIT,VYL
  * TODO: opravdu je na začátku spojovník (tedy žádná OŘ?)
 
 ## Klient → server
-### <code>-;MENUCLICK;<u>text</u></code>
- * Uživatel klikl na položku s textem `text` v menu. Položka je uváděna bez
-   speciálních uvozujících znaků.
+### <code>-;MENUCLICK;<u>text</u>;<u>index</u></code>
+ * Uživatel klikl na položku s textem `text` na indexu `index` v menu. Položka
+   je uváděna bez speciálních uvozujících znaků. Index je počítán od nuly na
+   základě seznamu položek odeslaných serverem k zobrazení.
 
