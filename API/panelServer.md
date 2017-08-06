@@ -1,4 +1,4 @@
-# Panel server v1.0
+# Panel server v1.1
 
 Panel server je server implementující jednoduchý textový protokol vlastního
 návrhu.

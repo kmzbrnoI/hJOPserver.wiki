@@ -33,13 +33,10 @@
  * Požadavek na získání stavu všech bloků v oblasti řízení `oř`.
  * Server odpoví spoustou zpráv `CHANGE`.
 
-### <code><u>oř</u>;CLICK;block_id;button</code>
- * Dispečer klikl na blok `block_id` tlačítkem `button`.
-   1. left mouse button = 0,
-   2. middle mouse button = 1,
-   3. right mouse button = 2,
-   4. keyboard F2 = 3,
-   5. keyboard F3 = 4.
+### <code><u>oř</u>;CLICK;button;/block_id/</code>
+ * Dispečer klikl tlačítkem `button` na blok `block_id`.
+ * Posíláno i pokud dispečer klikl mimo blok (na prázdné plátno).
+ * `button`: `F1,F2,ESCAPE,ENTER`
 
 ### <code><u>oř</u>;AUTH;<u>opravneni</u>;<u>username</u>;<u>password</u></code>
  * Dispečer autorizuje přístup k  oblasti řízení `oř`.
