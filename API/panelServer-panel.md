@@ -20,10 +20,6 @@
 
 ## Nezařazené příkazy klient → server
 
-### <code>-;ESCAPE</code>
- * Dispečer stiskl klávesu ESCAPE.
- * Dispečer například zavřel menu,
-
 ### <code><u>oř</u>;NUZ;<u>stav</u></code>
  * Klient klikl na `NUZ>` nebo `NUZ<` v dopravní kanceláři.
  * `NUZ>` ⇔ stav = 1
