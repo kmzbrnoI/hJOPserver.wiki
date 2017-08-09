@@ -71,7 +71,7 @@
     konkrétní typ bloku:
     1. **úsek**; následuje:
 
-       <code>konec_jc;ramecek_color;/souprava;barva_soupravy;sipkaLsipkaS;barva pozadi soupravy;barva nebarvenych vetvi/</code>
+       <code>konec_jc;barva nebarvenych vetvi;{(nazev_soupravy;sipkaLsipkaS;barva_popredi_soupravy;barva_pozadi_soupravy;barva_ramecku);(...);...}</code>
        Pokud je barva rámečku `-`, rámeček se nezobrazuje.
 
     2. **výhybka**; následuje:
