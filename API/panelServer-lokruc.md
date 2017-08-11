@@ -46,8 +46,11 @@ hJOPserver poskytuje 2 možnosti převzetí lokomotivy do ručního řízení:
 ### <code><u>oř</u>;LOK-REQ;PLEASE;<u>addr1</u>|<u>addr2</u>|...</code>
  * Žádost o vydání tokenů pro lokomotivy `addr1`..`addrn`.
 
-### <code><u>oř</u>;LOK-REQ;U-PLEASE;<u>blok id</u>
+### <code><u>oř</u>;LOK-REQ;U-PLEASE;<u>blok id</u>;/<u>spr_index</u>/
  * Žádost o zaslání seznamu hnacích vozidel na úseku `blok id`.
+ * Pokud uživatel klikl na konkrétní soupravu na úseku, je možnost zaslat
+   index této soupravy v poli `spr_index`. Index se počítá od nuly v lichém
+   směru.
 
 ### <code><u>oř</u>;LOK-REQ;LOK;<u>addr1</u>|<u>addr2</u>|...</code>
  * Dispečer označil lokomotivy s adresami `addr1`..`addrn` k přidělení strojvůdci
