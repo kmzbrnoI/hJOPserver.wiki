@@ -29,10 +29,12 @@
  * Požadavek na získání stavu všech bloků v oblasti řízení `oř`.
  * Server odpoví spoustou zpráv `CHANGE`.
 
-### <code><u>oř</u>;CLICK;button;/block_id/</code>
+### <code><u>oř</u>;CLICK;button;/block_id/;/souprava_index/</code>
  * Dispečer klikl tlačítkem `button` na blok `block_id`.
  * Posíláno i pokud dispečer klikl mimo blok (na prázdné plátno).
  * `button`: `F1,F2,ESCAPE,ENTER`
+ * Pokud je kliknuto na konkrétní soupravu na úseku, je odeslán její index
+   v pořadí od lichého po sudý směr.
 
 ### <code><u>oř</u>;AUTH;<u>opravneni</u>;<u>username</u>;<u>password</u></code>
  * Dispečer autorizuje přístup k  oblasti řízení `oř`.
