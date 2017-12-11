@@ -33,15 +33,17 @@ kterými lze přepínat příkazy ze serveru.
 Staniční hlášení definuje soupravu následujícím řetězcem:
 
 ```
-číslo;typ;kolej;výchozí stanice;cílová stanice
+číslo;typ;kolej;výchozí stanice;cílová stanice;/čas příjezdu/;/čas odjezdu/
 ```
 
 Například:
 
 ```
-608522;Os;1;Zd;Oc
+608522;Os;1;Zd;Oc;9:22;9:25
 ```
 
+Čas příjezdu a odjezdu jsou nepovinné parametry. Čas příjezdu a odjezdu může
+být prázdný.
 
 ## Server → klient
 
