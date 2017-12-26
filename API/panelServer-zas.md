@@ -17,6 +17,9 @@
 ### <code><u>oř</u>;ZAS;UPO</code>
  * Dispečer klikl na UPO u zásobníku povelů.
 
+### <code><u>oř</u>;ZAS;SWITCH;<u>id_from</u>;<u>id_from</u>;<u>id_to</u></code>
+ * Dispečer žádá o změnu pozice JC s id `id_from` na pozici JC `id_to`.
+
 ## Server → klient
 
 ### <code><u>oř</u>;ZAS;VZ</code>
