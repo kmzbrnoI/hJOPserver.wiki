@@ -7,4 +7,4 @@ zdaleka úplná, pro podrobnější informace o hJOPserveru studujte zdrojové k
 
 * [Panel server](panelServer)
 * [PT server](ptServer)
-
+* [UDP discover](udpDiscover)
