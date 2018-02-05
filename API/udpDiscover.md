@@ -2,7 +2,7 @@
 
 UDP discover je mechanismus sloužící k vyhledání hJOPserverů v síti. UDP
 discover server běží na hJOPserveru na **portu 5880** a odpovídá na příchozí
-požadavky. Spojení je typicky realizováno před odesílání UDP paketů na
+požadavky. Spojení je typicky realizováno přes odesílání UDP paketů na
 broadcast.
 
 ## Formát zpráv
@@ -24,7 +24,7 @@ Status může být:
 ### Příklad: klient → server
 
 ```
-"hJOP";1.0;panel;;10.30.137.56;;;
+hJOP;1.0;panel;;10.30.137.56;;;
 ```
 
 IP adresa klienta není důležitá. Prázdná pole na konci zprávy lze vynechat.
@@ -34,7 +34,7 @@ mimo `server`.
 ### Příklad: server → klient
 
 ```
-"hJOP";1.0;sever;hJOPserver;10.30.137.10;5823;on;Můj milý server
+hJOP;1.0;sever;hJOPserver;10.30.137.10;5823;on;Můj milý server
 ```
 
 ## Workflow
