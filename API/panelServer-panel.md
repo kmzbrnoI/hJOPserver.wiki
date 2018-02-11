@@ -119,6 +119,14 @@
 
     6. **zámek**; nenásledují žádné další argumenty
 
+    7. **součtová hláska**; následuje:
+
+       <code>barva_levy;barva_pravy</code>
+
+       `barva_levy` je barva levého symbolu vedle čísla koleje součtové hlásky,
+       `barva_pravy` je pak barva pravého symbolu vedle čísla koleje součtové
+       hlásky.
+
 ### <code><u>oř</u>;NUZ;<u>stav</u></code>
  * `stav`:
    1. 0 = žádné bloky v NUZ, DK nemá blikat,
