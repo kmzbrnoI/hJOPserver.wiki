@@ -17,6 +17,7 @@
 * [Zásobník povelů](panelServer-zas)
 * [Editace hnacích vozidel](panelServer-hv)
 * [Spouštění staničního hlášení](panelServer-shp)
+* [Zadávání odložení odjezdu](panelServer-oodj)
 
 ## Nezařazené příkazy klient → server
 
