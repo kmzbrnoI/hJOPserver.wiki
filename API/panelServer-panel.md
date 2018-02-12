@@ -73,7 +73,8 @@
     konkrétní typ bloku:
     1. **úsek**; následuje:
 
-       <code>konec_jc;barva nebarvenych vetvi;{(nazev_soupravy;sipkaLsipkaS;barva_popredi_soupravy;barva_pozadi_soupravy;barva_ramecku);(...);...}</code>
+       <code>konec_jc;barva nebarvenych vetvi;{(nazev_soupravy;sipkaLsipkaS;
+       barva_popredi_soupravy;barva_pozadi_soupravy;barva_ramecku);(...);...}</code>
        Pokud je barva rámečku `-`, rámeček se nezobrazuje.
 
     2. **výhybka**; následuje:
@@ -115,7 +116,12 @@
        `soupravy`: čísla souprav oddělená čárkou. Pokud číslo soupavy začíná
        znakem `$`, má být číslo barevně odlišeno od ostatních (význam:
        předpovídaná souprava). První souprava je vždy ta, která do trati přišla
-       první.
+       první. Za číslem soupravy mohou následovat názvy hnacích vozidel.
+
+       Příklad souprav:
+       ```
+       501523|Bardotka|Cmelak,$5125|Ventilovka
+       ```
 
     6. **zámek**; nenásledují žádné další argumenty
 
