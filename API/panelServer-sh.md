@@ -56,7 +56,8 @@ být prázdný.
  * `kód chyby` může být:
    - `NONEXISTING_OR`: OŘ, kterou chce klient registrovat, neexistuje,
    - `ALREADY_REGISTERED`: OŘ, kterou chce klient zaregistrovat, již byla
-     zaregistrována (a registrace je nadále platná).
+     zaregistrována (a registrace je nadále platná),
+   - `INTERNAL_ERROR`: vnitřní chyba serveru, více informací na serveru.
 
  * V případě odpovědi `ERR` server žádným způsobem neinformuje dispečera, že staniční
    hlášení nebylo zaregistrováno. Pokud staniční hlášení není schopné pokračovat
@@ -72,7 +73,8 @@ být prázdný.
  * `kód chyby` může být:
    - `NONEXISTING_OR`: OŘ, kterou chce klient odregistrovat, neexistuje,
    - `NOT_REGISTERED`: OŘ, kterou chce klient odregistrovat, není pro tohoto
-     klienta zaregistrována.
+     klienta zaregistrována,
+   - `INTERNAL_ERROR`: vnitřní chyba serveru, více informací na serveru.
 
 ### <code><u>oř</u>;SH;PRIJEDE;{<i>souprava</i>}</code>
  * Požadavek na přehrání hlášení o příjezdu soupravy.
