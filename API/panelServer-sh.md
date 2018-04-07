@@ -47,6 +47,33 @@ být prázdný.
 
 ## Server → klient
 
+### <code><u>oř</u>;SH;REGISTER-RESPONSE;<u>stav</u>;/<u>kód chyby</u>/</code>
+ * Odpověd na příkaz `REGISTER`.
+ * `stav` je jeden ze stringů:
+   - `OK`: registrace se povedla,
+   - `NOK`: registrace se nepovedla, v dalším příkazu následuje kód chyby.
+
+ * `kód chyby` může být:
+   - `NONEXISTING_OR`: OŘ, kterou chce klient registrovat, neexistuje,
+   - `ALREADY_REGISTERED`: OŘ, kterou chce klient zaregistrovat, již byla
+     zaregistrována (a registrace je nadále platná).
+
+ * V případě odpovědi `ERR` server žádným způsobem neinformuje dispečera, že staniční
+   hlášení nebylo zaregistrováno. Pokud staniční hlášení není schopné pokračovat
+   v registraci a chce o tom informovat dispečera (mělo by chtít), musí odeslat
+   příkaz `REGISTER-ERR` (viz níže).
+
+### <code><u>oř</u>;SH;UNREGISTER-RESPONSE;<u>stav</u>;/<u>kód chyby</u>/</code>
+ * Odpověd na příkaz `UNREGISTER`.
+ * `stav` je jeden ze stringů:
+   - `OK`: odregistrace se povedla,
+   - `NOK`: odregistrace se nepovedla, v dalším příkazu následuje kód chyby.
+
+ * `kód chyby` může být:
+   - `NONEXISTING_OR`: OŘ, kterou chce klient odregistrovat, neexistuje,
+   - `NOT_REGISTERED`: OŘ, kterou chce klient odregistrovat, není pro tohoto
+     klienta zaregistrována.
+
 ### <code><u>oř</u>;SH;PRIJEDE;{<i>souprava</i>}</code>
  * Požadavek na přehrání hlášení o příjezdu soupravy.
 
@@ -75,6 +102,7 @@ být prázdný.
 ### <code><u>oř</u>;SH;REGISTER;<u>sada</u>;<u>verze</u></code>
  * Registruje staniční hlášení pro oblast řízení *oř*.
  * Modul používá sadu <u>sada</u> na verzi <u>verze</u>.
+ * Na tento příkaz server vždy odpoví příkazem `REGISTER-RESPONSE`
 
 ### <code><u>oř</u>;SH;REGISTER-ERR;<u>chybová zpráva</u></code>
  * Staniční hlášení není možné inicializovat z důvodu <u>chybová zpráva</u>.
