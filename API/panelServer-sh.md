@@ -51,7 +51,7 @@ být prázdný.
  * Odpověd na příkaz `REGISTER`.
  * `stav` je jeden ze stringů:
    - `OK`: registrace se povedla,
-   - `NOK`: registrace se nepovedla, v dalším příkazu následuje kód chyby.
+   - `ERR`: registrace se nepovedla, v dalším příkazu následuje kód chyby.
 
  * `kód chyby` může být:
    - `NONEXISTING_OR`: OŘ, kterou chce klient registrovat, neexistuje,
@@ -67,7 +67,7 @@ být prázdný.
  * Odpověd na příkaz `UNREGISTER`.
  * `stav` je jeden ze stringů:
    - `OK`: odregistrace se povedla,
-   - `NOK`: odregistrace se nepovedla, v dalším příkazu následuje kód chyby.
+   - `ERR`: odregistrace se nepovedla, v dalším příkazu následuje kód chyby.
 
  * `kód chyby` může být:
    - `NONEXISTING_OR`: OŘ, kterou chce klient odregistrovat, neexistuje,
