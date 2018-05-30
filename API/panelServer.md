@@ -174,3 +174,9 @@ klienta:
  * [Specifikace soupravy](panelServer-sprspec)
  * [Specifikace barvy](panelServer-color)
 
+## Changelog
+
+Viz git tags.
+
+ * `v1.0`: první verze protokolu
+ * `v1.1`: změněn význam kliků panelu
