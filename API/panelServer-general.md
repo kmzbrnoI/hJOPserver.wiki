@@ -6,7 +6,7 @@
  * Handshake navazování komunikace od klienta k serveru.
  * Server odpovídá příkazem [`HELLO`](#-helloverze-1)
  * Klient posílá verzi protokolu, kterou implementuje.
- * Aktuální verze: `1.0`.
+ * Aktuální verze: `1.1`.
 
 ### Server → klient
 #### <code>-;HELLO;<u>verze</u></code>
