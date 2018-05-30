@@ -1,4 +1,4 @@
-# Přebírání hnacího vozidel do ručního řízení skrze [panel server](panelServer)
+# Přebírání hnacích vozidel do ručního řízení skrze [panel server](panelServer)
 
 hJOPserver poskytuje 2 možnosti převzetí lokomotivy do ručního řízení:
 
