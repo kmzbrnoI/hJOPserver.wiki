@@ -5,14 +5,14 @@ návrhu.
 
 Panel server je primární komunikační kanál pro připojené klienty, umožňuje
 připojení panelů, regulárů, debugovacích nástrojů apod. Panel server umožňuje
-komunikaci v obou směrech (server → klient, klient → server).
+komunikaci v obou směrech (server → klient, klient → server).
 
-Panel server je zakompilovaný přímo v hJOPserveru, spouští se automaticky při
+Panel server je zakompilovaný přímo v hJOPserveru, spouští se automaticky při
 spouštění systémů. Panel server pro většinu příkazů vyžaduje autentizaci.
 
 ## Technická specifikace
 
- * Se serverem se komunikuje výhradně v kódování UTF-8.
+ * Se serverem se komunikuje výhradně v kódování UTF-8.
  * Defaultní port serveru je 5896.
  * Komunikace probíhá ve zprávách. Zpráva je jeden řádek ukončený znakem LF.
  * Každá strana může posílat zprávy kdykoliv uzná za vhodné, žádná strana
@@ -21,9 +21,9 @@ spouštění systémů. Panel server pro většinu příkazů vyžaduje autentiz
 
 ## Syntax zprávy
 
-Každá zpráva se skládá z několika řetězců dohromady spojených znakem `;`
-(středník). Řetězec sám může být složený z dalších podřetězců, toto je vždy
-definováno u konkrétní zprávy níže.
+Každá zpráva se skládá z několika řetězců dohromady spojených znakem `;`
+(středník). Řetězec sám může být složený z dalších podřetězců, toto je vždy
+definováno u konkrétní zprávy níže.
 
 Příklad:
 
@@ -31,7 +31,7 @@ Příklad:
 -;MOD-CAS;STOP;
 ```
 
-je validní zpráva skládající se z řetězců:
+je validní zpráva skládající se z řetězců:
 
  0. `-`
  1. `MOD-CAS`
@@ -43,7 +43,7 @@ Středník na konci zprávy je nepovinný.
 řetězec mezi dvěma středníky musí být korektně naparsován jako prázdné pole a
 text `AC` musí být naparsován jako text na indexu 3 (při indexování zleva od nuly).
 
-**Pozor**: Protokol spoléhá na konkrétní pozicích řetězců, je proto nutné příchozivší
+**Pozor**: Protokol spoléhá na konkrétní pozice řetězců, je proto nutné příchozivší
 text správně parsovat!
 
 ### Nedělitelný text
@@ -69,9 +69,9 @@ nikoliv takto:
  2. `{ahoj`
  3. `baba}`
 
-Protože protokol obsahuje několik speciálních znaků (zatím víme jen o středníku),
-ale v budoucnu se objeví další oddělovače, je nutné escapsovat text od uživatele
-právě pomocí složených závorek. Tím se předejde tomu, co je v terminologii webů
+Protože protokol obsahuje několik speciálních znaků (zatím víme jen o středníku),
+ale v budoucnu se objeví další, je nutné escapsovat text od uživatele
+právě pomocí složených závorek. Tím se předejde tomu, co je v terminologii webů
 nazváno SQL injection.
 
 **Váš program by měl všechny vstupy od uživatele zavírat do složených závorek
@@ -89,7 +89,7 @@ Všimněte si také, že poslední příklad naparsoval text `{ahoj;baba}` jako
 `ahoj;baba`, nikoliv jako `{ahoj;baba}`. Toto chování je správné a chtěné!
 Vaše parsovátko by s ním mělo počítat
 
-Je také nutné počítat s vnořenými řetězci. Příklad:
+Je také nutné počítat s vnořenými řetězci. Příklad:
 
 ```
 -;SOB;{LOS;KLOKAN;{VEDRO;VUL}};
@@ -108,7 +108,7 @@ Po zavolání parsovátka na 2. položku je naparsováno:
 
 Řetězec `VEDRO;VUL` lze opět parsovat dále.
 
-Teď si jistě dovedete představit hezké rekurzvní parsovátko, které vyrváří
+Teď si jistě dovedete představit hezké rekurzivní parsovátko, které vytváří
 slovníkovou strukturu. Toto ale není dobrý nápad, protože některé zprávy mají
 jiné oddělovače. Příklad:
 
@@ -119,37 +119,37 @@ jiné oddělovače. Příklad:
 ## Sémantika zprávy
 
  * Zpráva může obsahovat klíčová slova a čisté stringy: například konkrétní text
-   štítku, výluky, poznámka k soupravě, ...
+   štítku, výluky, poznámku k soupravě, ...
  * **Na velikosti písmen klíčových slov nezáleží!**
    `SET-PROPERTY` = `set-property` = `SeT-prOPeRtY`
- * Jako kořenový odděloval je vždy použit středník.
+ * Jako kořenový oddělovač je vždy použit středník.
  * Nultý řetězec každé zprávy je buď:
    1. unikátní id oblasti řízení (například `klb`) značící, že zpráva patří
       určité oblasti řízení, nebo
    2. `-` (spojovník) značící, že zpráva patří klientu/serveru obecně, nikoliv
-      oblasti řízení (např. příkaz k nastavení modelového času).
+      oblasti řízení (např. příkaz k nastavení modelového času).
 
 ## Popis specifikace
 
-Níže následuje popis konkrétních zpráv, v tomto popisu budeme používat speciální
+Níže následuje popis konkrétních zpráv, v tomto popisu budeme používat speciální
 značky:
 
- 1. `[]` (hranaté závorky) značí, že na tomto poli může následovat jedna z hodnot
-    uvedených v závorce; hodnoty jsou oddělené čárkou. Například: `[OK,ERR]` značí,
+ 1. `[]` (hranaté závorky) značí, že na tomto poli může následovat jedna z hodnot
+    uvedených v závorce; hodnoty jsou oddělené čárkou. Například: `[OK,ERR]` značí,
     že text může být buď `OK` nebo `ERR`.
  2. <code><u>zprava</u></code> (libovolný podtržený text) značí, že podtržený text není klíčové
     slovo, ale konkrétní text významu podtrženého slova. Například _poznamka k bloku_
     specifikuje, že na tomto místě má být libovolný text značící poznámku k bloku.
- 3. <code>*odkaz*</code> (text italic) specifikuje, že na tomto místě je delší zpráva, která
-    je definovaná v odkazu. Například <code>-;*specifikace hnaciho vozidla*</code>.
- 4. <code>/parametr/</code> v lomítkách je nepovinný parametr.
+ 3. <code>*odkaz*</code> (text italic) specifikuje, že na tomto místě je další zpráva, která
+    je definovaná v odkazu. Například <code>-;*specifikace hnaciho vozidla*</code>.
+ 4. <code>/parametr/</code> v lomítkách je nepovinný parametr.
 
 Následující stránky obsahují specifikace objektů posílaných v požadavcích a
 odpovědích.
 
 ## Workflow protokolu
 
- 1. Klient se připojí k serveru pomocí protokolu TCP.
+ 1. Klient se připojí k serveru pomocí protokolu TCP.
  2. Klient pošle [handshake](panelServer-general#handshake).
  3. Klient vyčká na [odpověď na handshake](panelServer-general#handshake).
  4. Po úspěšném přijetí odpovědi klientem je navázána komunikace.
@@ -159,7 +159,7 @@ odpovědích.
 
 ## Konkrétní zprávy
 
-Konkrétních zpráv je mnoho, proto  jsou rozdělené do více stránek podle typu
+Konkrétních zpráv je mnoho, proto jsou rozdělené do více stránek podle typu
 klienta:
 
  * [Obecné zprávy pro všechny](panelServer-general)
