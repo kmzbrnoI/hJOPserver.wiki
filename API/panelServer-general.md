@@ -27,12 +27,6 @@ ten klient, který jej zastavil. Stav DCC pro klienta může být
 
 Stav DCC je poslán každému klientu po úspěšném handshake.
 
-## Ping
-
-Kdokoliv může poslat příkaz `-;PING`, například za účelem otestování funkčnosti
-TCP spojení. Na tento příkaz není nutné odpovídat (TCP protokol sám zajistí
-potvrzení odpovědi).
-
 ### Klient → server
 #### <code>-;DCC;GO</code>
  * Spustit DCC na kolejišti.
@@ -55,3 +49,9 @@ potvrzení odpovědi).
  * DCC v kolejišti bylo zastaveno, klient nemá nárok na znovu spuštění.
 
 ## [Seznam oblastí řízení](panelServer-ors)
+
+## Ping
+
+Kdokoliv může poslat příkaz `-;PING`, například za účelem otestování funkčnosti
+TCP spojení. Na tento příkaz není nutné odpovídat (TCP protokol sám zajistí
+potvrzení odpovědi).
