@@ -4,7 +4,7 @@ hJOPserver poskytuje 2 možnosti převzetí lokomotivy do ručního řízení:
 
  1. Dispečer si vyžádá autorizační token pro konkrétní hnací vozidlo a token
     předá strojvůdci. Strojvůdce, který se prokáže platným tokenem, je připuštěn
-    k řízneí hnacího vozidla. Token vždy náleží jednomu hnacímu vozidlu a má
+    k řízení hnacího vozidla. Token vždy náleží jednomu hnacímu vozidlu a má
     omezenou časovou platnost.
  2. Strojvůdce může zažádat přímo oblast řízení o lokomotivu. Dispečer mu pak
     přidělí lokomotivu.
@@ -18,7 +18,7 @@ hJOPserver poskytuje 2 možnosti převzetí lokomotivy do ručního řízení:
 ### <code><u>oř</u>;LOK-TOKEN;ERR;addr1|addr2...;<u>komentář</u></code>
  * Chybová odpověď na žádost o tokeny lokomotiv.
 
-### <code><u>oř</u>;LOK-REQ;REQ;<u>username</u>;<u>firstname</u>;<u>lastname</u>;<u>comment</u></code
+### <code><u>oř</u>;LOK-REQ;REQ;<u>username</u>;<u>firstname</u>;<u>lastname</u>;<u>comment</u></code>
  * Žádost o přidělení hnacího vozidla od strojvůdce.
 
 ### <code><u>oř</u>;LOK-REQ;U-OK;[<u>hv1</u>][<u>hv2</u>]...</code>
@@ -32,7 +32,7 @@ hJOPserver poskytuje 2 možnosti převzetí lokomotivy do ručního řízení:
 ### <code><u>oř</u>;LOK-REQ;OK</code>
  * Seznam lokomotiv, o kterých dispečer prohlásil, že je přiděluje strojvůdci,
    byl schválen serverem a přidělen strojvůdci.
-                                                                 seznam loko na rucni rizeni schvalen serverem
+
 ### <code><u>oř</u>;LOK-REQ;ERR;<u>chyba</u></code>
  * Seznam lokomotiv, o kterých dispečer prohlásil, že je přiděluje strojvůdci,
    byl zamítnut serverem, lokomotivy nebyly přiděleny strojvůdci.
