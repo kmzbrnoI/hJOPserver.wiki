@@ -3,7 +3,7 @@
 Server může kdykoliv vyzvat klienta o editaci štítku či výluky. Klient by měl
 uživateli nabídnout editační řádek štítku/výluky.
 
-Když klient nechce editovat štítek/výluku, panel pošle (TODO opravdu???) `ESCAPE`.
+Když klient nechce editovat štítek/výluku, panel pošle `ESCAPE`.
 
 ### Klient → server
 

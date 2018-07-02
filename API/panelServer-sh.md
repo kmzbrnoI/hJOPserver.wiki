@@ -48,7 +48,7 @@ být prázdný.
 ## Server → klient
 
 ### <code><u>oř</u>;SH;REGISTER-RESPONSE;<u>stav</u>;/<u>kód chyby</u>/</code>
- * Odpověd na příkaz `REGISTER`.
+ * Odpověď na příkaz `REGISTER`.
  * `stav` je jeden ze stringů:
    - `OK`: registrace se povedla,
    - `ERR`: registrace se nepovedla, v dalším příkazu následuje kód chyby.
@@ -65,7 +65,7 @@ být prázdný.
    příkaz `REGISTER-ERR` (viz níže).
 
 ### <code><u>oř</u>;SH;UNREGISTER-RESPONSE;<u>stav</u>;/<u>kód chyby</u>/</code>
- * Odpověd na příkaz `UNREGISTER`.
+ * Odpověď na příkaz `UNREGISTER`.
  * `stav` je jeden ze stringů:
    - `OK`: odregistrace se povedla,
    - `ERR`: odregistrace se nepovedla, v dalším příkazu následuje kód chyby.

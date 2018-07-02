@@ -25,7 +25,7 @@ mtb: {
 }
 ```
 
-MTB vstupy značí v uvedném pořadí toto:
+MTB vstupy značí v uvedeném pořadí toto:
  1. detekce koncové polohy +
  2. detekce koncové polohy -
  3. nastavení polohy +
@@ -65,7 +65,7 @@ Blok úsek může přidávat tato data:
 smyckaUsek: boolean
 ```
 
- * Smyčkový úsek je vyplněn práve tehdy, je-li `true`.
+ * Smyčkový úsek je vyplněn právě tehdy, je-li `true`.
 
 MTB vstupy značí MTB vstupy jednotlivých sekcí úseku.
 

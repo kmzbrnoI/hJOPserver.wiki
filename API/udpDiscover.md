@@ -8,7 +8,7 @@ broadcast.
 ## Formát zpráv
 
 Jak zpráva od serveru, tak zpráva od klienta, má jednotný formát. Jedná se
-o 1 řádek textu ukončený znaky LF (volitelně CR LF), ve kterém jsou jednotivé
+o 1 řádek textu ukončený znaky LF (volitelně CR LF), ve kterém jsou jednotlivé
 segmenty oddělené středníkem. Řetězec je kódován v UTF-8.
 
 ```

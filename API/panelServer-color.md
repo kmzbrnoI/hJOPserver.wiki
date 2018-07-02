@@ -1,7 +1,7 @@
 # Transport barev [panelServeru](panelServer)
 
 Barva se přenáší jako text, který obsahuje 3 šestnáctková čísla.
-Například: FFAAFF.
+Například: `FFAAFF`.
 
 Pořadí složek:
 

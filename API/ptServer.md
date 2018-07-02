@@ -5,20 +5,20 @@ PT server je http server implementující REST API. Jeho účel je
  * poskytnout rozhraní k řízení kolejiště pro studenty MENDELU.
 
 S PT serverem se komunikuje ve formátu JSON. Veškerá dokumentace, jména
-endpointů, atributů a osttaně všeho jsou v češtině.
+endpointů, atributů a ostatně všeho jsou v češtině.
 
 PT server je zakompilovaný v základní verzi hJOPserveru, avšak automaticky
 se nespouští. PT server nevyžaduje žádnou autentizaci, což by mělo být, vzhledem
 k vypnutému serveru by default, únosně bezpečné.
 
-## Funckcionalita
+## Funkcionalita
 
 PT server umožňuje toto:
 
  * dotazovat server na data a stav,
    - bloků,
    - hnacích vozidel,
- * přestavít výhybku,
+ * přestavit výhybku,
  * řídit hnací vozidlo na základě adresy.
 
 ## Technická specifikace

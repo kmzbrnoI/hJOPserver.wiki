@@ -4,7 +4,7 @@ Panel server je server implementující jednoduchý textový protokol vlastního
 návrhu.
 
 Panel server je primární komunikační kanál pro připojené klienty, umožňuje
-připojení panelů, regulárů, debugovacích nástrojů apod. Panel server umožňuje
+připojení panelů, regulátorů, debugovacích nástrojů apod. Panel server umožňuje
 komunikaci v obou směrech (server → klient, klient → server).
 
 Panel server je zakompilovaný přímo v hJOPserveru, spouští se automaticky při
@@ -70,7 +70,7 @@ nikoliv takto:
  3. `baba}`
 
 Protože protokol obsahuje několik speciálních znaků (zatím víme jen o středníku),
-ale v budoucnu se objeví další, je nutné escapsovat text od uživatele
+ale v budoucnu se objeví další, je nutné escapovat text od uživatele
 právě pomocí složených závorek. Tím se předejde tomu, co je v terminologii webů
 nazváno SQL injection.
 
