@@ -118,11 +118,12 @@
        znakem `$`, má být číslo barevně odlišeno od ostatních (význam:
        předpovídaná souprava). První souprava je vždy ta, která do trati přišla
        první. Za číslem soupravy následuje čas odjezdu. Pokud čas není definován,
-       je pole prázdné. Za časem mohou následovat názvy hnacích vozidel.
+       je pole prázdné. Pokud čas odjezdu začíná znakem `$`, jedná se o zvýrazněný
+       (předpovídaný) čas odjezdu. Za časem mohou následovat názvy hnacích vozidel.
 
        Příklad souprav:
        ```
-       501523|05|Bardotka|Cmelak,$5125||Ventilovka
+       501523|05|Bardotka|Cmelak,$5125|$32|Ventilovka
        ```
 
     6. **zámek**; nenásledují žádné další argumenty
