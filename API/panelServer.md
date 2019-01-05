@@ -165,7 +165,7 @@ klienta:
  * [Obecné zprávy pro všechny](panelServer-general)
  * [Zprávy pro reliéf](panelServer-panel)
  * [Zprávy pro regulátor](panelServer-reg)
- * [Zprávy pro MTB daemon](panelServer-mtbd)
+ * [Zprávy pro RCS daemon](panelServer-rcsd)
  * [Zprávy pro staniční hlášení](panelServer-sh)
 
 ## Obecné definice
