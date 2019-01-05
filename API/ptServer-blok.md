@@ -7,7 +7,7 @@ id: integer,
 typ: ("vyhybka", "usek", "ir", "scom", "prejezd", "trat", "uvazka", "zamek", "rozpojovac", "tratUsek", "vystup"),
 ```
 
-Význam MTB portů je u každého bloku jiný, viz níže.
+Význam RCS portů je u každého bloku jiný, viz níže.
 
 ## Blok výhybka
 
@@ -17,7 +17,7 @@ spojka: integer,
 zamek: integer,
 usek: integer,
 zamekPoloha: ("+", "-"),
-mtb: {
+rcs: {
     "vstup+": {board: integer, port:integer},
     "vstup-": {...},
     "vystup+": {...},
@@ -25,7 +25,7 @@ mtb: {
 }
 ```
 
-MTB vstupy značí v uvedeném pořadí toto:
+RCS vstupy značí v uvedeném pořadí toto:
  1. detekce koncové polohy +
  2. detekce koncové polohy -
  3. nastavení polohy +
@@ -51,7 +51,7 @@ Blok úsek vždy přidává tato data:
 ```
 delka: integer,
 zesilovac: string,
-mtb: [
+rcs: [
     {
         board: integer,
         port: integer
@@ -67,7 +67,7 @@ smyckaUsek: boolean
 
  * Smyčkový úsek je vyplněn právě tehdy, je-li `true`.
 
-MTB vstupy značí MTB vstupy jednotlivých sekcí úseku.
+RCS vstupy značí RCS vstupy jednotlivých sekcí úseku.
 
 Stav bloku úsek vždy obsahuje tato data:
 ```
@@ -96,13 +96,13 @@ vyluka: string,
 
 Blok IR vždy přidává tato data:
 ```
-mtb: {
+rcs: {
     board: integer,
     port: integer
 }
 ```
 
-MTB vstup je právě jeden a značí onen jeden MTB vstup pro IR čidlo.
+RCS vstup je právě jeden a značí onen jeden RCS vstup pro IR čidlo.
 
 Stav bloku IR obsahuje tato data:
 ```
