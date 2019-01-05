@@ -1,4 +1,4 @@
-# PT server
+# PT server v1.1.0
 
 PT server je http server implementující REST API. Jeho účel je
  * umožnit vzdálenou správu hJOPserveru,
@@ -209,3 +209,8 @@ Akceptované atributy:
 
 Atributy lze kombinovat. Pokud je zadáno `rychlostStupne` i `rychlostKmph`,
 vybere se `rychlostStupne`. `rychlostKmph` je v takovém případě ignorováno.
+
+## Historie revizí
+
+ * v1.0.0: první verze PT serveru
+ * v1.1.0: sekce `mtb` nahrazena sekcí `rcs`
