@@ -36,6 +36,8 @@
  * `button`: `F1,F2,ESCAPE,ENTER`
  * Pokud je kliknuto na konkrétní soupravu na úseku, je odeslán její index
    v pořadí od lichého po sudý směr.
+ * Pokud je kliknuto na konkrétní soupravu na úvazce, je odeslán její index
+   v trati.
 
 ### <code><u>oř</u>;AUTH;<u>opravneni</u>;<u>username</u>;<u>password</u></code>
  * Dispečer autorizuje přístup k  oblasti řízení `oř`.
