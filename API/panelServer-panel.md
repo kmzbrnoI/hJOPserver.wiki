@@ -116,16 +116,19 @@
          3. 1 = základní směr
          4. 2 = opačný než základní směr
 
-       `soupravy`: čísla souprav oddělená čárkou. Pokud číslo soupavy začíná
-       znakem `$`, má být číslo barevně odlišeno od ostatních (význam:
-       předpovídaná souprava). První souprava je vždy ta, která do trati přišla
-       první. Za číslem soupravy následuje čas odjezdu. Pokud čas není definován,
-       je pole prázdné. Pokud čas odjezdu začíná znakem `$`, jedná se o zvýrazněný
-       (předpovídaný) čas odjezdu. Za časem mohou následovat názvy hnacích vozidel.
+       `soupravy`: čísla souprav oddělená čárkou. První souprava je vždy ta,
+       která do trati přišla první. POZOR: změna ve verzi server → klient 1.1.
+       Formát soupravy:
+
+        * Číslo soupravy.
+        * Barva čísla soupravy.
+        * Čas odjezdu.
+        * Barva času odjezdu.
+        * Názvy hnacích vozidel soupravy oddělené svislítkem (|).
 
        Příklad souprav:
        ```
-       501523|05|Bardotka|Cmelak,$5125|$32|Ventilovka
+       501523|FFFFFF|05|FFFFFF|Bardotka|Cmelak,5125|FFFF00|32|FFFF00|Ventilovka
        ```
 
     6. **zámek**; nenásledují žádné další argumenty

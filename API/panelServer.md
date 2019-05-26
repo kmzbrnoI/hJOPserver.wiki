@@ -1,4 +1,7 @@
-# Panel server v1.1
+# Panel server
+
+* Server → klient v1.1
+* Klient → server v1.1
 
 Panel server je server implementující jednoduchý textový protokol vlastního
 návrhu.
@@ -174,9 +177,12 @@ klienta:
  * [Specifikace soupravy](panelServer-sprspec)
  * [Specifikace barvy](panelServer-color)
 
-## Changelog
+## Changelog server → klient
 
-Viz git tags.
+ * `v1.0`: první verze protokolu
+ * `v1.1`: změněn formát souprav v trati (doplněna možnost posílat barvy)
+
+## Changelog klient → server
 
  * `v1.0`: první verze protokolu
  * `v1.1`: změněn význam kliků panelu
