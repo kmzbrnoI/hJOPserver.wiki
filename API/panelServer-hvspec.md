@@ -14,7 +14,8 @@ Jednořádkový řetězec ve formátu:
 ```
 název|majitel|označení|poznámka|DCC adresa|třída|číslo soupravy|
 orientace stanovište A|funkce|rychlost ve stupních|rychlost km/h|směr|
-id oblasti řízení|
+id oblasti řízení|{[{cv1take|cv1take-value}][{...}]...}|{[{cv1release|cv1release-value}][{...}]...}|
+{vyznam-F0;vyznam-F1;...}|typ funkcí
 ```
 
  * `DCC adresa` je číslo v rozsahu 0-9999.
@@ -35,6 +36,8 @@ id oblasti řízení|
    - 0 = vpřed
    - 1 = vzad
  * `id oblasti řízení` je id té OŘ, ve které se hnací vozidlo momentálně nachází.
+ * `Typ funkcí` je řetězec složený z písmen `M` (_momentary function_) a `P`
+   (permanent function), který má takovou délku, jaký je počet funkcí HV.
 
 ## Plná specifikace hnacího vozidla
 
