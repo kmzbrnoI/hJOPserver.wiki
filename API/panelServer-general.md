@@ -38,7 +38,11 @@ Stav DCC je poslán každému klientu po úspěšném handshake.
  * Prerekvizity: poslední stav DCC musí být `GO`.
  * Server odpoví aktuálním stavem DCC.
 
-### Server → klient
+#### <code>-;PONG</code>
+
+ * Odpověď na ping.
+
+## Server → klient
 #### <code>-;DCC;GO</code>
  * DCC v kolejišti bylo spuštěno.
 
@@ -52,6 +56,12 @@ Stav DCC je poslán každému klientu po úspěšném handshake.
 
 ## Ping
 
+#### <code>-;PING</code>
+
 Kdokoliv může poslat příkaz `-;PING`, například za účelem otestování funkčnosti
 TCP spojení. Na tento příkaz není nutné odpovídat (TCP protokol sám zajistí
 potvrzení odpovědi).
+
+#### <code>-;PING;REQ-RESP</code>
+
+ * Na tuto zprávu je třeba odpovědět `-;PONG`.
