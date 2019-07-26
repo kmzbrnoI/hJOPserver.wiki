@@ -15,7 +15,7 @@ Jednořádkový řetězec ve formátu:
 název|majitel|označení|poznámka|DCC adresa|třída|číslo soupravy|
 orientace stanovište A|funkce|rychlost ve stupních|rychlost km/h|směr|
 id oblasti řízení|{[{cv1take|cv1take-value}][{...}]...}|{[{cv1release|cv1release-value}][{...}]...}|
-{vyznam-F0;vyznam-F1;...}|typ funkcí
+{vyznam-F0;vyznam-F1;...}|typ funkcí|maximální rychlost km/h
 ```
 
  * `DCC adresa` je číslo v rozsahu 0-9999.
@@ -38,13 +38,6 @@ id oblasti řízení|{[{cv1take|cv1take-value}][{...}]...}|{[{cv1release|cv1rele
  * `id oblasti řízení` je id té OŘ, ve které se hnací vozidlo momentálně nachází.
  * `Typ funkcí` je řetězec složený z písmen `M` (_momentary function_) a `P`
    (permanent function), který má takovou délku, jaký je počet funkcí HV.
+ * Maximální rychlost km/h je celé nezáporné číslo.
 
-## Plná specifikace hnacího vozidla
-
-Plná specifikace hnacího vozidla se skládá ze základní specifikace hnacího
-a přiřetězených datech o POM:
-
-```
-{[{automat-cv1|automat-cv1-value}][{...}]...}|{[{ruč-cv1|ruč-cv1release}][{...}]...}|
-```
-
+V základní specifikaci nejsou uvedeny POM řetězce, v plné jsou.
