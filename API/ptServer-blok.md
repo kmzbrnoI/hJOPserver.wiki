@@ -9,6 +9,7 @@ typ: ("vyhybka", "usek", "ir", "scom", "prejezd", "trat", "uvazka", "zamek", "ro
 
 Význam RCS portů je u každého bloku jiný, viz níže.
 
+
 ## Blok výhybka
 
 Blok výhybka přidává tato data:
@@ -44,6 +45,7 @@ vyluka: string
 
  * Štítek je uveden, pokud je neprázdný.
  * Výluka je uvedena, pokud je neprázdná.
+
 
 ## Blok úsek
 
@@ -111,3 +113,27 @@ stav: ("vypnuto", "zadny", "uvolneno", "obsazeno")
 
 Pozor: Bloky typu IR neví, v jaké jsou stanici, tudíž na ně nefunguje filtr
 stanic v GET požadavku (bloky IR se vůbec neobjeví ve výsledku).
+
+
+## Blok Rozpojovač
+
+Blok Rozpojovač vždy přidává tato data:
+```
+rcs: {
+    board: integer,
+    port: integer
+}
+```
+
+Stav bloku Rozpojovač obsahuje tato data:
+```
+stav: ("vypnuto", "not_selected", "mounting", "active")
+```
+
+* *vypnuto*: blok rozpojovače neaktivní.
+* *not_selected*: rozpojovač nevybrán v panelu.
+* *mounting*: rozpojovač se chystá na aktivaci.
+* *active*: rozpojovač má aktivní výstup.
+
+Stav je možné měnit PUT příkazem, je možné nastavit stavy: `not_selected`,
+mounting`, `active`.
