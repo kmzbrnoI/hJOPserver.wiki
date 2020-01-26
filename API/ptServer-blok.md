@@ -136,4 +136,4 @@ stav: ("vypnuto", "not_selected", "mounting", "active")
 * *active*: rozpojovač má aktivní výstup.
 
 Stav je možné měnit PUT příkazem, je možné nastavit stavy: `not_selected`,
-mounting`, `active`.
+`mounting`, `active`.
