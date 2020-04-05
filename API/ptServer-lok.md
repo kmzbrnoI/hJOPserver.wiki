@@ -1,4 +1,6 @@
-# PT server :: Objekt `loko`
+# PT server :: Hnací vozidla
+
+## Specifikace objektu
 
 Každý objekt `loko` obsahuje tato data:
 ```
@@ -45,3 +47,71 @@ najetoVzad: {
  * `stavFunkci` je string tvaru `011001010`, který má vždy délku 29 znaků
    (F0-F28), přičemž `0` značí vypnutou funkci a `1` značí zapnutou funkci.
    Seznam vždy začíná F0 a končí F28.
+
+## Endpointy
+
+### GET /loks
+ * Endpoint vrací seznam lokomotiv.
+ * Parametry:
+  - `aktivni=[Boolean]` – jestli vrátit jen aktivní lokomotivy.
+    Pokud není argument přítomný, vrátí všechny loko, pokud je přítomný, vrátí
+    jen aktivní/neaktivní.
+  - `stav=[Boolean]` – jestli vrátit s lokomotivami i jejich stavy.
+
+```
+{
+	"loks": [
+		{...}, {...}, ...
+	]
+}
+```
+
+### GET /loks/addr
+ * Endpoint vrací lokomotivu s adresou `addr`.
+ * Parametry:
+  - `stav=[Boolean]` – jestli vrátit s lokomotivou i její stav.
+
+
+```
+{
+	"lok": {
+		...
+	}
+}
+```
+
+### GET /lokStav/addr
+ * Endpoint vrací stav lokomotivy s adresou `addr`.
+ * Parametry: žádné.
+
+```
+{
+	"lokStav": {
+		...
+	}
+}
+```
+
+### PUT /lokStav/addr
+ * Endpoint umožňuje změnit stav lokomotivy s adresou `addr`.
+ * Odpovědí je nový stav lokomotivy.
+ * Stav lokomotivy měníme posláním nového kýženého stavu v těle požadavku.
+ * Kýžený stav se od aktuálního stavu může lišit ve více parametrech, server
+   se v takovém případě pokusí udělat nejlepší možnou akci.
+
+```
+{
+	"lokStav": {
+		"rychlostStupne": 15
+	}
+}
+```
+
+Akceptované atributy:
+ * `rychlostStupne`
+ * `rychlostKmph`
+ * `smer`
+ * `stavFunkci`
+
+Atributy lze kombinovat. Pokud je zadáno `rychlostStupne` i `rychlostKmph`,
+vybere se `rychlostStupne`. `rychlostKmph` je v takovém případě ignorováno.

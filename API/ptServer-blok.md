@@ -1,4 +1,6 @@
-# PT server :: Objekt `blok`
+# PT server :: Bloky
+
+## Specifikace objektu
 
 Každý objekt `blok` obsahuje tato data:
 ```
@@ -9,8 +11,7 @@ typ: ("vyhybka", "usek", "ir", "scom", "prejezd", "trat", "uvazka", "zamek", "ro
 
 Význam RCS portů je u každého bloku jiný, viz níže.
 
-
-## Blok výhybka
+### Blok výhybka
 
 Blok výhybka přidává tato data:
 ```
@@ -46,8 +47,7 @@ vyluka: string
  * Štítek je uveden, pokud je neprázdný.
  * Výluka je uvedena, pokud je neprázdná.
 
-
-## Blok úsek
+### Blok úsek
 
 Blok úsek vždy přidává tato data:
 ```
@@ -94,7 +94,7 @@ vyluka: string,
  * Výluka je uvedena, pokud je neprázdná.
 
 
-## Blok IR čidlo
+### Blok IR čidlo
 
 Blok IR vždy přidává tato data:
 ```
@@ -137,3 +137,62 @@ stav: ("vypnuto", "not_selected", "mounting", "active")
 
 Stav je možné měnit PUT příkazem, je možné nastavit stavy: `not_selected`,
 `mounting`, `active`.
+
+
+## Endpointy
+
+### GET /bloky
+ * Endpoint vrací bloky.
+ * Parametry:
+  - `stanice=id` – vrací jen bloky v dané stanici,
+  - `typ=typ` – vrací jen bloky daného typu,
+  - `stav=[Boolean]` – jestli vrátit s bloky i jejich stav.
+
+```
+{
+	"bloky": [
+		{...}, {...}, ...
+	]
+}
+```
+
+### GET /bloky/id
+ * Endpoint vrací blok `id`.
+ * Parametry:
+  - `stav=[Boolean]` – jestli vrátit s bloky i jejich stav.
+
+```
+{
+	"blok": {
+		...
+	}
+}
+```
+
+### GET /blokStav/id
+ * Endpoint vrací stav bloku `id`.
+ * Parametry: žádné.
+
+```
+{
+	"blokStav": {
+		...
+	}
+}
+```
+
+### PUT /blokStav/id
+ * Endpoint umožňuje změnit stav bloku `id`.
+ * Odpovědí je nový stav bloku.
+ * Stav bloku měníme posláním nového kýženého stavu v těle požadavku.
+
+```
+{
+	"blokStav": {
+		"poloha": "-"
+	}
+}
+```
+
+Akceptované atributy pro blok výhybka:
+ * `poloha` = ("+", "-")
