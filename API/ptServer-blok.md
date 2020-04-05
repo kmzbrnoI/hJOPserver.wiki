@@ -144,9 +144,9 @@ Stav je možné měnit PUT příkazem, je možné nastavit stavy: `not_selected`
 ### GET /bloky
  * Endpoint vrací bloky.
  * Parametry:
-  - `stanice=id` – vrací jen bloky v dané stanici,
-  - `typ=typ` – vrací jen bloky daného typu,
-  - `stav=[Boolean]` – jestli vrátit s bloky i jejich stav.
+   - `stanice=id` – vrací jen bloky v dané stanici,
+   - `typ=typ` – vrací jen bloky daného typu,
+   - `stav=[Boolean]` – jestli vrátit s bloky i jejich stav.
 
 ```
 {
@@ -159,7 +159,7 @@ Stav je možné měnit PUT příkazem, je možné nastavit stavy: `not_selected`
 ### GET /bloky/id
  * Endpoint vrací blok `id`.
  * Parametry:
-  - `stav=[Boolean]` – jestli vrátit s bloky i jejich stav.
+   - `stav=[Boolean]` – jestli vrátit s bloky i jejich stav.
 
 ```
 {

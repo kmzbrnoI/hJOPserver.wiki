@@ -29,7 +29,7 @@ tratSmer: integer
 ### GET /jc
  * Endpoint vrací všechny jízdní cesty.
  * Parametry:
-  - `stav=[Boolean]` – jestli vrátit s JC i jejich stav.
+   - `stav=[Boolean]` – jestli vrátit s JC i jejich stav.
 
 ```
 {
@@ -42,7 +42,7 @@ tratSmer: integer
 ### GET /jc/id
  * Endpoint vrací JC `id`.
  * Parametry:
-  - `stav=[Boolean]` – jestli vrátit s JC i její stav.
+   - `stav=[Boolean]` – jestli vrátit s JC i její stav.
 
 ```
 {

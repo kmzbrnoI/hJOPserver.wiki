@@ -53,10 +53,10 @@ najetoVzad: {
 ### GET /loks
  * Endpoint vrací seznam lokomotiv.
  * Parametry:
-  - `aktivni=[Boolean]` – jestli vrátit jen aktivní lokomotivy.
-    Pokud není argument přítomný, vrátí všechny loko, pokud je přítomný, vrátí
-    jen aktivní/neaktivní.
-  - `stav=[Boolean]` – jestli vrátit s lokomotivami i jejich stavy.
+   - `aktivni=[Boolean]` – jestli vrátit jen aktivní lokomotivy.
+     Pokud není argument přítomný, vrátí všechny loko, pokud je přítomný, vrátí
+     jen aktivní/neaktivní.
+   - `stav=[Boolean]` – jestli vrátit s lokomotivami i jejich stavy.
 
 ```
 {
@@ -69,7 +69,7 @@ najetoVzad: {
 ### GET /loks/addr
  * Endpoint vrací lokomotivu s adresou `addr`.
  * Parametry:
-  - `stav=[Boolean]` – jestli vrátit s lokomotivou i její stav.
+   - `stav=[Boolean]` – jestli vrátit s lokomotivou i její stav.
 
 
 ```
