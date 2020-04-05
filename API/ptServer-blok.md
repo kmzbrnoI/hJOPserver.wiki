@@ -115,7 +115,7 @@ Pozor: Bloky typu IR neví, v jaké jsou stanici, tudíž na ně nefunguje filtr
 stanic v GET požadavku (bloky IR se vůbec neobjeví ve výsledku).
 
 
-## Blok Rozpojovač
+### Blok rozpojovač
 
 Blok Rozpojovač vždy přidává tato data:
 ```
