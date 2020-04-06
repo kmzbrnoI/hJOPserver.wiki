@@ -140,7 +140,7 @@ značky:
  1. `[]` (hranaté závorky) značí, že na tomto poli může následovat jedna z hodnot
     uvedených v závorce; hodnoty jsou oddělené čárkou. Například: `[OK,ERR]` značí,
     že text může být buď `OK` nebo `ERR`.
- 2. <code><u>zprava</u></code> (libovolný podtržený text) značí, že podtržený text není klíčové
+ 2. _`zprava`_ (libovolný podtržený text) značí, že podtržený text není klíčové
     slovo, ale konkrétní text významu podtrženého slova. Například _poznamka k bloku_
     specifikuje, že na tomto místě má být libovolný text značící poznámku k bloku.
  3. <code>*odkaz*</code> (text italic) specifikuje, že na tomto místě je další zpráva, která
