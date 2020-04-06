@@ -16,7 +16,7 @@ spouštění systémů. Panel server pro většinu příkazů vyžaduje autentiz
 ## Technická specifikace
 
  * Se serverem se komunikuje výhradně v kódování UTF-8.
- * Defaultní port serveru je 5896.
+ * Výchozí port serveru je 5896.
  * Komunikace probíhá ve zprávách. Zpráva je jeden řádek ukončený znakem LF.
  * Každá strana může posílat zprávy kdykoliv uzná za vhodné, žádná strana
    by neměla předpokládat, že na zprávu, která me ve specifikaci uvedeno, že
@@ -140,12 +140,12 @@ značky:
  1. `[]` (hranaté závorky) značí, že na tomto poli může následovat jedna z hodnot
     uvedených v závorce; hodnoty jsou oddělené čárkou. Například: `[OK,ERR]` značí,
     že text může být buď `OK` nebo `ERR`.
- 2. _`zprava`_ (libovolný podtržený text) značí, že podtržený text není klíčové
+ 2. <u>`zprava`</u>(libovolný podtržený text) značí, že podtržený text není klíčové
     slovo, ale konkrétní text významu podtrženého slova. Například _poznamka k bloku_
     specifikuje, že na tomto místě má být libovolný text značící poznámku k bloku.
- 3. <code>*odkaz*</code> (text italic) specifikuje, že na tomto místě je další zpráva, která
+ 3. *`odkaz`* (text italic) specifikuje, že na tomto místě je další zpráva, která
     je definovaná v odkazu. Například <code>-;*specifikace hnaciho vozidla*</code>.
- 4. <code>/parametr/</code> v lomítkách je nepovinný parametr.
+ 4. `/parametr/` v lomítkách je nepovinný parametr.
 
 Následující stránky obsahují specifikace objektů posílaných v požadavcích a
 odpovědích.
@@ -170,6 +170,7 @@ klienta:
  * [Zprávy pro regulátor](panelServer-reg)
  * [Zprávy pro RCS daemon](panelServer-rcsd)
  * [Zprávy pro staniční hlášení](panelServer-sh)
+ * [Zprávy pro AC](panelServer-ac)
 
 ## Obecné definice
 
@@ -180,7 +181,7 @@ klienta:
 ## Changelog server → klient
 
  * `v1.0`: první verze protokolu
- * `v1.1`: změněn formát souprav v trati (doplněna možnost posílat barvy)
+ * `v1.1`: změněn formát souprav v trati (doplněna možnost posílat barvy)
 
 ## Changelog klient → server
 
