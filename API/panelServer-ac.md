@@ -12,7 +12,7 @@ k PT serveru.
 
 ## Server → klient
 
-### <code>-;<u>id</u>;AC;CONTROL;[START,STOP,PAUSE,RESUME]</code>
+### <code>-;AC;<u>id</u>;CONTROL;[START,STOP,PAUSE,RESUME]</code>
  * Dispečer spustil/zastavit AC
 
 ### <code>-;AC;<u>id</u>;AUTH;[ok,nok,logout];/err\_code/,/err\_msg/</code>
