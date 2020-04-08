@@ -12,40 +12,40 @@ k PT serveru.
 
 ## Server → klient
 
-### <code>-;AC;CONTROL;[START,STOP,PAUSE,RESUME]</code>
+### <code>-;<u>id</u>;AC;CONTROL;[START,STOP,PAUSE,RESUME]</code>
  * Dispečer spustil/zastavit AC
 
-### <code>-;AC;AUTH;<u>id</u>;[ok,nok,logout];/err\_code/,/err\_msg/</code>
+### <code>-;AC;<u>id</u>;AUTH;[ok,nok,logout];/err\_code/,/err\_msg/</code>
  * Odpověď na požadavek o autorizaci klienta
  * `id` je ID AC.
 
-### <code>-;AC;BLOCKS;CHANGE;<u>id</u></code>
+### <code>-;AC;-;BLOCKS;CHANGE;<u>id</u></code>
  * Blok s id `id` změnil svůj stav.
  * Klient může zjistit nový stav pomocí PT serveru.
 
 
 ## Klient → server
 
-### <code>-;AC;BLOCKS;[REGISTER,UNREGISTER];{<u>id1</u>,<u>id2</u>,...}</code>
+### <code>-;AC;-;BLOCKS;[REGISTER,UNREGISTER];{<u>id1</u>,<u>id2</u>,...}</code>
  * Požadavek na zasílání/zrušení zasílání změn stavů blok s vyjmenovanými id
 
-### <code>-;AC;LOGIN;<u>id</u>;<u>access-token</u></code>
+### <code>-;AC;<u>id</u>;LOGIN;<u>access-token</u></code>
  * Požadavek na přihlášení k AC s id `id`.
  * `-;AC;AUTH` vždy přijde jako odpověď na tento požadavek.
 
-### <code>-;AC;LOGOUT;<u>id</u></code>
+### <code>-;AC;<u>id</u>;LOGOUT</code>
  * Informace o odhlášení klienta z AC s id `id`.
  * `-;AC;AUTH` vždy přijde jako odpověď na tento požadavek.
  * Zprávu není nutné zasílat při odpojení klienta.
 
 
-### <code>-;AC;CONTROL;<u>id</u>;DONE</code>
+### <code>-;AC;<u>id</u>;CONTROL;DONE</code>
  * AC `id` je hotov.
  * Klient chce zůstat připojený a chce dát dispečerovi najevo, že už skončil
    svou práci a je připraven na další.
  * AC se tímto dostává do režimu `STOP`.
  * Jako odpověď vždy přijde `-;AC;CONTROL;STOP`
 
-### <code>-;AC;CONTROL;<u>id</u>;ERROR;<u>code</u>;<u>msg</u></code>
+### <code>-;AC;<u>id</u>;CONTROL;ERROR;<u>code</u>;<u>msg</u></code>
  * Klient informuje dispečera, že došlo k nějaké chybě.
  * AC zůstává ve stejném stavu.
