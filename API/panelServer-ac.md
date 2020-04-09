@@ -23,11 +23,14 @@ k PT serveru.
  * Blok s id `id` změnil svůj stav.
  * Klient může zjistit nový stav pomocí PT serveru.
 
+### <code>-;AC;-;BLOCKS;[REGISTER,UNREGISTER];<u>id</u>;[OK,ERR];/err_msg/</code>
+ * Odpověd na požadavek o registraci/uvolnění bloku
+
+### <code>-;AC;-;BLOCKS;LIST;{<u>id1</u>,<u>id2</u>,...}</code>
+ * Odpověď na požadavek o zasílání seznamu registrovaných bloků
+
 
 ## Klient → server
-
-### <code>-;AC;-;BLOCKS;[REGISTER,UNREGISTER];{<u>id1</u>,<u>id2</u>,...}</code>
- * Požadavek na zasílání/zrušení zasílání změn stavů blok s vyjmenovanými id
 
 ### <code>-;AC;<u>id</u>;LOGIN;<u>access-token</u></code>
  * Požadavek na přihlášení k AC s id `id`.
@@ -49,3 +52,9 @@ k PT serveru.
 ### <code>-;AC;<u>id</u>;CONTROL;ERROR;<u>code</u>;<u>msg</u></code>
  * Klient informuje dispečera, že došlo k nějaké chybě.
  * AC zůstává ve stejném stavu.
+
+### <code>-;AC;-;BLOCKS;[REGISTER,UNREGISTER];{<u>id1</u>,<u>id2</u>,...}</code>
+ * Požadavek na zasílání/zrušení zasílání změn stavů blok s vyjmenovanými id
+
+### <code>-;AC;-;BLOCKS;LIST</code>
+ * Požadavek na zasílání seznamu registrovaných bloků
