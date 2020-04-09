@@ -1,4 +1,4 @@
-# PT server v1.2.0
+# PT server v2.0.0
 
 PT server je http server implementující REST API. Jeho účel je
  * umožnit vzdálenou správu hJOPserveru,
@@ -28,6 +28,7 @@ PT server umožňuje toto:
 
  * Se serverem se komunikuje výhradně v kódování UTF-8.
  * Server na každý požadavek vrací 200 OK.
+   - Vyjímka: neautentizovaný požadavek (vrací se kód 201).
  * Defaultní port serveru je 5823.
  * Chyby při zpracování požadavků jsou zaneseny do odpovědi jako `errors` objekt.
    Viz [specifikace](http://jsonapi.org/format/#error-objects)
@@ -35,6 +36,15 @@ PT server umožňuje toto:
    hlavičku `Content-type` na hodnotu `application/json`. Požadavek s jiným
    `Content-type` nebude zpracován.
  * Požadavky nesmí obsahovat UTF-8 BOM. Odpovědi serveru neobsahují UTF-8 BOM.
+
+## Autentizace (od verze 2)
+
+ * Všechny GET požadavky je možné odesílat bez autentizace, všechny PUT a POST
+   požadavky vyžadují autentizaci.
+ * Pro autentizaci je využíván http simple auth.
+ * Klient má své uživatelské jméno a heslo. Tyto údaje zřetězí pomocí dvojtečky
+   (`login:password`), zakóduje výsledný řetězec do base64 a pošle v hlavičce
+   `Authorization` takto: `Basic <base64-encoded-string>`.
 
 ## JSON data
 
@@ -76,3 +86,4 @@ U serveru je možné změnit jeho port a jestli mají být odpovědi serveru kom
  * v1.0.0: první verze PT serveru
  * v1.1.0: sekce `mtb` nahrazena sekcí `rcs`
  * v1.2.0: odstraněno API stanic, přidáno API jízdních cest
+ * v2.0.0: přidána (povinná) autentizace uživatelů
