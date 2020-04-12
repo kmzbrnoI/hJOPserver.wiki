@@ -49,9 +49,8 @@ k PT serveru.
  * AC se tímto dostává do režimu `STOP`.
  * Jako odpověď vždy přijde `-;AC;CONTROL;STOP`
 
-### <code>-;AC;<u>id</u>;CONTROL;ERROR;<u>code</u>;<u>msg</u></code>
- * Klient informuje dispečera, že došlo k nějaké chybě.
- * AC zůstává ve stejném stavu.
+### <code>-;AC;<u>id</u>;CONTROL;ERROR;DISPBOTTOM;<u>msg</u></code>
+ * Zobrazit v panelu chybovou hlášku `msg`.
 
 ### <code>-;AC;<u>id</u>;CONTROL;STATE;{<u>line1</u>,<u>line2</u>,...}</code>
  * Klient informuje dispečera o změně stavu AC.
