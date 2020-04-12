@@ -63,8 +63,10 @@ k PT serveru.
  * Klient žádá o změnu barvy symbolu AC na reliéfu na `color`.
  * Viz [specifikaci posílání barvy](panelServer-color).
  * Povolené barvy: red, green, blue, white, aqua (#00FFFF), yellow (#FFFF00),
-   olive (#808000), teal (#008080)
- * Zakázané barvy: fuchsia, #A0A0A0, black
+   olive (#808000), teal (#008080).
+ * Zakázané barvy: fuchsia, #A0A0A0, black.
+ * Barvu je možné měnit, jen pokud je AC aktivní.
+ * Výchozí barva je žlutá a je nastavena vždy při aktivaci AC.
 
 ### <code>-;AC;-;BLOCKS;[REGISTER,UNREGISTER];{<u>id1</u>,<u>id2</u>,...}</code>
  * Požadavek na zasílání/zrušení zasílání změn stavů blok s vyjmenovanými id
