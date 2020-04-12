@@ -59,6 +59,13 @@ k PT serveru.
  * Tuto zprávu lze zasílat, i když je AC neaktivní.
  * Server si pamatuje poslední obdržený stav a ten posílá na vyžádání dispečerovi.
 
+ ### <code>-;AC;<u>id</u>;CONTROL;FG-COLOR;<u>color</u></code>
+ * Klient žádá o změnu barvy symbolu AC na reliéfu na `color`.
+ * Viz [specifikaci posílání barvy](panelServer-color).
+ * Povolené barvy: red, green, blue, white, aqua (#00FFFF), yellow (#FFFF00),
+   olive (#808000), teal (#008080)
+ * Zakázané barvy: fuchsia, #A0A0A0, black
+
 ### <code>-;AC;-;BLOCKS;[REGISTER,UNREGISTER];{<u>id1</u>,<u>id2</u>,...}</code>
  * Požadavek na zasílání/zrušení zasílání změn stavů blok s vyjmenovanými id
 
