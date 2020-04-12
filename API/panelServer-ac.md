@@ -53,6 +53,12 @@ k PT serveru.
  * Klient informuje dispečera, že došlo k nějaké chybě.
  * AC zůstává ve stejném stavu.
 
+### <code>-;AC;<u>id</u>;CONTROL;STATE;{<u>line1</u>,<u>line2</u>,...}</code>
+ * Klient informuje dispečera o změně stavu AC.
+ * Toto je stav, který může zobrazit dispečer při vyvolání volby `STAV?`.
+ * Tuto zprávu lze zasílat, i když je AC neaktivní.
+ * Server si pamatuje poslední obdržený stav a ten posílá na vyžádání dispečerovi.
+
 ### <code>-;AC;-;BLOCKS;[REGISTER,UNREGISTER];{<u>id1</u>,<u>id2</u>,...}</code>
  * Požadavek na zasílání/zrušení zasílání změn stavů blok s vyjmenovanými id
 
