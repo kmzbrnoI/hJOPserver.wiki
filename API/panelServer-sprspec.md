@@ -7,4 +7,6 @@ Souprava je specifikována následujícím řetězcem:
 ```
 
  - `smerLsmerS` je jeden z řetězců: `L`, `S`, `LS` značící povolený směr soupravy.
+ - max_rychlost může být prázdná, v takovém případě není žádné omezení na maximální
+   rychlost soupravy.
 
