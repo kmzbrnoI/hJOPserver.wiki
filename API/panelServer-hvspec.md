@@ -15,7 +15,7 @@ Jednořádkový řetězec ve formátu:
 název|majitel|označení|poznámka|DCC adresa|třída|číslo soupravy|
 orientace stanovište A|funkce|rychlost ve stupních|rychlost km/h|směr|
 id oblasti řízení|{[{cv1take|cv1take-value}][{...}]...}|{[{cv1release|cv1release-value}][{...}]...}|
-{vyznam-F0;vyznam-F1;...}|typ funkcí|maximální rychlost km/h
+{vyznam-F0;vyznam-F1;...}|typ funkcí|maximální rychlost km/h|třída přechodnosti
 ```
 
  * `DCC adresa` je číslo v rozsahu 0-9999.
@@ -39,5 +39,6 @@ id oblasti řízení|{[{cv1take|cv1take-value}][{...}]...}|{[{cv1release|cv1rele
  * `Typ funkcí` je řetězec složený z písmen `M` (_momentary function_) a `P`
    (permanent function), který má takovou délku, jaký je počet funkcí HV.
  * Maximální rychlost km/h je celé nezáporné číslo.
+ * Třída přechodnosti je celé nezáporné číslo.
 
 V základní specifikaci nejsou uvedeny POM řetězce, v plné jsou.
