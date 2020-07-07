@@ -94,6 +94,11 @@ tatáž osoba. Typicky se využívá při manipulaci ve stanicích, kde je málo
 ### <code>-;LOK;<u>addr</u>:ASK</code>
  * Tázání se na existenci HV s adresou `addr`.
 
+### <code>-;LOK;<u>addr</u>;NAV</code>
+ * Žádost o poslání návěsti na návěstním opakovači.
+
+### <code>-;LOK;<u>addr</u>;EXPECTED-SPEED</code>
+ * Žádost o zaslání očekávané rychlosti lokomotivy.
 
 ## Server → klient
 
@@ -141,3 +146,14 @@ tatáž osoba. Typicky se využívá při manipulaci ve stanicích, kde je málo
 ### <code>-;LOK;<u>addr</u>;TOTAL;[0,1]</code>
  * Změna ručního řízení lokomotivy.
 
+### <code>-;LOK;<u>addr</u>;NAV;<u>blk_name</u>;<u>scom_code</u></code>
+ * Informace o změně návěstidla na návěstním opakovači
+ * `scom_code` může být buď číslo S-COM kódu návěsti nebo symbol `-` pokud
+   není návěstní opakovač v činnosti (ideálně nezobrazovat žádnou návěst)
+ * Zpráva může přijít kdykoliv asynchronně.
+
+### <code>-;LOK;<u>addr</u>;EXPECTED-SPEED;<u>speed</u></code>
+ * Informace o změně očekávané rychlosti HV.
+ * `speed` je buď číslo (rychlsot v km/h, např. `40`) nebo `-` pokud HV nemá
+   žádnou očekávanou rychlost.
+ * Zpráva může přijít kdykoliv asynchronně.
