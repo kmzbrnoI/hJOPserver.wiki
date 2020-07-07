@@ -96,9 +96,13 @@ tatáž osoba. Typicky se využívá při manipulaci ve stanicích, kde je málo
 
 ### <code>-;LOK;<u>addr</u>;NAV</code>
  * Žádost o poslání návěsti na návěstním opakovači.
+ * Při poslání žádosti je nutné mít lokomotivu autentizovanou. Pokud loko není
+   autentizovaná, server neodpoví.
 
 ### <code>-;LOK;<u>addr</u>;EXPECTED-SPEED</code>
  * Žádost o zaslání očekávané rychlosti lokomotivy.
+ * Při poslání žádosti je nutné mít lokomotivu autentizovanou. Pokud loko není
+   autentizovaná, server neodpoví.
 
 ## Server → klient
 
