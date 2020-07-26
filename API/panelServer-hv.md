@@ -1,4 +1,4 @@
-# Manipulace s hnacimi vozidly skrze [panel server](panelServer)
+# Manipulace s hnacími vozidly skrze [panel server](panelServer)
 
 ## Server → klient
 
