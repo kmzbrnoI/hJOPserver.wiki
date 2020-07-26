@@ -1,4 +1,4 @@
-# Editace hnacích vozidel skrze [panel server](panelServer)
+# Manipulace s hnacimi vozidly skrze [panel server](panelServer)
 
 ## Server → klient
 
@@ -6,6 +6,12 @@
  * Seznam hnacích vozidel v oblasti řízení `oř`.
  * Seznam je odeslán na základě požadavku od klienta.
  * `HVn` je řetězec ve formátu [plné specifikace hnacího vozidla](panelServer-hvspec).
+
+### <code>-;LOK;addr:FOUND;<i>základní specifikace hv</i></code>
+ * Odpověď na dotaz o existenci HV na kolejišti.
+
+### <code>-;LOK;addr;NOT-FOUND</code>
+
 
 ## Klient → server
 
@@ -23,3 +29,5 @@
 ### <code><u>oř</u>;HV-LIST</code>
  * Požadavek na získání seznamu oblasti řízení v oblasti řízení `oř`.
 
+### <code><u>oř</u>;LOK-MOVE-OR;<u>lok_addr</u>;<u>or_id</u></code>
+ * Požadavek na přesun lokomotivy `lok_addr` to oblasti řízení `or_id`.

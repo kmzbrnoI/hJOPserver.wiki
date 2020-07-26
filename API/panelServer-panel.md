@@ -47,9 +47,6 @@
    3. write = 2,
    4. superuser = 3.
 
-### <code><u>oř</u>;LOK-MOVE-OR;<u>lok_addr</u>;<u>or_id</u></code>
- * Požadavek na přesun lokomotivy `lok_addr` to oblasti řízení `or_id`.
-
 ### <code>oř;DK-CLICK;[L,M,R]</code>
  * V módu odesílání kliknutí na dopravní kancelář bylo kliknuto na dopravní
    kancelář příslušným tlačítkem.
@@ -146,11 +143,6 @@
    1. 0 = žádné bloky v NUZ, DK nemá blikat,
    2. 1 = bloky v NUZ, blikat s DK, nabídnout možnost potvrdit NUZ,
    3. probíhá NUZ, nabídnout `NUZ<`.
-
-### <code>-;LOK;addr:FOUND;<i>základní specifikace hv</i></code>
- * Odpověď na dotaz o existenci HV na kolejišti.
-
-### <code>-;LOK;addr;NOT-FOUND</code>
 
 ### <code><u>oř</u>;DK-CLICK;[0,1]</code>
  * Nastavuje kam post informace o kliku na symbol dopravní kanceláře.
