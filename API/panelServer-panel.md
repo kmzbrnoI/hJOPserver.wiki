@@ -8,7 +8,6 @@
 * [Modelový čas](panelServer-mc)
 * [Posílání zpráv mezi panely](panelServer-msg)
 * [Předávání lokomotiv do ručního řízení](panelserver-lokruc)
-* [Osvětlení](panelServer-osv)
 * [Přehrávání zvuků](panelServer-snd)
 * [Editace souprav](panelServer-spr)
 * [Význam funkci](panelServer-vyzn)

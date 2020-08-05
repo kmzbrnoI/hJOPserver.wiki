@@ -14,9 +14,10 @@ Je-li položka `-` (spojovník), značí to oddělovač.
 
 Položka menu může začínat speciálními znaky:
 
- 1. `#` značí pole, které je neaktivní,
- 2. `$` značí pole, které je nadpis,
- 3. `!` značí pole, které je zvýrazněné.
+ 1. `#` značí řádek, který je neaktivní,
+ 2. `$` značí řádek, který je nadpis (vycentrovaný),
+ 3. `!` značí řádek, který je červeně zvýrazněn (riziková operace),
+ 4. `*` značí řádek, který je diagnostický (zvýrazněn).
 
 **Příklad menu:**
 
@@ -24,14 +25,27 @@ Položka menu může začínat speciálními znaky:
 $Klb UV1,-,STIT,VYL
 ```
 
-## Server → klient
+## Příkazy server → klient
+
 ### <code>-;MENU;<u>specifikace menu</u></code>
- * Požadavek na zobrazení menu uživateli.
- * TODO: opravdu je na začátku spojovník (tedy žádná OŘ?)
+ * Požadavek na zobrazení menu dispečerovi.
 
-## Klient → server
+## Příkazy klient → server
+
 ### <code>-;MENUCLICK;<u>text</u>;<u>index</u></code>
- * Uživatel klikl na položku s textem `text` na indexu `index` v menu. Položka
+ * Uživatel klikl na položku s textem `text` na indexu `index` v menu. Položka
    je uváděna bez speciálních uvozujících znaků. Index je počítán od nuly na
-   základě seznamu položek odeslaných serverem k zobrazení.
+   základě seznamu položek odeslaných serverem k zobrazení.
 
+## Menu dopravní kanceláře
+
+Menu dopravní kanceláře si většinově zobrazuje panel bez nutnosti tázaní
+se serveru. Na některé položky se však serveru ptá. Jedná se výhradně o menu
+druhého stupně zanoření dostupná pod jmény `OSV` a `LOKO`.
+
+V případě kliku na `OSV` nebo `LOKO` v menu prvního stupně panel vyšle příkaz
+`<u>or_id</u>;MENUCLICK;[OSV,LOKO];;` a vyčká na odpověď serveru. Server pošle
+menu speciálním příkazem `<u>or_id</u>;MENU;[OSV,LOKO];<u>specifikace menu</u>`.
+Specifikace menu v položky `LOKO` neobsahuje volby, které obsluhuje klient.
+Klient si tyto volby přidává do menu sám. Po kliku klient odpovídá
+`<u>or_id</u>;MENUCLICK;[OSV,LOKO];<u>text</u>;`.
