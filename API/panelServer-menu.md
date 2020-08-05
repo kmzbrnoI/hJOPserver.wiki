@@ -47,6 +47,6 @@ V případě kliku na `OSV` nebo `LOKO` v menu prvního stupně panel vyšle p
 <code><u>or_id</u>;MENUCLICK;[OSV,LOKO];</code> a vyčká na odpověď serveru.
 Server pošle menu speciálním příkazem
 <code><u>or_id</u>;MENU;[OSV,LOKO];<u>specifikace menu</u></code>.  Specifikace
-menu v položky `LOKO` neobsahuje volby, které obsluhuje klient. Klient si tyto
+menu u položky `LOKO` neobsahuje volby, které obsluhuje klient. Klient si tyto
 volby přidává do menu sám. Po kliku klient odpovídá
 <code><u>or_id</u>;MENUCLICK;[OSV,LOKO];<u>text</u>;<u>index</u></code>.
