@@ -20,11 +20,6 @@
 
 ## Nezařazené příkazy klient → server
 
-### <code><u>oř</u>;NUZ;<u>stav</u></code>
- * Klient klikl na `NUZ>` nebo `NUZ<` v dopravní kanceláři.
- * `NUZ>` ⇔ stav = 1
- * `NUZ<` ⇔ stav = 0
-
 ### <code><u>oř</u>;GET-ALL</code>
  * Požadavek na získání stavu všech bloků v oblasti řízení `oř`.
  * Server odpoví spoustou zpráv `CHANGE`.

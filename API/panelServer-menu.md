@@ -43,10 +43,10 @@ Menu dopravní kanceláře si většinově zobrazuje panel bez nutnosti tázaní
 se serveru. Na některé položky se však serveru ptá. Jedná se výhradně o menu
 druhého stupně zanoření dostupná pod jmény `OSV` a `LOKO`.
 
-V případě kliku na `OSV` nebo `LOKO` v menu prvního stupně panel vyšle příkaz
-<code><u>or_id</u>;MENUCLICK;[OSV,LOKO];</code> a vyčká na odpověď serveru.
-Server pošle menu speciálním příkazem
-<code><u>or_id</u>;MENU;[OSV,LOKO];<u>specifikace menu</u></code>.  Specifikace
+V případě kliku na `OSV`, `LOKO`, `NUZ>`, `NUZ<` v menu prvního stupně panel
+vyšle příkaz <code><u>or_id</u>;MENUCLICK;[OSV,LOKO];</code> a vyčká na odpověď
+serveru. Server může chtít zobrazit menu speciálním příkazem
+<code><u>or_id</u>;MENU;[OSV,LOKO];<u>specifikace menu</u></code>. Specifikace
 menu u položky `LOKO` neobsahuje volby, které obsluhuje klient, a neobsahuje
 záhlaví. Klient si tyto volby přidává do menu sám. Po kliku klient odpovídá
 <code><u>or_id</u>;MENUCLICK;[OSV,LOKO];<u>text</u>;<u>index</u></code>.
