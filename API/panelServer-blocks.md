@@ -24,8 +24,9 @@
 
     3. **návěstidlo**; následuje:
 
-       <code>ab</code>
+       <code>ab;okol_bg</code>
        `ab` je číslo `0` nebo `1`.
+       `okol_bg` je barva okolního pozadí.
 
     4. **přejezd**; následuje:
 
