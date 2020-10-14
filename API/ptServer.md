@@ -20,6 +20,7 @@ PT server umožňuje toto:
    - bloků,
    - hnacích vozidel,
    - jízdních cest,
+   - sopurav,
  * přestavit výhybky,
  * řídit hnací vozidlo na základě adresy,
  * stavět jízdní cesty.
@@ -54,6 +55,7 @@ odpovědích.
  * [Blok](ptServer-blok)
  * [Hnací vozidlo](ptServer-lok)
  * [Jízdní cesta](ptServer-jc)
+ * [Souprava](ptServer-train)
 
 ## Obecné poznámky
 
@@ -87,3 +89,4 @@ U serveru je možné změnit jeho port a jestli mají být odpovědi serveru kom
  * v1.1.0: sekce `mtb` nahrazena sekcí `rcs`
  * v1.2.0: odstraněno API stanic, přidáno API jízdních cest
  * v2.0.0: přidána (povinná) autentizace uživatelů
+ * v2.1.0: přidáno API souprav
