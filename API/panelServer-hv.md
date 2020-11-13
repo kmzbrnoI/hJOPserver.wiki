@@ -2,6 +2,18 @@
 
 ## Server → klient
 
+### <code><u>oř</u>;HV;ADD;<u>addr</u>;[ok,err];<u>message</u></code>
+ * Odpověď na přidání soupravy.
+
+### <code><u>oř</u>;HV;EDIT;<u>addr</u>;[ok,err];<u>message</u></code>
+ * Odpověď na úpravu soupravy.
+
+### <code><u>oř</u>;HV;REMOVE;<u>addr</u>;[ok,err];<u>message</u></code>
+ * Odpověď na smazání soupravy.
+
+### <code><u>oř</u>;LOK-MOVE-OR;<u>lok_addr</u>;[ok,err];<u>message</u></code>
+ * Odpověď na přesun lokomotivy `lok_addr` do jiné OŘ.
+
 ### <code><u>oř</u>;HV-LIST;[<u>HV1</u>][<u>HV2</u>]...</code>
  * Seznam hnacích vozidel v oblasti řízení `oř`.
  * Seznam je odeslán na základě požadavku od klienta.
@@ -20,14 +32,14 @@
  * `hnací vozidlo` je řetězec ve formátu [specifikace hnacího vozidla](panelServer-hvspec).
    - Může být plná nebo základní specifikace.
 
-### <code><u>oř</u>;HV;REMOVE;<u>DCC adresa</u></code>
- * Požadavek na odstranění lokomotivy z databáze serveru.
-
 ### <code><u>oř</u>;HV;EDIT;<u>specifikace hnacího vozidla</u></code>
  * Požadavek na úpravu hnacího vozidla.
 
-### <code><u>oř</u>;HV-LIST</code>
- * Požadavek na získání seznamu oblasti řízení v oblasti řízení `oř`.
+### <code><u>oř</u>;HV;REMOVE;<u>DCC adresa</u></code>
+ * Požadavek na odstranění lokomotivy z databáze serveru.
 
 ### <code><u>oř</u>;LOK-MOVE-OR;<u>lok_addr</u>;<u>or_id</u></code>
  * Požadavek na přesun lokomotivy `lok_addr` to oblasti řízení `or_id`.
+
+### <code><u>oř</u>;HV-LIST</code>
+ * Požadavek na získání seznamu oblasti řízení v oblasti řízení `oř`.
