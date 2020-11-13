@@ -19,10 +19,10 @@
  * Seznam je odeslán na základě požadavku od klienta.
  * `HVn` je řetězec ve formátu [plné specifikace hnacího vozidla](panelServer-hvspec).
 
-### <code>-;LOK;addr:FOUND;<i>základní specifikace hv</i></code>
+### <code>-;HV;ASK;addr:FOUND;<i>základní specifikace hv</i></code>
  * Odpověď na dotaz o existenci HV na kolejišti.
 
-### <code>-;LOK;addr;NOT-FOUND</code>
+### <code>-;HV;ASK;addr;NOT-FOUND</code>
 
 
 ## Klient → server
@@ -43,3 +43,6 @@
 
 ### <code><u>oř</u>;HV;LIST</code>
  * Požadavek na získání seznamu oblasti řízení v oblasti řízení `oř`.
+
+### <code>-;HV;ASK;<u>addr</u></code>
+ * Tázání se na existenci HV s adresou `addr`.

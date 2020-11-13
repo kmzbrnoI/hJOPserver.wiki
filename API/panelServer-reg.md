@@ -91,9 +91,6 @@ tatáž osoba. Typicky se využívá při manipulaci ve stanicích, kde je málo
    řízení nebo není. Server může zamítnout přechod do totálního ručního
    řízení!
 
-### <code>-;LOK;<u>addr</u>:ASK</code>
- * Tázání se na existenci HV s adresou `addr`.
-
 ### <code>-;LOK;<u>addr</u>;NAV</code>
  * Žádost o poslání návěsti na návěstním opakovači.
  * Při poslání žádosti je nutné mít lokomotivu autentizovanou. Pokud loko není
