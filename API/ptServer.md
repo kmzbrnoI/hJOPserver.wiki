@@ -82,6 +82,7 @@ U serveru je možné změnit jeho port a jestli mají být odpovědi serveru kom
  * [Blok](ptServer-blok)
  * [Hnací vozidlo](ptServer-lok)
  * [Jízdní cesta](ptServer-jc)
+ * [Souprava](ptServer-train)
 
 ## Historie revizí
 
