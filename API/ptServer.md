@@ -83,6 +83,7 @@ U serveru je možné změnit jeho port a jestli mají být odpovědi serveru kom
  * [Hnací vozidlo](ptServer-lok)
  * [Jízdní cesta](ptServer-jc)
  * [Souprava](ptServer-train)
+ * [Uživatel](ptServer-user)
 
 ## Historie revizí
 
@@ -91,3 +92,4 @@ U serveru je možné změnit jeho port a jestli mají být odpovědi serveru kom
  * v1.2.0: odstraněno API stanic, přidáno API jízdních cest
  * v2.0.0: přidána (povinná) autentizace uživatelů
  * v2.1.0: přidáno API souprav
+ * v2.2.0: přidáno API uživatelů, umožněno PUT, DELETE a POST API souprav
