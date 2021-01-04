@@ -25,7 +25,7 @@ PT server umožňuje toto:
 
  * Se serverem se komunikuje výhradně v kódování UTF-8.
  * Server na každý požadavek vrací 200 OK.
-   - Výjimka: neautentizovaný požadavek (vrací se kód 201).
+   - Výjimka: neautentizovaný požadavek (vrací se kód 401).
  * Výchozí port serveru je 5823.
  * Chyby při zpracování požadavků jsou zaneseny do odpovědi jako `errors` objekt.
    Viz [specifikace](http://jsonapi.org/format/#error-objects)
@@ -36,8 +36,8 @@ PT server umožňuje toto:
 
 ## Autentizace (od verze 2)
 
- * Všechny GET požadavky je možné odesílat bez autentizace, všechny PUT a POST
-   požadavky vyžadují autentizaci.
+ * Všechny GET požadavky je možné odesílat bez autentizace, všechny PUT, POST a
+   DELETE požadavky vyžadují autentizaci.
  * Pro autentizaci je využíván http simple auth.
  * Klient má své uživatelské jméno a heslo. Tyto údaje zřetězí pomocí dvojtečky
    (`login:password`), zakóduje výsledný řetězec do base64 a pošle v hlavičce
