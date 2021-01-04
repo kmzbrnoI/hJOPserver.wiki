@@ -3,18 +3,18 @@
 ## Specifikace objektu
 
 Každý objekt `loko` obsahuje tato data:
-```
-adresa: integer,
-nazev: string,
-majitel: string,
-oznaceni: string,
-trida: ("parni", "diesel", "motor", "elektro")
+```json
+"adresa": integer,
+"nazev": string,
+"majitel": string,
+"oznaceni": string,
+"trida": ("parni", "diesel", "motor", "elektro")
 ```
 
 Volitelně pak obsahuje tato data:
-```
-poznamka: string,
-vyznamFunkci: [
+```json
+"poznamka": string,
+"vyznamFunkci": [
     "svetla",
     "svetla zadni",
     ...
@@ -29,19 +29,19 @@ vyznamFunkci: [
    Pokud není vyplněn žádný význam, atribut `vyznamFunkci` v objektu není.
 
 Každý stav lokomotivy obsahuje tato data:
-```
-rychlostStupne: integer,
-rychlostKmph: integer,
-smer: ("0", "1"),
-stavFunkci: string,
-stanovisteA: ("L", "S"),
-najetoVpred: {
-    metru: integer,
-    bloku: integer
+```json
+"rychlostStupne": integer,
+"rychlostKmph": integer,
+"smer": ("0", "1"),
+"stavFunkci": string,
+"stanovisteA": ("L", "S"),
+"najetoVpred": {
+    "metru": integer,
+    "bloku": integer
 }
-najetoVzad: {
-    metru: integer,
-    bloku: integer
+"najetoVzad": {
+    "metru": integer,
+    "bloku": integer
 ```
 
  * `stavFunkci` je string tvaru `011001010`, který má vždy délku 29 znaků
@@ -58,7 +58,7 @@ najetoVzad: {
      jen aktivní/neaktivní.
    - `stav=[Boolean]` – jestli vrátit s lokomotivami i jejich stavy.
 
-```
+```json
 {
 	"loks": [
 		{...}, {...}, ...
@@ -72,7 +72,7 @@ najetoVzad: {
    - `stav=[Boolean]` – jestli vrátit s lokomotivou i její stav.
 
 
-```
+```json
 {
 	"lok": {
 		...
@@ -84,7 +84,7 @@ najetoVzad: {
  * Endpoint vrací stav lokomotivy s adresou `addr`.
  * Parametry: žádné.
 
-```
+```json
 {
 	"lokStav": {
 		...
@@ -99,7 +99,7 @@ najetoVzad: {
  * Kýžený stav se od aktuálního stavu může lišit ve více parametrech, server
    se v takovém případě pokusí udělat nejlepší možnou akci.
 
-```
+```json
 {
 	"lokStav": {
 		"rychlostStupne": 15

@@ -1,20 +1,20 @@
 # PT server :: Jízdní cesty
 
 Každý objekt `jc` obsahuje tato data:
-```
-name: string,
-id: int,
-signalId: integer,
-type: string (VC, PC)
-nextSignal: string (-, railway, block)
-turnouts: [{block: integer, position: string +-}]
-tracks: [integer]
-refuges: [{block: integer, position: string +-, refBlock: integer}]
-crossings: [{crossing: integer, open: integer, close: [integer]}]
-locks: [{lock: integer, refTrack: integer}]
-speedGo: integer
-speedStop: integer
-turn: boolean
+```json
+"name": string,
+"id": int,
+"signalId": integer,
+"type": string (VC, PC)
+"nextSignal": string (-, railway, block)
+"turnouts": [{"block": integer, "position": string +-}]
+"tracks": [integer]
+"refuges": [{"block": integer, "position": string +-, "refBlock": integer}]
+"crossings": [{"crossing": integer, "open": integer, "close": [integer]}]
+"locks": [{"lock": integer, "refTrack": integer}]
+"speedGo": integer
+"speedStop": integer
+"turn": boolean
 ```
 
 Dále volitelně:
