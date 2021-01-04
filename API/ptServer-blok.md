@@ -3,45 +3,37 @@
 ## Specifikace objektu
 
 Každý objekt `blok` obsahuje tato data:
-```
-nazev: string,
+```json
+name: string,
 id: integer,
-typ: ("vyhybka", "usek", "ir", "scom", "prejezd", "trat", "uvazka", "zamek", "rozpojovac", "tratUsek", "vystup"),
+type: ("turnout", "track", "ir", "signal", "crossing", "railway", ...),
+areas: [list_of_area_ids]
 ```
-
-Význam RCS portů je u každého bloku jiný, viz níže.
 
 ### Blok výhybka
 
 Blok výhybka přidává tato data:
-```
-spojka: integer,
-zamek: integer,
-usek: integer,
-zamekPoloha: ("+", "-"),
+```json
+coupling: integer,
+lock: integer,
+track: integer,
 rcs: {
-    "vstup+": {board: integer, port:integer},
-    "vstup-": {...},
-    "vystup+": {...},
-    "vystup-": {...}
+    in+: {board: integer, port:integer},
+    in-: {...},
+    out+: {...},
+    out-: {...}
 }
 ```
 
-RCS vstupy značí v uvedeném pořadí toto:
- 1. detekce koncové polohy +
- 2. detekce koncové polohy -
- 3. nastavení polohy +
- 4. nastavení polohy -
-
 Stav bloku výhybka vždy obsahuje tato data:
-```
-poloha: ("vypnuto", "zadna", "+", "-", "obe"),
+```json
+position: ("off", "none", "+", "-", "both"),
 ```
 
 Stav bloku výhybka může obsahovat tato data:
-```
-stitek: string,
-vyluka: string
+```json
+note: string,
+lockout: string
 ```
 
  * Štítek je uveden, pokud je neprázdný.
@@ -50,9 +42,10 @@ vyluka: string
 ### Blok úsek
 
 Blok úsek vždy přidává tato data:
-```
-delka: integer,
-zesilovac: string,
+```json
+booster: string,
+maxTrains: integer,
+stationTrack: boolean,
 rcs: [
     {
         board: integer,
@@ -64,7 +57,9 @@ rcs: [
 
 Blok úsek může přidávat tato data:
 ```
-smyckaUsek: boolean
+loop: boolean
+length: integer,
+trackName: string
 ```
 
  * Smyčkový úsek je vyplněn právě tehdy, je-li `true`.
@@ -72,22 +67,23 @@ smyckaUsek: boolean
 RCS vstupy značí RCS vstupy jednotlivých sekcí úseku.
 
 Stav bloku úsek vždy obsahuje tato data:
-```
-stav: ("vypnuto", "zadny", "uvolneno", "obsazeno")
-sekce: [
-    ("vypnuto", "zadny", "uvolneno", "obsazeno"),
-    ("vypnuto", "zadny", "uvolneno", "obsazeno"),
+```json
+state: ("off", "none", "free", "occupied")
+sections: [
+    ("off", "none", "free", "occupied"),
+    ("off", "none", "free", "occupied"),
     ...
 ]
-napajeni: bool,
-zkrat: bool,
-dcc: bool
+power: bool,
+shortCircuit: bool,
+dcc: bool,
+lock: integer
 ```
 
 Stav bloku úsek může obsahovat tato data:
-```
-stitek: string,
-vyluka: string,
+```json
+note: string,
+lockout: string,
 ```
 
  * Štítek je uveden, pokud je neprázdný.
@@ -97,7 +93,7 @@ vyluka: string,
 ### Blok IR čidlo
 
 Blok IR vždy přidává tato data:
-```
+```json
 rcs: {
     board: integer,
     port: integer
@@ -107,8 +103,8 @@ rcs: {
 RCS vstup je právě jeden a značí onen jeden RCS vstup pro IR čidlo.
 
 Stav bloku IR obsahuje tato data:
-```
-stav: ("vypnuto", "zadny", "uvolneno", "obsazeno")
+```json
+state: ("off", "none", "free", "occupied")
 ```
 
 Pozor: Bloky typu IR neví, v jaké jsou stanici, tudíž na ně nefunguje filtr
@@ -118,7 +114,7 @@ stanic v GET požadavku (bloky IR se vůbec neobjeví ve výsledku).
 ### Blok rozpojovač
 
 Blok Rozpojovač vždy přidává tato data:
-```
+```json
 rcs: {
     board: integer,
     port: integer
@@ -126,11 +122,11 @@ rcs: {
 ```
 
 Stav bloku Rozpojovač obsahuje tato data:
-```
-stav: ("vypnuto", "not_selected", "mounting", "active")
+```json
+state: ("off", "not_selected", "mounting", "active")
 ```
 
-* *vypnuto*: blok rozpojovače neaktivní.
+* *off*: blok rozpojovače neaktivní.
 * *not_selected*: rozpojovač nevybrán v panelu.
 * *mounting*: rozpojovač se chystá na aktivaci.
 * *active*: rozpojovač má aktivní výstup.
@@ -139,60 +135,65 @@ Stav je možné měnit PUT příkazem, je možné nastavit stavy: `not_selected`
 `mounting`, `active`.
 
 
+### Další bloky
+
+Specifikace zatím nedoplněna, ale posílají se všechny typy bloků.
+
+
 ## Endpointy
 
-### GET /bloky
+### GET /blocks
  * Endpoint vrací bloky.
  * Parametry:
-   - `stanice=id` – vrací jen bloky v dané stanici,
-   - `typ=typ` – vrací jen bloky daného typu,
-   - `stav=[Boolean]` – jestli vrátit s bloky i jejich stav.
+   - `station=id` – vrací jen bloky v dané stanici,
+   - `type=typ` – vrací jen bloky daného typu,
+   - `state=[Boolean]` – jestli vrátit s bloky i jejich stav.
 
-```
+```json
 {
-	"bloky": [
-		{...}, {...}, ...
-	]
+    "blocks": [
+        {...}, {...}, ...
+    ]
 }
 ```
 
-### GET /bloky/id
+### GET /blocks/id
  * Endpoint vrací blok `id`.
  * Parametry:
-   - `stav=[Boolean]` – jestli vrátit s bloky i jejich stav.
+   - `state=[Boolean]` – jestli vrátit s bloky i jejich stav.
 
-```
+```json
 {
-	"blok": {
-		...
-	}
+    "block": {
+        ...
+    }
 }
 ```
 
-### GET /blokStav/id
+### GET /blockState/id
  * Endpoint vrací stav bloku `id`.
  * Parametry: žádné.
 
-```
+```json
 {
-	"blokStav": {
-		...
-	}
+    "blockState": {
+        ...
+    }
 }
 ```
 
-### PUT /blokStav/id
+### PUT /blockState/id
  * Endpoint umožňuje změnit stav bloku `id`.
  * Odpovědí je nový stav bloku.
  * Stav bloku měníme posláním nového kýženého stavu v těle požadavku.
 
-```
+```json
 {
-	"blokStav": {
-		"poloha": "-"
-	}
+    "blockState": {
+        "position": "-"
+    }
 }
 ```
 
 Akceptované atributy pro blok výhybka:
- * `poloha` = ("+", "-")
+ * `position` = ("+", "-")

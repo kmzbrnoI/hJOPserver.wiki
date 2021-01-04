@@ -1,4 +1,4 @@
-# PT server v2.0.0
+# PT server v3.0.0
 
 PT server je http server implementující REST API. Jeho účel je
  * umožnit vzdálenou správu hJOPserveru,
@@ -16,11 +16,7 @@ k vypnutému serveru by default, únosně bezpečné.
 
 PT server umožňuje toto:
 
- * dotazovat server na data a stav,
-   - bloků,
-   - hnacích vozidel,
-   - jízdních cest,
-   - sopurav,
+ * dotazovat server na data a stav bloků, hv, jc, ...,
  * přestavit výhybky,
  * řídit hnací vozidlo na základě adresy,
  * stavět jízdní cesty.
@@ -29,8 +25,8 @@ PT server umožňuje toto:
 
  * Se serverem se komunikuje výhradně v kódování UTF-8.
  * Server na každý požadavek vrací 200 OK.
-   - Vyjímka: neautentizovaný požadavek (vrací se kód 201).
- * Defaultní port serveru je 5823.
+   - Výjimka: neautentizovaný požadavek (vrací se kód 201).
+ * Výchozí port serveru je 5823.
  * Chyby při zpracování požadavků jsou zaneseny do odpovědi jako `errors` objekt.
    Viz [specifikace](http://jsonapi.org/format/#error-objects)
  * Při požadavcích, které obsahují tělo (PUT, POST, ...), je nutné nastavit
@@ -69,7 +65,7 @@ parametr nabývat hodnot:
 
 PTserver má záznam v konfiguračním souboru `data/konfigurace.ini`:
 
-```
+```ini
 [PTServer]
 port=5823
 compact=0
@@ -84,6 +80,7 @@ U serveru je možné změnit jeho port a jestli mají být odpovědi serveru kom
  * [Jízdní cesta](ptServer-jc)
  * [Souprava](ptServer-train)
  * [Uživatel](ptServer-user)
+ * [Oblast řízení](ptServer-area)
 
 ## Historie revizí
 
@@ -93,3 +90,5 @@ U serveru je možné změnit jeho port a jestli mají být odpovědi serveru kom
  * v2.0.0: přidána (povinná) autentizace uživatelů
  * v2.1.0: přidáno API souprav
  * v2.2.0: přidáno API uživatelů, umožněno PUT, DELETE a POST API souprav
+ * v3.0.0: data všech endpointů převedena do angličtiny, přidán endpoint
+   oblasti řízení.

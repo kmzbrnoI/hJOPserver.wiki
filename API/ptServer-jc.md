@@ -2,26 +2,26 @@
 
 Každý objekt `jc` obsahuje tato data:
 ```
-nazev: string,
+name: string,
 id: int,
-navId: integer,
-typ: string (VC, PC)
-dalsiNav: string (-, trat, blok)
-vyhybky: [{blok: integer, poloha: string +-}]
-useky: [integer]
-odvraty: [{blok: integer, poloha: string +-, refBlk: integer}]
-prejezdy: [{prejezd: integer, oteviraci: integer, uziviraci: [integer]}]
-zamky: [{zamek: integer, refUsek: integer}]
-rychlostDalsiN: integer
-rychlostNoDalsiN: integer
-odbocka: boolean
+signalId: integer,
+type: string (VC, PC)
+nextSignal: string (-, railway, block)
+turnouts: [{block: integer, position: string +-}]
+tracks: [integer]
+refuges: [{block: integer, position: string +-, refBlock: integer}]
+crossings: [{crossing: integer, open: integer, close: [integer]}]
+locks: [{lock: integer, refTrack: integer}]
+speedGo: integer
+speedStop: integer
+turn: boolean
 ```
 
 Dále volitelně:
 ```
-dalsiNavId: integer (pokud je dalsiNav=blok)
-trat: integer
-tratSmer: integer
+nextSignalId: integer (pokud je dalsiNav=blok)
+railway: integer
+railwayDir: integer
 ```
 
 ## Endpointy
@@ -29,9 +29,9 @@ tratSmer: integer
 ### GET /jc
  * Endpoint vrací všechny jízdní cesty.
  * Parametry:
-   - `stav=[Boolean]` – jestli vrátit s JC i jejich stav.
+   - `state=[Boolean]` – jestli vrátit s JC i jejich stav.
 
-```
+```json
 {
 	"jc": [
 		{...}, {...}, ...
@@ -42,9 +42,9 @@ tratSmer: integer
 ### GET /jc/id
  * Endpoint vrací JC `id`.
  * Parametry:
-   - `stav=[Boolean]` – jestli vrátit s JC i její stav.
+   - `state=[Boolean]` – jestli vrátit s JC i její stav.
 
-```
+```json
 {
 	"jc": {
 		...
@@ -52,11 +52,11 @@ tratSmer: integer
 }
 ```
 
-### PUT /jc/id/stav
+### PUT /jc/id/activate
  * Požadavek na postavení JC `id`.
  * Odpovědí je výsledek stavění.
  * Parametry: prázdný slovník.
 
-```
+```json
 {}
 ```
