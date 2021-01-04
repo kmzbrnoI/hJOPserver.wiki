@@ -4,17 +4,17 @@
 
 Každý objekt `loko` obsahuje tato data:
 ```json
-"adresa": integer,
-"nazev": string,
-"majitel": string,
-"oznaceni": string,
-"trida": ("parni", "diesel", "motor", "elektro")
+"addr": integer,
+"name": string,
+"owner": string,
+"designation": string,
+"class": ("steam", "diesel", "motor", "electro", "car", "other")
 ```
 
 Volitelně pak obsahuje tato data:
 ```json
-"poznamka": string,
-"vyznamFunkci": [
+"note": string,
+"funcDescription": [
     "svetla",
     "svetla zadni",
     ...
@@ -30,21 +30,22 @@ Volitelně pak obsahuje tato data:
 
 Každý stav lokomotivy obsahuje tato data:
 ```json
-"rychlostStupne": integer,
-"rychlostKmph": integer,
-"smer": ("0", "1"),
-"stavFunkci": string,
-"stanovisteA": ("L", "S"),
-"najetoVpred": {
-    "metru": integer,
-    "bloku": integer
-}
-"najetoVzad": {
-    "metru": integer,
-    "bloku": integer
+"speedStep": integer,
+"realSpeed": integer,
+"direction": ("0", "1"),
+"funcState": string,
+"siteA": ("L", "S"),
+"area": string,
+"ruc": boolean,
+"lastUsed": dateTime,
+"acquired": boolean,
+"acquiring": boolean,
+"stolen": boolean,
+"traveledForward": integer,
+"traveledBackward": integer,
 ```
 
- * `stavFunkci` je string tvaru `011001010`, který má vždy délku 29 znaků
+ * `funcState` je string tvaru `011001010`, který má vždy délku 29 znaků
    (F0-F28), přičemž `0` značí vypnutou funkci a `1` značí zapnutou funkci.
    Seznam vždy začíná F0 a končí F28.
 
@@ -53,10 +54,10 @@ Každý stav lokomotivy obsahuje tato data:
 ### GET /loks
  * Endpoint vrací seznam lokomotiv.
  * Parametry:
-   - `aktivni=[Boolean]` – jestli vrátit jen aktivní lokomotivy.
+   - `active=[Boolean]` – jestli vrátit jen aktivní lokomotivy.
      Pokud není argument přítomný, vrátí všechny loko, pokud je přítomný, vrátí
      jen aktivní/neaktivní.
-   - `stav=[Boolean]` – jestli vrátit s lokomotivami i jejich stavy.
+   - `state=[Boolean]` – jestli vrátit s lokomotivami i jejich stavy.
 
 ```json
 {
@@ -86,13 +87,13 @@ Každý stav lokomotivy obsahuje tato data:
 
 ```json
 {
-	"lokStav": {
+	"lokState": {
 		...
 	}
 }
 ```
 
-### PUT /lokStav/addr
+### PUT /lokState/addr
  * Endpoint umožňuje změnit stav lokomotivy s adresou `addr`.
  * Odpovědí je nový stav lokomotivy.
  * Stav lokomotivy měníme posláním nového kýženého stavu v těle požadavku.
@@ -101,17 +102,17 @@ Každý stav lokomotivy obsahuje tato data:
 
 ```json
 {
-	"lokStav": {
-		"rychlostStupne": 15
+	"lokState": {
+		"speedStep": 15
 	}
 }
 ```
 
 Akceptované atributy:
- * `rychlostStupne`
- * `rychlostKmph`
- * `smer`
- * `stavFunkci`
+ * `speedStep`
+ * `realSpeed`
+ * `direction`
+ * `funcState`
 
-Atributy lze kombinovat. Pokud je zadáno `rychlostStupne` i `rychlostKmph`,
-vybere se `rychlostStupne`. `rychlostKmph` je v takovém případě ignorováno.
+Atributy lze kombinovat. Pokud je zadáno `speedStep` i `realSpeed`,
+vybere se `speedStep`. `realSpeed` je v takovém případě ignorováno.
