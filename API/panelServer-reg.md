@@ -101,6 +101,9 @@ tatáž osoba. Typicky se využívá při manipulaci ve stanicích, kde je málo
  * Při poslání žádosti je nutné mít lokomotivu autentizovanou. Pokud loko není
    autentizovaná, server neodpoví.
 
+### <code>-;SPEED-STEPS-REQ;
+ * Žádost o zaslání mapování rychlostních stupňů na skutečnou rychlost.
+
 ## Server → klient
 
 ### <code>-;LOK;G:PLEASE-RESP;[ok,err];/<u>info</u>/</code>
@@ -158,3 +161,8 @@ tatáž osoba. Typicky se využívá při manipulaci ve stanicích, kde je málo
  * `speed` je buď číslo (rychlsot v km/h, např. `40`) nebo `-` pokud HV nemá
    žádnou očekávanou rychlost.
  * Zpráva může přijít kdykoliv asynchronně.
+
+### <code>-;SPEED-STEPS;{<u>s1,s2,s3,...,s28</u>}
+ * Informace o mapování rychlostního stupně na skutečnou rychlost.
+ * `s1` = rychlost 1. rychlostního stupně v km/h
+ * `s28` = rychlost 28. rychlostního stupně v km/h
