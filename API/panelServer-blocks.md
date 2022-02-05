@@ -39,7 +39,7 @@
 
     5. **úvazka**; následuje:
 
-       <code>smer;soupravy</code>
+       <code>smer;{souprava1,souprava2,...,soupravan}</code>
 
        `smer`:
 
@@ -48,19 +48,20 @@
          3. 1 = základní směr
          4. 2 = opačný než základní směr
 
-       `soupravy`: čísla souprav oddělená čárkou. První souprava je vždy ta,
-       která do trati přišla první. POZOR: změna ve verzi server → klient 1.1.
-       Formát soupravy:
+       Soupravy: první souprava v seznamu je vždy ta, která do trati vjela první.
+       Formát soupravy (odděleno svislítkem):
 
         * Číslo soupravy.
-        * Barva čísla soupravy.
+        * Barva popředí čísla soupravy.
+        * Barva pozadí čísla soupravy.
+        * Barva rámečku čísla soupravy.
         * Čas odjezdu.
         * Barva času odjezdu.
         * Názvy hnacích vozidel soupravy oddělené svislítkem (|).
 
-       Příklad souprav:
+       Příklad soupravy:
        ```
-       501523|FFFFFF|05|FFFFFF|Bardotka|Cmelak,5125|FFFF00|32|FFFF00|Ventilovka
+       501523|FFFFFF|000000|000000|05|FFFFFF|{Bardotka|Cmelak}
        ```
 
     6. **zámek**; nenásledují žádné další argumenty
