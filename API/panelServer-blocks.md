@@ -54,7 +54,6 @@
         * Číslo soupravy.
         * Barva popředí čísla soupravy.
         * Barva pozadí čísla soupravy.
-        * Barva rámečku čísla soupravy.
         * Čas odjezdu.
         * Barva času odjezdu.
         * Názvy hnacích vozidel soupravy oddělené svislítkem (|).
