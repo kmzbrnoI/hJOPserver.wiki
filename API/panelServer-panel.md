@@ -49,6 +49,15 @@
 ### <code><u>oř</u>;AUTH;<u>rights</u>;<u>comment</u>;<u>username</u></code>
  * Server odpovídá na požadavek o autorizaci a přiděluje oprávnění `rights`.
  * Server navíc informuje klienta o uživatelském jméně přihlášeného uživatele.
+ * `rights` může být:
+   1. null = 0,
+   2. read = 1,
+   3. write = 2,
+   4. superuser = 3.
+   5. other = 4.
+ * `other` znamená, že oblast řízení je řízena z jiného pracoviště. Server typicky
+   asynchronně pošle `rights=read` poté, co se druhé pracoviště odhlásí.
+ * Z pohledu přístupu je `other` stejné jako `read` - uživatel nemůže nic ovládat.
 
 ### <code><u>oř</u>;NUZ;<u>stav</u></code>
  * `stav`:
