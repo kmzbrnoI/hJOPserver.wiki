@@ -8,7 +8,7 @@
     1. **úsek**; následuje:
 
        <code>konec_jc;barva nebarvenych vetvi;{(nazev_soupravy;sipkaLsipkaS;
-       barva_popredi_soupravy;barva_pozadi_soupravy;barva_ramecku);(...);...}</code>
+       barva_popredi_soupravy;barva_pozadi_soupravy;barva_ramecku;blik);(...);...}</code>
        Pokud je barva rámečku `-`, rámeček se nezobrazuje.
 
     2. **výhybka**; následuje:
@@ -57,10 +57,11 @@
         * Čas odjezdu.
         * Barva času odjezdu.
         * Názvy hnacích vozidel soupravy oddělené svislítkem (|).
+        * Jestli má číslo soupravy blikat.
 
        Příklad soupravy:
        ```
-       501523|FFFFFF|000000|000000|05|FFFFFF|{Bardotka|Cmelak}
+       501523|FFFFFF|000000|000000|05|FFFFFF|{Bardotka|Cmelak}|0
        ```
 
     6. **zámek**; nenásledují žádné další argumenty
