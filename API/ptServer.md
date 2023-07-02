@@ -1,4 +1,4 @@
-# PT server v3.0.0
+# PT server v3.1
 
 PT server je http server implementující REST API. Jeho účel je
  * umožnit vzdálenou správu hJOPserveru,
@@ -81,14 +81,16 @@ U serveru je možné změnit jeho port a jestli mají být odpovědi serveru kom
  * [Souprava](ptServer-train)
  * [Uživatel](ptServer-user)
  * [Oblast řízení](ptServer-area)
+ * [Stav](ptServer-status)
 
 ## Historie revizí
 
- * v1.0.0: první verze PT serveru
- * v1.1.0: sekce `mtb` nahrazena sekcí `rcs`
- * v1.2.0: odstraněno API stanic, přidáno API jízdních cest
- * v2.0.0: přidána (povinná) autentizace uživatelů
- * v2.1.0: přidáno API souprav
- * v2.2.0: přidáno API uživatelů, umožněno PUT, DELETE a POST API souprav
- * v3.0.0: data všech endpointů převedena do angličtiny, přidán endpoint
+ * v1.0: první verze PT serveru
+ * v1.1: sekce `mtb` nahrazena sekcí `rcs`
+ * v1.2: odstraněno API stanic, přidáno API jízdních cest
+ * v2.0: přidána (povinná) autentizace uživatelů
+ * v2.1: přidáno API souprav
+ * v2.2: přidáno API uživatelů, umožněno PUT, DELETE a POST API souprav
+ * v3.0: data všech endpointů převedena do angličtiny, přidán endpoint
    oblasti řízení.
+ * v3.1: přidán endpoint `status`
