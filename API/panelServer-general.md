@@ -2,11 +2,13 @@
 
 ## Handshake
 ### Klient → server
-#### <code>-;HELLO;<u>verze</u></code>
+#### <code>-;HELLO;<u>verze</u>;/<u>jmeno_aplikace</u>/</code>
  * Handshake navazování komunikace od klienta k serveru.
  * Server odpovídá příkazem [`HELLO`](#-helloverze-1)
  * Klient posílá verzi protokolu, kterou implementuje.
  * Aktuální verze: `1.1`.
+ * Doporučuje se, aby klient zaslal jméno aplikace, která se k serveru připojuje. Např. `hJOPpanel`, `hJOPdriver` atd.
+   Toto jméno slouží k snazšímu rozlišení klientů v serveru.
 
 ### Server → klient
 #### <code>-;HELLO;<u>verze</u></code>
