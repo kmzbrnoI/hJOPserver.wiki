@@ -156,11 +156,12 @@ tatáž osoba. Typicky se využívá při manipulaci ve stanicích, kde je málo
    není návěstní opakovač v činnosti (ideálně nezobrazovat žádnou návěst)
  * Zpráva může přijít kdykoliv asynchronně.
 
-### <code>-;LOK;<u>addr</u>;EXPECTED-SPEED;<u>speed</u></code>
- * Informace o změně očekávané rychlosti HV.
- * `speed` je buď číslo (rychlsot v km/h, např. `40`) nebo `-` pokud HV nemá
+### <code>-;LOK;<u>addr</u>;EXPECTED-SPEED;<u>speed</u>;<u>direction</u></code>
+ * Informace o změně očekávané rychlosti/směru HV.
+ * `speed` je buď číslo (rychlost v km/h, např. `40`) nebo `-` pokud HV nemá
    žádnou očekávanou rychlost.
  * Zpráva může přijít kdykoliv asynchronně.
+ * `direction` je buď 0/1 (0=vpřed, 1=vzad) nebo `-` pokud HV nemá omezení povoleného směru jízdy.
 
 ### <code>-;SPEED-STEPS;{<u>s1,s2,s3,...,s28</u>}
  * Informace o mapování rychlostního stupně na skutečnou rychlost.
