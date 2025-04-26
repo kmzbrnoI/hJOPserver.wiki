@@ -73,6 +73,20 @@ compact=0
 
 U serveru je možné změnit jeho port a jestli mají být odpovědi serveru kompaktní.
 
+```ini
+[PTServerStaticTokens]
+user1=password1
+user2=password2
+...
+```
+
+V sekci `PTServerStaticTokens` se uvádí dvojice uživatelských jmen a hesel,
+které mají trvalý přístup pro zápis v hJOPserveru (PUT požadavky).
+
+Vhodnější alternativou je provázat klientskou aplikaci s blokem *AC* v hJOPserveru.
+Pokud je AC aktivní, uživatel se jménem ID bloku a heslem uvedeným v konfiguraci
+bloku dostává přístup pro zápis skrze PT server.
+
 ## Endpointy serveru
 
  * [Blok](ptServer-blok)
