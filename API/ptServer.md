@@ -96,6 +96,7 @@ bloku dostává přístup pro zápis skrze PT server.
  * [Uživatel](ptServer-user)
  * [Oblast řízení](ptServer-area)
  * [Stav](ptServer-status)
+ * [Modelový čas](ptServer-time)
 
 ## Historie revizí
 
