@@ -1,4 +1,4 @@
-# PT server v3.1
+# PT server v3.2
 
 PT server je http server implementující REST API. Jeho účel je
  * umožnit vzdálenou správu hJOPserveru,
@@ -109,3 +109,4 @@ bloku dostává přístup pro zápis skrze PT server.
  * v3.0: data všech endpointů převedena do angličtiny, přidán endpoint
    oblasti řízení.
  * v3.1: přidán endpoint `status`
+ * v3.2: přidány RCS simulační volby, umožněn nastavovat čas
