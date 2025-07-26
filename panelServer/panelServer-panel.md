@@ -37,6 +37,10 @@
  * Panel ohlašuje, že má/nemá k dispozici navázané spojení s uLI-daemon
    připraveným přijímat lokomotivy.
 
+### <code>-;PKEY;<u>key</u>;[0,1]</code>
+ * Stisk/uvolnění klávesy
+ * `key`: `space`
+
 
 ## Nezařazené příkazy server → klient
 
