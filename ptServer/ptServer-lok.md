@@ -81,7 +81,7 @@ Každý stav lokomotivy obsahuje tato data:
 }
 ```
 
-### GET /lokStav/addr
+### GET /lokState/addr
  * Endpoint vrací stav lokomotivy s adresou `addr`.
  * Parametry: žádné.
 
