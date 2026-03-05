@@ -18,10 +18,10 @@ Barvy na dalších řádcích nemusí byt vyplněné, pak přebírají tu barvu,
 ## Klient → server
 
 ### <code>-;UPO;OK</code>
- * Dispečer schválil všechna upozornění.
+ * Výpravčí schválil všechna upozornění.
 
 ### <code>-;UPO;ESC</code>
- * Dispečer neschválil některé z upozornění.
+ * Výpravčí neschválil některé z upozornění.
 
 ## Server → klient
 

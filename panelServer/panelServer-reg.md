@@ -2,36 +2,36 @@
 
 ## Workflow
 
-Řízení hnacích vozidel strojvedoucími probíhá ve dvou módech:
+Řízení vozidel strojvedoucími probíhá ve dvou módech:
 
-### Žádost dispečerovi
+### Žádost výpravčímu
 
-Toto workflow je určeno pro standardní řízení s rolemi dispečer a strojvedoucí.
+Toto workflow je určeno pro standardní řízení s rolemi výpravčí a strojvedoucí.
 
  1. Strojvedoucí se přihlásí klientskou aplikací k serveru.
  2. Strojvedoucí se autorizuje loginem,
- 3. Strojvedoucí zažádá konkrétní oblast řízení o lokomotivu.
- 4. Dispečer přidělí dispečerovi lokomotivu na základě jeho žádosti.
- 5. Strojvedoucí řídí lokomotivu, má za ni zodpovědnost a plnou kontrolu. Může
-    řídit lokomotivu buď v totálním ručním řízení, nebo řídit jen funkce a jízda
+ 3. Strojvedoucí zažádá konkrétní dopravnu o vozidlo.
+ 4. Výpravčí přidělí strojvedoucímu vozidlo na základě jeho žádosti.
+ 5. Strojvedoucí řídí vozidlo, má za ni zodpovědnost a plnou kontrolu. Může
+    řídit vozidlo buď v totálním ručním řízení, nebo řídit jen funkce a jízda
     zůstává v kontrole počítače.
  6. Po ukončení řízení se strojvedoucí odpojí od serveru a ukončí klientskou
     aplikaci. Při korektním stavění jízdních cest soupravě je řízená souprava
     automaticky navrácena do kontroly počítače.
 
-### Přímé přidělení lokomotivy
+### Přímé přidělení vozidla
 
-Toto workflow je určené pro případy, kdy dispečer a strojvedoucí jsou jedna a
+Toto workflow je určené pro případy, kdy výpravčí a strojvedoucí jsou jedna a
 tatáž osoba. Typicky se využívá při manipulaci ve stanicích, kde je málo obsluhy.
 
  1. Strojvedoucí se přihlásí klientskou aplikací k serveru.
  2. Strojvedoucí se autorizuje loginem,
- 3. Dispečer vygeneruje tzv. *autorizační token* pro konkrétní hnací vozidla.
+ 3. Výpravčí vygeneruje tzv. *autorizační token* pro konkrétní vozidla.
  4. Tento autorizační token předá regulátoru.
- 5. Regulátor zažádá o řízení lokomotiv, přičemž se prokáže tokeny.
- 6. Server na základě prokázání se tokeny přidělí regulátoru hnací vozidla, další
-    potvrzení dispečerem není nutné.
- 7. Strojvedoucí řídí lokomotivu, má za ni zodpovědnost a plnou kontrolu.
+ 5. Regulátor zažádá o řízení vozidel, přičemž se prokáže tokeny.
+ 6. Server na základě prokázání se tokeny přidělí regulátoru vozidla, další
+    potvrzení výpvračím není nutné.
+ 7. Strojvedoucí řídí vozidlo, má za ni zodpovědnost a plnou kontrolu.
  8. Po ukončení řízení se strojvedoucí odpojí od serveru a ukončí klientskou
     aplikaci. Při korektním stavění jízdních cest soupravě je řízená souprava
     automaticky navrácena do kontroly počítače.
@@ -43,63 +43,63 @@ tatáž osoba. Typicky se využívá při manipulaci ve stanicích, kde je málo
  * Server vždy odpoví zprávou `-;LOK;G;AUTH`.
 
 ### <code>-;LOK;G:PLEASE;<u>or_id</u>;<u>comment</u></code>
- * Požadavek na řízení lokomotivy z dané oblasti řízení.
+ * Požadavek na řízení vozidla z dané dopravny.
  * Na tento požadavek vždy a ihned po zaslání požadavku přijde odpověď
    `PLEASE-RESP`. Ta potvrzuje přijetí žádosti serverem, nebo odmítá
     s příslušnou chybovou zprávou.
 
 ### <code>-;LOK;G:CANCEL</code>
- * Zrušení požadavku o lokomotivu.
+ * Zrušení požadavku o vozidlo.
  * Server vždy odpoví zprávou `PLEASE-RESP`.
 
 ### <code>-:LOK;<u>addr</u>;PLEASE;<u>token</u></code>
- * Žádost o řízeni konkrétní lokomotivy.
- * Token není potřeba připojovat v případe, kdy lokomotivu už máme autorizovanou
+ * Žádost o řízeni konkrétního vozidla.
+ * Token není potřeba připojovat v případe, kdy vozidlo už máme autorizované
    a bylo nám ukradeno například myší.
  * Server vždy odpoví zprávou `LOK;G;AUTH`.
 
 ### <code>-;LOK;<u>addr</u>;RELEASE</code>
- * Uvolnění lokomotivy z řízení regulátoru.
+ * Uvolnění vozidla z řízení regulátoru.
  * Server vždy odpoví zprávou `AUTH;release`.
 
 ### <code>-;LOK;<u>addr</u>;SP;<u>sp_km/h</u></code>
- * Nastavení rychlosti lokomotivy.
+ * Nastavení rychlosti vozidla.
  * Server vždy odpoví zprávou `RESP`.
 
 ### <code>-;LOK;<u>addr</u>;SPD;<u>sp_km/h</u>;<u>dir</u></code>
- * Nastavení rychlosti a směru lokomotivy.
+ * Nastavení rychlosti a směru vozidla.
  * Server vždy odpoví zprávou `RESP`.
 
 ### <code>-;LOK;<u>addr</u>;D;<u>dir</u></code>
- * Nastavení směru lokomotivy.
+ * Nastavení směru vozidla.
  * Server vždy odpoví zprávou `RESP`.
 
 ### <code>-;LOK;<u>addr</u>;F;<u>F_left-F_right</u>;<u>states</u></code>
- * Nastavení funkcí lokomotivy.
+ * Nastavení funkcí vozidla.
  * např.; `or;LOK;F;0-4;00010` nastaví F3 a ostatní F vypne
  * Server vždy odpoví zprávou `RESP`.
 
 ### <code>-;LOK;<u>addr</u>;STOP</code>
- * Nouzové zastavení lokomotivy.
+ * Nouzové zastavení vozidla.
  * Server vždy odpoví zprávou `RESP`.
- * Server odpoví aktuálním stavem lokomotivy.
+ * Server odpoví aktuálním stavem vozidla.
 
 ### <code>-;LOK;<u>addr</u>;TOTAL;[0,1]</code>
- * Nastavení totálního řízení hnacího vozidla.
+ * Nastavení totálního řízení vozidla.
  * Server na tento příkaz vždy odpoví `TOTAL` a jedině tuto informaci lze
-   považovat za směrodatnou v otázce toho, jestli je loko v totálním ručním
+   považovat za směrodatnou v otázce toho, jestli je vozidlo v totálním ručním
    řízení nebo není. Server může zamítnout přechod do totálního ručního
    řízení!
 
 ### <code>-;LOK;<u>addr</u>;NAV</code>
  * Žádost o poslání návěsti na návěstním opakovači.
- * Při poslání žádosti je nutné mít lokomotivu autentizovanou. Pokud loko není
-   autentizovaná, server neodpoví.
+ * Při poslání žádosti je nutné mít vozidlo autentizované. Pokud vozidlo není
+   autentizované, server neodpoví.
 
 ### <code>-;LOK;<u>addr</u>;EXPECTED-SPEED</code>
- * Žádost o zaslání očekávané rychlosti lokomotivy.
- * Při poslání žádosti je nutné mít lokomotivu autentizovanou. Pokud loko není
-   autentizovaná, server neodpoví.
+ * Žádost o zaslání očekávané rychlosti vozidla.
+ * Při poslání žádosti je nutné mít vozidlo autentizované. Pokud vozidlo není
+   autentizované, server neodpoví.
 
 ### <code>-;SPEED-STEPS-REQ;
  * Žádost o zaslání mapování rychlostních stupňů na skutečnou rychlost.
@@ -107,20 +107,20 @@ tatáž osoba. Typicky se využívá při manipulaci ve stanicích, kde je málo
 ## Server → klient
 
 ### <code>-;LOK;G:PLEASE-RESP;[ok,err];/<u>info</u>/</code>
- * Odpověď na žádost o lokomotivu z reliéfu.
+ * Odpověď na žádost o vozidlo z reliéfu.
  * V info je případná chybová zpráva.
  * Tato zpráva přijde vždy ihned jako odpověď na zprávu `LOK;G;PLEASE`.
- * Může se však stát, že server nejdřív žádost potvrdí a pak dispečer žádost
+ * Může se však stát, že server nejdřív žádost potvrdí a pak výpravčí žádost
    odmítne, pak jdou spojením tato data:
 ```
-> -;LOK;G;PLEASE;or_id;chci lokomotivu 1234 # klient zada
+> -;LOK;G;PLEASE;or_id;chci vozidlo 1234 # klient zada
 < -;LOK;G;PLEASE-RESP;ok # server potrvdil zadost
-< -;LOK;G;PLEASE-RESP;err;Dispečer odmítl žádost # dispecer odmitl zadost, zadost se rusi
+< -;LOK;G;PLEASE-RESP;err;Výpravčí odmítl žádost # dispecer odmitl zadost, zadost se rusi
 ```
 
  * Nebo může nastat tato situace:
 ```
-> -;LOK;G;PLEASE;or_id;chci lokomotivu 1234 # klient zada
+> -;LOK;G;PLEASE;or_id;chci vozidlo 1234 # klient zada
 < -;LOK;G;PLEASE-RESP;err;Žádost již probíhá # server zamitl zadost, zadost se rusi
 ```
 
@@ -128,19 +128,19 @@ tatáž osoba. Typicky se využívá při manipulaci ve stanicích, kde je málo
  * Odpověď na požadavek o autorizaci.
 
 ### <code>-;LOK;<u>addr</u>;AUTH;[ok,not,stolen,release];<u>info</u>;<u>hv_data</u></code>
- * Odpověď na požadavek o autorizaci řízeni hnacího vozidla (odesíláno take
-   jako informace o zrušení ovládání hnacího vozidla).
+ * Odpověď na požadavek o autorizaci řízeni vozidla (odesíláno take
+   jako informace o zrušení ovládání vozidla).
  * `info` je string.
  * `hv_data` jsou připojována k příkazu v případě, ze došlo úspěšně k autorizaci;
-    jedná se o specifikaci hnacího vozidla obsahující všechny informace.
+    jedná se o specifikaci vozidla obsahující všechny informace.
 
 ### <code>-;LOK;<u>addr</u>;F;<u>F_left-F_right</u>;<u>states</u></code>
- * Informace o stavu funkcí lokomotivy.
+ * Informace o stavu funkcí vozidla.
  * Např.; `or;LOK;0-4;00010` informuje, ze jsou zapnuté F3 a F0, F1, F2 a F4
    jsou vypnuté.
 
 ### <code>-;LOK;<u>addr</u>;SPD;<u>sp_km/h</u>;<u>sp_stupne</u>;<u>dir</u></code>
- * Informace o změně rychlosti (či směry) hnacího vozidla.
+ * Informace o změně rychlosti (či směry) vozidla.
 
 ### <code>-;LOK;<u>addr</u>;RESP;[ok,err];<u>info</u>;<u>speed_kmph</u></code>
  * Odpověď na příkaz.
@@ -148,7 +148,7 @@ tatáž osoba. Typicky se využívá při manipulaci ve stanicích, kde je málo
  * Info zpravidla obsahuje rozepsání chyby, pokud je odpověď `ok`, info je prázdné.
 
 ### <code>-;LOK;<u>addr</u>;TOTAL;[0,1]</code>
- * Změna ručního řízení lokomotivy.
+ * Změna ručního řízení vozidla.
 
 ### <code>-;LOK;<u>addr</u>;NAV;<u>blk_name</u>;<u>scom_code</u></code>
  * Informace o změně návěstidla na návěstním opakovači

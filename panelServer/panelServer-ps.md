@@ -6,9 +6,9 @@ informační stránky.
 ### Klient → server
 
 #### <code>-;[PS/IS];<u>stav</u></code>
- * Ukončení potvrzovací sekvence / informační stránky na základě akce dispečera:
-   1. `stav` = 2: dispečer potvrdil potvrzovací sekvenci.
-   2. `stav` = 3: dispečer zamítl potvrzovací sekvenci.
+ * Ukončení potvrzovací sekvence / informační stránky na základě akce výpravčího:
+   1. `stav` = 2: výpravčí potvrdil potvrzovací sekvenci.
+   2. `stav` = 3: výpravčí zamítl potvrzovací sekvenci.
  * U informační stránky je výsledek vždy `2`.
 
 ### Server → klient

@@ -2,7 +2,7 @@
 
 ## Server → klient
 
-### <code><u>oř</u>;CHANGE;<u>typ_blk</u>;<u>tech_blk_id</u>;<u>barva_popredi</u>;<u>barva_pozadi</u>;<u>blikani</u>;</code>
+### <code><u>area</u>;CHANGE;<u>typ_blk</u>;<u>tech_blk_id</u>;<u>barva_popredi</u>;<u>barva_pozadi</u>;<u>blikani</u>;</code>
  * `typ_blk` = číslo podle typu bloku na serveru, následují data specifická pro
     konkrétní typ bloku:
     1. **úsek**; následuje:
@@ -56,7 +56,7 @@
         * Barva pozadí čísla soupravy.
         * Čas odjezdu.
         * Barva času odjezdu.
-        * Názvy hnacích vozidel soupravy oddělené svislítkem (|).
+        * Názvy vozidel soupravy oddělené svislítkem (|).
         * Jestli má číslo soupravy blikat.
 
        Příklad soupravy:
@@ -77,15 +77,15 @@
 
 ## Klient → server
 
-### <code><u>oř</u>;CLICK;button;/block_id/;/souprava_index/</code>
- * Dispečer klikl tlačítkem `button` na blok `block_id`.
- * Posíláno i pokud dispečer klikl mimo blok (na prázdné plátno).
+### <code><u>area</u>;CLICK;button;/block_id/;/souprava_index/</code>
+ * Výpravčí klikl tlačítkem `button` na blok `block_id`.
+ * Posíláno i pokud výpravčí klikl mimo blok (na prázdné plátno).
  * `button`: `F1,F2,ESCAPE,ENTER`
  * Pokud je kliknuto na konkrétní soupravu na úseku, je odeslán její index
    v pořadí od lichého po sudý směr.
  * Pokud je kliknuto na konkrétní soupravu na úvazce, je odeslán její index
    v trati.
 
-### <code><u>oř</u>;GET-ALL</code>
- * Požadavek na získání stavu všech bloků v oblasti řízení `oř`.
+### <code><u>area</u>;GET-ALL</code>
+ * Požadavek na získání stavu všech bloků v oblasti řízení `area`.
  * Server odpoví spoustou zpráv `CHANGE`.

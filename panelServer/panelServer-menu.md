@@ -28,7 +28,7 @@ $Klb UV1,-,STIT,VYL
 ## Příkazy server → klient
 
 ### <code>-;MENU;<u>specifikace menu</u></code>
- * Požadavek na zobrazení menu dispečerovi.
+ * Požadavek na zobrazení menu výpravčímu.
 
 ## Příkazy klient → server
 

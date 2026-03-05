@@ -17,14 +17,14 @@ pro odpočet rušení přivolávací návěsti.
 
 # Měření času [panel serveru](panelServer)
 
-Měření času je měření lokální pro oblast řízení.
+Měření času je měření lokální pro dopravnu.
 
 ## Server → klient
-### <code><u>oř</u>;CAS;START;<u>id</u>;<u>delka_sec</u></code>
- * Přidat měření času do oblasti řízení `oř` s celočíselným unikátním id
-   v rámci oblasti řízení `id` délky `delka_sec` (v sekundách).
+### <code><u>area</u>;CAS;START;<u>id</u>;<u>delka_sec</u></code>
+ * Přidat měření času do dopravy `area` s celočíselným unikátním id
+   v rámci dopravy `id` délky `delka_sec` (v sekundách).
  * `id` je unsigned int obvykle začínající nulou (ale není to nutné).
 
-### <code><u>oř</u>;CAS;STOP;<u>id</u></code>
+### <code><u>area</u>;CAS;STOP;<u>id</u></code>
  * Zrušit měření času s id `id`.
 

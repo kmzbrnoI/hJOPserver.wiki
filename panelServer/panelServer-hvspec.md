@@ -1,13 +1,13 @@
-# Specifikace hnacího vozidla [panel serveru](panelServer)
+# Specifikace vozidla [panel serveru](panelServer)
 
-V komunikaci panel serveru se často odesílají data popisující hnací vozidlo.
-Proto vznikl univerzální formát pro přenos dat hnacího vozidla, resp. dva
+V komunikaci panel serveru se často odesílají data popisující vozidlo.
+Proto vznikl univerzální formát pro přenos dat vozidla, resp. dva
 formáty:
 
- * základní specifikace hnacího vozidla,
- * plná specifikace hnacího vozidla.
+ * základní specifikace vozidla,
+ * plná specifikace vozidla.
 
-## Základní specifikace hnacího vozidla
+## Základní specifikace vozidla
 
 Jednořádkový řetězec ve formátu:
 
@@ -19,14 +19,14 @@ id oblasti řízení|{[{cv1take|cv1take-value}][{...}]...}|{[{cv1release|cv1rele
 ```
 
  * `DCC adresa` je číslo v rozsahu 0-9999.
- * `Třída` je číslo popisující třídu hnacího vozidla:
+ * `Třída` je číslo popisující třídu vozidla:
    - 1 = parní
    - 2 = diesel
    - 3 = motorová
    - 4 = elektrická
- * `Číslo soupravy` je buď `-` (spojovník), pokud hnací vozidlo není na žádné
-   soupravě, nebo číslo soupravy, na které je hnací vozidlo přiřazeno.
- * `Stanoviště A` hnacího vozidla:
+ * `Číslo soupravy` je buď `-` (spojovník), pokud vozidlo není na žádné
+   soupravě, nebo číslo soupravy, na které je vozidlo přiřazeno.
+ * `Stanoviště A` vozidla:
    - 0 = v lichém směru
    - 1 = v sudém směru
  * `funkce` je 29 binárních číslic za sebou vyjadřující stav funkcí F0-F28.
@@ -35,7 +35,7 @@ id oblasti řízení|{[{cv1take|cv1take-value}][{...}]...}|{[{cv1release|cv1rele
  * Směr:
    - 0 = vpřed
    - 1 = vzad
- * `id oblasti řízení` je id té OŘ, ve které se hnací vozidlo momentálně nachází.
+ * `id oblasti řízení` je id té OŘ, ve které se vozidlo momentálně nachází.
  * `Typ funkcí` je řetězec složený z písmen `M` (_momentary function_) a `P`
    (permanent function), který má takovou délku, jaký je počet funkcí HV.
  * Maximální rychlost km/h je celé nezáporné číslo.

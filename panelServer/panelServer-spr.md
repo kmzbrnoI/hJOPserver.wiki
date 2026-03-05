@@ -1,33 +1,33 @@
-# Soupravy @ [panelServer](panelServer)
+# Vlaky @ [panelServer](panelServer)
 
 ## Server → klient
 
-### <code><u>oř</u>;SPR-NEW</code>
- * Požadavek na zobrazení formuláře pro vytvoření nové soupravy.
+### <code><u>area</u>;SPR-NEW</code>
+ * Požadavek na zobrazení formuláře pro vytvoření nového vlaku.
 
-### <code><u>oř</u>;SPR-EDIT;<i>specifikace soupravy</i></code>
- * Požadavek na zobrazení editačního formuláře soupravy.
+### <code><u>area</u>;SPR-EDIT;<i>specifikace vlaku</i></code>
+ * Požadavek na zobrazení editačního formuláře vlaku.
 
-### <code><u>oř</u>;SPR-EDIT-ERR;<u>chyba</u></code>
- * Chybová odpověď na požadavek o uložení vlastností soupravy.
+### <code><u>area</u>;SPR-EDIT-ERR;<u>chyba</u></code>
+ * Chybová odpověď na požadavek o uložení vlastností vlaku.
 
-### <code><u>oř</u>;SPR-EDIT-ACK</code>
- * Editace soupravy proběhla úspěšně.
+### <code><u>area</u>;SPR-EDIT-ACK</code>
+ * Editace vlaku proběhla úspěšně.
 
 ### <code>-;SPR-LIST;(<i>spr1</i>)(<i>spr2</i>)(...)</code>
- * Seznam souprav v oblastech řízení, které má panel autorizován alespoň pro
+ * Seznam vlaků v oblastech řízení, které má panel autorizován alespoň pro
    čtení.
- * TODO: doplnit formát soupravy.
+ * TODO: doplnit formát vlaku.
 
 
 ## Klient → server
 
 ### <code>-;SPR-LIST</code>
- * Požadavek na odeslání seznamu souprav v OŘ, které má panel autorizován alespoň
+ * Požadavek na odeslání seznamu vlaků v dopravně, které má panel autorizován alespoň
    pro čtení.
 
-### <code>-;SPR-REMOVE;<u>cislo_soupravy<u></code>
- * Požadavek na odstranění soupravy z kolejiště.
+### <code>-;SPR-REMOVE;<u>cislo_vlaku<u></code>
+ * Požadavek na odstranění vlaku z kolejiště.
 
-### <code><u>oř</u>;SPR-CHANGE;<u>souprava</u></code>
- * Změna vlastností soupravy.
+### <code><u>area</u>;SPR-CHANGE;<u>vlak</u></code>
+ * Změna vlastností vlaku.

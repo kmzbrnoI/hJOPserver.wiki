@@ -3,7 +3,7 @@
 Tento protokol slouží k připojení ovládacích systémů druhých stran. API
 umožňuje rozšiřovat funkce hJOP libovolným způsobem. Klient udržuje se serverem
 spojení přes *Panel Server* a získává data ze serveru pomocí REST API PT
-serveru. Klient může měnit stav serveru pouze v případě, kdy dispečer povolí
+serveru. Klient může měnit stav serveru pouze v případě, kdy výpravčí povolí
 jeho funkci.
 
 Každý klient se hlásí ke konkrétnímu bloku `AC` na serveru identifikátorem
@@ -13,7 +13,7 @@ k PT serveru.
 ## Server → klient
 
 ### <code>-;AC;<u>id</u>;CONTROL;[START,STOP,PAUSE,RESUME]</code>
- * Dispečer spustil/zastavit AC
+ * Výpravčí spustil/zastavit AC
 
 ### <code>-;AC;<u>id</u>;AUTH;[ok,nok,logout];/err\_code/,/err\_msg/</code>
  * Odpověď na požadavek o autorizaci klienta
@@ -44,7 +44,7 @@ k PT serveru.
 
 ### <code>-;AC;<u>id</u>;CONTROL;DONE</code>
  * AC `id` je hotov.
- * Klient chce zůstat připojený a chce dát dispečerovi najevo, že už skončil
+ * Klient chce zůstat připojený a chce dát výpravčímu najevo, že už skončil
    svou práci a je připraven na další.
  * AC se tímto dostává do režimu `STOP`.
  * Jako odpověď vždy přijde `-;AC;CONTROL;STOP`
@@ -53,10 +53,10 @@ k PT serveru.
  * Zobrazit v panelu chybovou hlášku `msg`.
 
 ### <code>-;AC;<u>id</u>;CONTROL;STATE;{<u>line1</u>,<u>line2</u>,...}</code>
- * Klient informuje dispečera o změně stavu AC.
- * Toto je stav, který může zobrazit dispečer při vyvolání volby `STAV?`.
+ * Klient informuje výpravčího o změně stavu AC.
+ * Toto je stav, který může zobrazit výpravčí při vyvolání volby `STAV?`.
  * Tuto zprávu lze zasílat, i když je AC neaktivní.
- * Server si pamatuje poslední obdržený stav a ten posílá na vyžádání dispečerovi.
+ * Server si pamatuje poslední obdržený stav a ten posílá na vyžádání výpravčímu.
 
  ### <code>-;AC;<u>id</u>;CONTROL;FG-COLOR;<u>color</u></code>
  * Klient žádá o změnu barvy symbolu AC na reliéfu na `color`.
