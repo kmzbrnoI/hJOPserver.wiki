@@ -171,6 +171,7 @@ klienta:
  * [Zprávy pro RCS daemon](panelServer-rcsd)
  * [Zprávy pro staniční hlášení](panelServer-sh)
  * [Zprávy pro AC](panelServer-ac)
+ * [Zprávy pro GTN](panelServer-gtn)
 
 ## Obecné definice
 
