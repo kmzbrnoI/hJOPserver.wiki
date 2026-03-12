@@ -144,7 +144,7 @@ tatáž osoba. Typicky se využívá při manipulaci ve stanicích, kde je málo
  * `speed` je v km/h
  * `speed_dynamic` je dynamická rychlost vozidla v km/h
 
-### <code>-;LOK;<u>addr</u>;RESP;[ok,err];<u>info</u>;<u>speed_kmph</u></code>
+### <code>-;LOK;<u>addr</u>;RESP;[ok,err];<u>info</u>;<u>speed_kmph</u>;<u>speed_dynamic</u></code>
  * Odpověď na příkaz.
  * `speed_kmph` je nepovinný argument.
  * Info zpravidla obsahuje rozepsání chyby, pokud je odpověď `ok`, info je prázdné.
