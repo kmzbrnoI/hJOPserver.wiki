@@ -139,10 +139,9 @@ tatáž osoba. Typicky se využívá při manipulaci ve stanicích, kde je málo
  * Např.; `or;LOK;0-4;00010` informuje, ze jsou zapnuté F3 a F0, F1, F2 a F4
    jsou vypnuté.
 
-### <code>-;LOK;<u>addr</u>;SPD;<u>speed</u>;<u>sp_stupne</u>;<u>dir</u>;<u>speed_dynamic</u></code>
+### <code>-;LOK;<u>addr</u>;SPD;<u>speed</u>;<u>sp_stupne</u>;<u>dir</u></code>
  * Informace o změně rychlosti (či směru) vozidla.
  * `speed` je v km/h
- * `speed_dynamic` je dynamická rychlost vozidla v km/h
 
 ### <code>-;LOK;<u>addr</u>;RESP;[ok,err];<u>info</u>;<u>speed_kmph</u>;<u>speed_dynamic</u></code>
  * Odpověď na příkaz.
@@ -169,3 +168,6 @@ tatáž osoba. Typicky se využívá při manipulaci ve stanicích, kde je málo
  * Informace o mapování rychlostního stupně na skutečnou rychlost.
  * `s1` = rychlost 1. rychlostního stupně v km/h
  * `s28` = rychlost 28. rychlostního stupně v km/h
+
+### <code>-;LOK;<u>addr</u>;SPC;<u>speed_continuous</u></code>
+ * Informace o změně kontinuální dynamické rychlosti vozidla.
