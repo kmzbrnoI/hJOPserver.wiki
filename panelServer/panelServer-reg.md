@@ -141,8 +141,8 @@ tatáž osoba. Typicky se využívá při manipulaci ve stanicích, kde je málo
 
 ### <code>-;LOK;<u>addr</u>;SPD;<u>speed</u>;<u>sp_stupne</u>;<u>dir</u>;<u>speed_dynamic</u></code>
  * Informace o změně rychlosti (či směru) vozidla.
- * _speed_ je v km/h
- * <u>speed_dynamic</u> je dynamická rychlost vozidla v km/h
+ * `speed` je v km/h
+ * `speed_dynamic` je dynamická rychlost vozidla v km/h
 
 ### <code>-;LOK;<u>addr</u>;RESP;[ok,err];<u>info</u>;<u>speed_kmph</u></code>
  * Odpověď na příkaz.
