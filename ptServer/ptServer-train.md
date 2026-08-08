@@ -7,11 +7,11 @@ PT server :: Vlaky
  * Vrací všechny vlaky.
  * Parametry: žádné.
 
-### GET /trains/num
+### GET /trains/{num}
  * Vrací vlak jména (čísla) `num`.
  * Parametry: žádné.
 
-### PUT /trains/num
+### PUT /trains/{num}
  * Požadavek na změnu vlaku jména (čísla) `num`.
  * V požadavku nemusí být všechny parametry vlaku.
  * Musí být vyplněno: `name`.
@@ -19,7 +19,7 @@ PT server :: Vlaky
    - Vozidla vlaku nemusí být vrácena upravená, jejich úprava chvíli trvá
      (je možné se po cca 1-3 s dotázat GET).
 
-### POST /trains/num
+### POST /trains/{num}
  * Vytvořit nový vlak jména (čísla) `num`
  * V požadavku je možné zadat všechny parametry vlaku, nezadané parametry jsou
    nahrazeny výchozími hodnotami.
@@ -27,14 +27,14 @@ PT server :: Vlaky
    (default 0 = před všechny stávající vlaky = nejblíže začátku trati).
  * Endpoint vrací plnou specifikaci nového vlaku (stejně jako GET).
 
-### DELETE /trains/num
+### DELETE /trains/{num}
  * Smazat vlak jména (čísla) `num`.
 
-### GET /trains/num/podj/blokid
+### GET /trains/{num}/podj/{blokid}
  * Endpoint vrací předvídaný odjezd vlaku jména (čísla) `num` na bloku `blokid`.
  * Parametry: žádné
 
-### PUT /trains/num/podj/blokid
+### PUT /trains/{num}/podj/{blokid}
  * Požadavek na přidání/změnu/smazání předvídaného odjezdu vlaku jména (čísla) `num` na bloku
    `blokid`.
  * Odpovědí je předvídaný odjezd.
