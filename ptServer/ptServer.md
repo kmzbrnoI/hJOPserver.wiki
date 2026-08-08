@@ -43,16 +43,6 @@ PT server umožňuje toto:
    (`login:password`), zakóduje výsledný řetězec do base64 a pošle v hlavičce
    `Authorization` takto: `Basic <base64-encoded-string>`.
 
-## JSON data
-
-Následující stránky obsahují specifikace objektů posílaných v požadavcích a
-odpovědích.
-
- * [Blok](ptServer-blok)
- * [Hnací vozidlo](ptServer-lok)
- * [Jízdní cesta](ptServer-jc)
- * [Souprava](ptServer-train)
-
 ## Obecné poznámky
 
 Kdykoliv je v GET parametru předáván argument typu `Boolean`, může
@@ -90,9 +80,9 @@ bloku dostává přístup pro zápis skrze PT server.
 ## Endpointy serveru
 
  * [Blok](ptServer-blok)
- * [Hnací vozidlo](ptServer-lok)
+ * [Vozidlo](ptServer-lok)
  * [Jízdní cesta](ptServer-jc)
- * [Souprava](ptServer-train)
+ * [Vlak](ptServer-train)
  * [Uživatel](ptServer-user)
  * [Oblast řízení](ptServer-area)
  * [Stav](ptServer-status)
