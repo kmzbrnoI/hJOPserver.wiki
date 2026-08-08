@@ -1,4 +1,5 @@
-# PT server :: Bloky
+PT server :: Bloky
+==================
 
 ## Endpointy
 
@@ -18,7 +19,7 @@
 }
 ```
 
-### GET /blocks/id
+### GET /blocks/{id}
 
  * Endpoint vrací blok `id`.
  * Parametry:
@@ -32,7 +33,7 @@
 }
 ```
 
-### GET /blockState/id
+### GET /blockState/{id}
 
  * Endpoint vrací stav bloku `id`.
  * Parametry: žádné.
@@ -45,7 +46,7 @@
 }
 ```
 
-### PUT /blockState/id
+### PUT /blockState/{id}
 
  * Endpoint umožňuje změnit stav bloku `id`.
  * Odpovědí je nový stav bloku.
@@ -61,7 +62,7 @@
 ```
 
 
-## Specifikace objektu
+## Specifikace objektu `blok`
 
 Každý objekt `blok` obsahuje tato data:
 ```json

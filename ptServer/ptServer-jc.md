@@ -1,4 +1,5 @@
-# PT server :: Jízdní cesty
+PT server :: Jízdní cesty
+=========================
 
 Každý objekt `jc` obsahuje tato data:
 ```json
@@ -39,7 +40,7 @@ railwayDir: integer
 }
 ```
 
-### GET /jc/id
+### GET /jc/{id}
  * Endpoint vrací JC `id`.
  * Parametry:
    - `state=[Boolean]` – jestli vrátit s JC i její stav.
@@ -52,7 +53,7 @@ railwayDir: integer
 }
 ```
 
-### PUT /jc/id/activate
+### PUT /jc/{id}/activate
  * Požadavek na postavení JC `id`.
  * Odpovědí je výsledek stavění.
  * Parametry: prázdný slovník.

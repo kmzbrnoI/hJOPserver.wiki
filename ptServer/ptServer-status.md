@@ -1,4 +1,5 @@
-# PT server :: Obecný stav hJOPserveru
+PT server :: Obecný stav hJOPserveru
+====================================
 
 ## Endpointy
 

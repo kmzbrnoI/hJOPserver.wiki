@@ -1,8 +1,9 @@
-# PT server :: Hnací vozidla
+PT server :: Vozidla
+====================
 
 ## Specifikace objektu
 
-Každý objekt `loko` obsahuje tato data:
+Každý objekt `vozidlo` obsahuje tato data:
 ```json
 "addr": integer,
 "name": string,
@@ -28,7 +29,7 @@ Volitelně pak obsahuje tato data:
    28. Význam funkcí, které nejsou vyplněny v seznamu, je prázdný.
    Pokud není vyplněn žádný význam, atribut `vyznamFunkci` v objektu není.
 
-Každý stav lokomotivy obsahuje tato data:
+Každý stav vozidla obsahuje tato data:
 ```json
 "speedStep": integer,
 "realSpeed": integer,
@@ -52,12 +53,12 @@ Každý stav lokomotivy obsahuje tato data:
 ## Endpointy
 
 ### GET /loks
- * Endpoint vrací seznam lokomotiv.
+ * Endpoint vrací seznam vozidel.
  * Parametry:
-   - `active=[Boolean]` – jestli vrátit jen aktivní lokomotivy.
-     Pokud není argument přítomný, vrátí všechny loko, pokud je přítomný, vrátí
+   - `active=[Boolean]` – jestli vrátit jen aktivní vozidla.
+     Pokud není argument přítomný, vrátí všechna vozidla, pokud je přítomný, vrátí
      jen aktivní/neaktivní.
-   - `state=[Boolean]` – jestli vrátit s lokomotivami i jejich stavy.
+   - `state=[Boolean]` – jestli vrátit i stav vozidel.
 
 ```json
 {
@@ -67,10 +68,10 @@ Každý stav lokomotivy obsahuje tato data:
 }
 ```
 
-### GET /loks/addr
- * Endpoint vrací lokomotivu s adresou `addr`.
+### GET /loks/{addr}
+ * Endpoint vrací vozidlo s adresou `addr`.
  * Parametry:
-   - `stav=[Boolean]` – jestli vrátit s lokomotivou i její stav.
+   - `stav=[Boolean]` – jestli vrátit i stav vozidel.
 
 
 ```json
@@ -81,8 +82,8 @@ Každý stav lokomotivy obsahuje tato data:
 }
 ```
 
-### GET /lokState/addr
- * Endpoint vrací stav lokomotivy s adresou `addr`.
+### GET /lokState/{addr}
+ * Endpoint vrací stav vozidla s adresou `addr`.
  * Parametry: žádné.
 
 ```json
@@ -93,12 +94,12 @@ Každý stav lokomotivy obsahuje tato data:
 }
 ```
 
-### PUT /lokState/addr
- * Endpoint umožňuje změnit stav lokomotivy s adresou `addr`.
- * Odpovědí je nový stav lokomotivy.
- * Stav lokomotivy měníme posláním nového kýženého stavu v těle požadavku.
+### PUT /lokState/{addr}
+ * Endpoint umožňuje změnit stav vozidla s adresou `addr`.
+ * Odpovědí je nový stav vozidla.
+ * Stav vozidla se mění posláním nového kýženého stavu v těle požadavku.
  * Kýžený stav se od aktuálního stavu může lišit ve více parametrech, server
-   se v takovém případě pokusí udělat nejlepší možnou akci.
+   se v takovém případě pokusí udělat nejlepší možnou akci.
 
 ```json
 {

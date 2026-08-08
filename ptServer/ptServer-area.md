@@ -1,11 +1,12 @@
-# PT server :: Oblasti řízení
+PT server :: Dopravny
+=====================
 
 ## Endpointy
 
 ### GET /areas
- * Endpoint vrací všechny oblasti řízení.
+ * Endpoint vrací všechny dopravny.
  * Parametry: `dict: boolean`.
 
-### GET /areas/id
- * Endpoint vrací oblast řízení `id`.
+### GET /areas/{id}
+ * Endpoint vrací dopravnu `id`.
  * Parametry: žádné

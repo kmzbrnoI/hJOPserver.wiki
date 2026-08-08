@@ -84,7 +84,7 @@ bloku dostává přístup pro zápis skrze PT server.
  * [Jízdní cesta](ptServer-jc)
  * [Vlak](ptServer-train)
  * [Uživatel](ptServer-user)
- * [Oblast řízení](ptServer-area)
+ * [Dopravna](ptServer-area)
  * [Stav](ptServer-status)
  * [Modelový čas](ptServer-time)
 
@@ -97,6 +97,6 @@ bloku dostává přístup pro zápis skrze PT server.
  * v2.1: přidáno API souprav
  * v2.2: přidáno API uživatelů, umožněno PUT, DELETE a POST API souprav
  * v3.0: data všech endpointů převedena do angličtiny, přidán endpoint
-   oblasti řízení.
+   dopravny.
  * v3.1: přidán endpoint `status`
  * v3.2: přidány RCS simulační volby, umožněn nastavovat čas

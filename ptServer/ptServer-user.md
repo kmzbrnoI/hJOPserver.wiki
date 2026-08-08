@@ -1,15 +1,16 @@
-# PT server :: Uživatelé
+PT server :: Uživatelé
+======================
 
 ## Endpointy
 
 ### GET /users
  * Endpoint vrací všechny uživatele.
- * Parametry: žádné
+ * Parametry: žádné.
 
-### GET /users/username
+### GET /users/{username}
  * Endpoint vrací uživatele `username`.
- * Parametry: žádné
+ * Parametry: žádné.
 
-### POST /users/username/auth
- * Zkontrolovat, jestli zadané heslo sedí s heslem uživatele.
- * Parametry: `{"passwordHash": "sha256hash"}`
+### POST /users/{username}/auth
+ * Zkontrolovat, jestli zadané heslo sedí s heslem uživatele.
+ * Parametry: `{"passwordHash": "sha256hash"}`.

@@ -1,4 +1,5 @@
-# UDP discover v1.0
+UDP discover v1.0
+=================
 
 UDP discover je mechanismus sloužící k vyhledání hJOPserverů v síti. UDP
 discover server běží na hJOPserveru na **portu 5880** a odpovídá na příchozí
