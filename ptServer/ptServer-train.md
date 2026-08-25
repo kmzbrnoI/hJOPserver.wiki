@@ -29,6 +29,7 @@ PT server :: Vlaky
 
 ### DELETE /trains/{num}
  * Smazat vlak jména (čísla) `num`.
+ * Tělo požadavku: `{}`.
 
 ### GET /trains/{num}/podj/{blokid}
  * Endpoint vrací předvídaný odjezd vlaku jména (čísla) `num` na bloku `blokid`.
