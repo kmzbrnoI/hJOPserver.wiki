@@ -14,7 +14,6 @@ PT server :: Vlaky
 ### PUT /trains/{num}
  * Požadavek na změnu vlaku jména (čísla) `num`.
  * V požadavku nemusí být všechny parametry vlaku.
- * Musí být vyplněno: `name`.
  * Endpoint vrací plnou specifikaci upraveného vlaku (stejně jako GET).
    - Vozidla vlaku nemusí být vrácena upravená, jejich úprava chvíli trvá
      (je možné se po cca 1-3 s dotázat GET).
