@@ -61,3 +61,14 @@ railwayDir: integer
 ```json
 {}
 ```
+
+### PUT /jc/{id}/cancel
+ * Požadavek na rušení postavené JC `id`.
+ * Parametry: prázdný slovník.
+ * Pro zrušení cesty musí být cesta postavená.
+ * Po zpracování požadavku se rozběhne standardní odpočet doby do úplného uvolnění závěrů.
+ * Pomocí GET `/jc/{id}?state=true` lze monitorovat stav rušení.
+
+```json
+{}
+```
