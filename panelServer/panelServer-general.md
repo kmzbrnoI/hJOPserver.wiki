@@ -54,7 +54,7 @@ Stav DCC je poslán každému klientu po úspěšném handshake.
 #### <code>-;DCC;DISABLED</code>
  * DCC v kolejišti bylo zastaveno, klient nemá nárok na znovu spuštění.
 
-## [Seznam oblastí řízení](panelServer-ors)
+## [Seznam dopraven](panelServer-ors)
 
 ## Ping
 

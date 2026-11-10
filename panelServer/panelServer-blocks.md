@@ -87,5 +87,5 @@
    v trati.
 
 ### <code><u>area</u>;GET-ALL</code>
- * Požadavek na získání stavu všech bloků v oblasti řízení `area`.
+ * Požadavek na získání stavu všech bloků v dopravně `area`.
  * Server odpoví spoustou zpráv `CHANGE`.

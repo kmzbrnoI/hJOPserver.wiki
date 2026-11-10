@@ -127,10 +127,10 @@ jiné oddělovače. Příklad:
    `SET-PROPERTY` = `set-property` = `SeT-prOPeRtY`
  * Jako kořenový oddělovač je vždy použit středník.
  * Nultý řetězec každé zprávy je buď:
-   1. unikátní id oblasti řízení (například `klb`) značící, že zpráva patří
-      určité oblasti řízení, nebo
+   1. unikátní id dopravny (například `klb`) značící, že zpráva patří
+      určité dopravny, nebo
    2. `-` (spojovník) značící, že zpráva patří klientu/serveru obecně, nikoliv
-      oblasti řízení (např. příkaz k nastavení modelového času).
+      dopravně (např. příkaz k nastavení modelového času).
 
 ## Popis specifikace
 
