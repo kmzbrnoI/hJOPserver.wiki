@@ -7,8 +7,8 @@
     konkrétní typ bloku:
     1. **úsek**; následuje:
 
-       <code>konec_jc;barva nebarvenych vetvi;{(nazev_soupravy;sipkaLsipkaS;
-       barva_popredi_soupravy;barva_pozadi_soupravy;barva_ramecku;blik);(...);...}</code>
+       <code>konec_jc;barva nebarvenych vetvi;{(nazev_vlaku;sipkaLsipkaS;
+       barva_popredi_vlaku;barva_pozadi_vlaku;barva_ramecku;blik);(...);...}</code>
        Pokud je barva rámečku `-`, rámeček se nezobrazuje.
 
     2. **výhybka**; následuje:
@@ -39,7 +39,7 @@
 
     5. **úvazka**; následuje:
 
-       <code>smer;{souprava1,souprava2,...,soupravan}</code>
+       <code>smer;{vlak1,vlak2,...,vlakn}</code>
 
        `smer`:
 
@@ -48,18 +48,18 @@
          3. 1 = základní směr
          4. 2 = opačný než základní směr
 
-       Soupravy: první souprava v seznamu je vždy ta, která do trati vjela první.
-       Formát soupravy (odděleno svislítkem):
+       Vlaky: první vlak v seznamu je vždy ten, který do trati vjel první.
+       Formát vlaku (odděleno svislítkem):
 
-        * Číslo soupravy.
-        * Barva popředí čísla soupravy.
-        * Barva pozadí čísla soupravy.
+        * Číslo vlaku.
+        * Barva popředí čísla vlaku.
+        * Barva pozadí čísla vlaku.
         * Čas odjezdu.
         * Barva času odjezdu.
-        * Názvy vozidel soupravy oddělené svislítkem (|).
-        * Jestli má číslo soupravy blikat.
+        * Názvy vozidel vlaku oddělené svislítkem (|).
+        * Jestli má číslo vlaku blikat.
 
-       Příklad soupravy:
+       Příklad vlaku:
        ```
        501523|FFFFFF|000000|000000|05|FFFFFF|{Bardotka|Cmelak}|0
        ```
@@ -77,13 +77,13 @@
 
 ## Klient → server
 
-### <code><u>area</u>;CLICK;button;/block_id/;/souprava_index/</code>
+### <code><u>area</u>;CLICK;button;/block_id/;/vlak_index/</code>
  * Výpravčí klikl tlačítkem `button` na blok `block_id`.
  * Posíláno i pokud výpravčí klikl mimo blok (na prázdné plátno).
  * `button`: `F1,F2,ESCAPE,ENTER`
- * Pokud je kliknuto na konkrétní soupravu na úseku, je odeslán její index
+ * Pokud je kliknuto na konkrétní vlak na úseku, je odeslán jeho index
    v pořadí od lichého po sudý směr.
- * Pokud je kliknuto na konkrétní soupravu na úvazce, je odeslán její index
+ * Pokud je kliknuto na konkrétní vlak na úvazce, je odeslán jeho index
    v trati.
 
 ### <code><u>area</u>;GET-ALL</code>

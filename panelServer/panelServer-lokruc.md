@@ -46,10 +46,10 @@ hJOPserver poskytuje 2 možnosti převzetí vozidel do ručního řízení:
 ### <code><u>area</u>;LOK-REQ;PLEASE;<u>addr1</u>|<u>addr2</u>|...</code>
  * Žádost o vydání tokenů pro vozidla `addr1`..`addrn`.
 
-### <code><u>area</u>;LOK-REQ;U-PLEASE;<u>blok id</u>;/<u>spr_index</u>/
+### <code><u>area</u>;LOK-REQ;U-PLEASE;<u>blok id</u>;/<u>train_index</u>/
  * Žádost o zaslání seznamu vozidel na úseku `blok id`.
- * Pokud uživatel klikl na konkrétní soupravu na úseku, je možnost zaslat
-   index této soupravy v poli `spr_index`. Index se počítá od nuly v lichém
+ * Pokud uživatel klikl na konkrétní vlak na úseku, je možnost zaslat
+   index tohoto vlaku v poli `train_index`. Index se počítá od nuly v lichém
    směru.
 
 ### <code><u>area</u>;LOK-REQ;LOK;<u>addr1</u>|<u>addr2</u>|...</code>

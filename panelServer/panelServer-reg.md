@@ -16,8 +16,8 @@ Toto workflow je určeno pro standardní řízení s rolemi výpravčí a strojv
     řídit vozidlo buď v totálním ručním řízení, nebo řídit jen funkce a jízda
     zůstává v kontrole počítače.
  6. Po ukončení řízení se strojvedoucí odpojí od serveru a ukončí klientskou
-    aplikaci. Při korektním stavění jízdních cest soupravě je řízená souprava
-    automaticky navrácena do kontroly počítače.
+    aplikaci. Při korektním stavění jízdních cest vlaku je řízený vlak
+    automaticky navrácen do kontroly počítače.
 
 ### Přímé přidělení vozidla
 
@@ -33,8 +33,8 @@ tatáž osoba. Typicky se využívá při manipulaci ve stanicích, kde je málo
     potvrzení výpvračím není nutné.
  7. Strojvedoucí řídí vozidlo, má za ni zodpovědnost a plnou kontrolu.
  8. Po ukončení řízení se strojvedoucí odpojí od serveru a ukončí klientskou
-    aplikaci. Při korektním stavění jízdních cest soupravě je řízená souprava
-    automaticky navrácena do kontroly počítače.
+    aplikaci. Při korektním stavění jízdních cest vlaku je řízený vlak
+    automaticky navrácen do kontroly počítače.
 
 ## Klient → server
 

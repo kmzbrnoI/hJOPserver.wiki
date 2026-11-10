@@ -122,7 +122,7 @@ jiné oddělovače. Příklad:
 ## Sémantika zprávy
 
  * Zpráva může obsahovat klíčová slova a čisté stringy: například konkrétní text
-   štítku, výluky, poznámku k soupravě, ...
+   štítku, výluky, poznámku k vlaku, ...
  * **Na velikosti písmen klíčových slov nezáleží!**
    `SET-PROPERTY` = `set-property` = `SeT-prOPeRtY`
  * Jako kořenový oddělovač je vždy použit středník.
@@ -176,13 +176,13 @@ klienta:
 ## Obecné definice
 
  * [Specifikace vozidla](panelServer-hvspec)
- * [Specifikace soupravy](panelServer-sprspec)
+ * [Specifikace vlaku](panelServer-trainspec)
  * [Specifikace barvy](panelServer-color)
 
 ## Changelog server → klient
 
  * `v1.0`: první verze protokolu
- * `v1.1`: změněn formát souprav v trati (doplněna možnost posílat barvy)
+ * `v1.1`: změněn formát vlaků v trati (doplněna možnost posílat barvy)
 
 ## Changelog klient → server
 

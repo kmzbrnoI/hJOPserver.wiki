@@ -28,9 +28,9 @@ kterými lze přepínat příkazy ze serveru.
     existenci spojení.
 
 
-## Definice soupravy
+## Definice vlaku
 
-Staniční hlášení definuje soupravu následujícím řetězcem:
+Staniční hlášení definuje vlak následujícím řetězcem:
 
 ```
 číslo;typ;kolej;výchozí stanice;cílová stanice;/čas příjezdu/;/čas odjezdu/
@@ -76,14 +76,14 @@ být prázdný.
      klienta zaregistrována,
    - `INTERNAL_ERROR`: vnitřní chyba serveru, více informací na serveru.
 
-### <code><u>area</u>;SH;PRIJEDE;{<i>souprava</i>}</code>
- * Požadavek na přehrání hlášení o příjezdu soupravy.
+### <code><u>area</u>;SH;PRIJEDE;{<i>vlak</i>}</code>
+ * Požadavek na přehrání hlášení o příjezdu vlaku.
 
-### <code><u>area</u>;SH;ODJEDE;{<i>souprava</i>}</code>
- * Požadavek na přehrání hlášení o odjezdu soupravy.
+### <code><u>area</u>;SH;ODJEDE;{<i>vlak</i>}</code>
+ * Požadavek na přehrání hlášení o odjezdu vlaku.
 
-### <code><u>area</u>;SH;PROJEDE;{<i>souprava</i>}</code>
- * Požadavek na přehrání hlášení o průjezdu soupravy.
+### <code><u>area</u>;SH;PROJEDE;{<i>vlak</i>}</code>
+ * Požadavek na přehrání hlášení o průjezdu vlaku.
 
 ### <code><u>area</u>;SH;SPEC;[POSUN,NESAHAT,INTRO,SPEC1,SPEC2,SPEC3]</code>
  * Požadavek na přehrání speciálního hlášení.

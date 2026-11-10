@@ -12,7 +12,7 @@ formáty:
 Jednořádkový řetězec ve formátu:
 
 ```
-název|majitel|označení|poznámka|DCC adresa|třída|číslo soupravy|
+název|majitel|označení|poznámka|DCC adresa|třída|číslo vlaku|
 orientace stanovište A|funkce|rychlost ve stupních|rychlost km/h|směr|
 id oblasti řízení|{[{cv1take|cv1take-value}][{...}]...}|{[{cv1release|cv1release-value}][{...}]...}|
 {vyznam-F0;vyznam-F1;...}|typ funkcí|maximální rychlost km/h|třída přechodnosti|pom-release|multitrack-capable
@@ -24,8 +24,8 @@ id oblasti řízení|{[{cv1take|cv1take-value}][{...}]...}|{[{cv1release|cv1rele
    - 2 = diesel
    - 3 = motorová
    - 4 = elektrická
- * `Číslo soupravy` je buď `-` (spojovník), pokud vozidlo není na žádné
-   soupravě, nebo číslo soupravy, na které je vozidlo přiřazeno.
+ * `Číslo vlaku` je buď `-` (spojovník), pokud vozidlo není na žádném
+   vlaku, nebo číslo vlaku, na který je vozidlo přiřazeno.
  * `Stanoviště A` vozidla:
    - 0 = v lichém směru
    - 1 = v sudém směru

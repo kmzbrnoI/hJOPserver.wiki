@@ -10,7 +10,7 @@
 * [Posílání zpráv mezi panely](panelServer-msg)
 * [Předávání vozidel do ručního řízení](panelserver-lokruc)
 * [Přehrávání zvuků](panelServer-snd)
-* [Editace souprav](panelServer-spr)
+* [Editace vlaků](panelServer-train)
 * [Význam funkci](panelServer-vyzn)
 * [Upozornění při stavění jízdní cesty](panelServer-upo)
 * [Měření času](panelServer-merc)
